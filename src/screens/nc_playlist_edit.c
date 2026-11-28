@@ -452,7 +452,6 @@ playlist_edit_update_callback(NcScreen *screen) {
     NcMenu *playlists;
     bool content_fetch_due;
     int32 changed;
-    int32 status;
 
     editor = playlist_edit_from_screen(screen);
     playlist_edit_finish_playlist_change(editor);
@@ -462,10 +461,9 @@ playlist_edit_update_callback(NcScreen *screen) {
     playlists = nc_playlist_entry_menu_base(&editor->playlists);
     if (editor->playlists_update_requested
         || (nc_menu_item_len(playlists) <= 0)) {
-        if ((status =
-                 playlist_edit_screen_reload_playlists_from_mpd(editor,
-                                                                &global_mpd,
-                                                                &err)) < 0) {
+        if (playlist_edit_screen_reload_playlists_from_mpd(editor,
+                                                           &global_mpd,
+                                                           &err) < 0) {
             editor->playlists_update_requested = false;
             playlist_edit_report_error(SL("Could not fetch playlists"), &err);
             ncm_error_clear(&err);
@@ -501,9 +499,9 @@ playlist_edit_update_callback(NcScreen *screen) {
     }
 
     ncm_error_clear(&err);
-    if ((status = playlist_edit_screen_reload_content_from_mpd(editor,
-                                                               &global_mpd,
-                                                               &err)) < 0) {
+    if (playlist_edit_screen_reload_content_from_mpd(editor,
+                                                     &global_mpd,
+                                                     &err) < 0) {
         editor->content_update_requested = false;
         playlist_edit_report_error(SL("Could not fetch playlist content"),
                                    &err);
@@ -569,16 +567,15 @@ playlist_edit_mouse_callback(NcScreen *screen, MEVENT event) {
                     NcmError err = {0};
                     NcmPlaylist *playlist;
                     bool loaded;
-                    int32 status;
 
                     playlist =
                         nc_playlist_entry_menu_current(&editor->playlists);
                     loaded = false;
                     ncm_error_clear(&err);
-                    if ((status = ncm_mpd_client_load_playlist(&global_mpd,
-                                                               playlist->path,
-                                                               &loaded,
-                                                               &err)) < 0) {
+                    if (ncm_mpd_client_load_playlist(&global_mpd,
+                                                     playlist->path,
+                                                     &loaded,
+                                                     &err) < 0) {
                         char *context = "Could not load playlist";
 
                         playlist_edit_report_error(context, strlen32(context),

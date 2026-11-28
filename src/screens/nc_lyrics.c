@@ -1247,14 +1247,13 @@ lyrics_start_next_background(LyricsScreen *screen, NcmError *err) {
 
         dir_len = Config.lyrics_directory_len;
         in_song_dir = Config.store_lyrics_in_song_dir;
-        if ((status =
-                 lyrics_preferred_filename_from_song(&filename,
-                                                     &queued->song,
-                                                     Config.mpd_music_dir,
-                                                     Config.mpd_music_dir_len,
-                                                     Config.lyrics_directory,
-                                                     dir_len, in_song_dir,
-                                                     win32_filename)) < 0) {
+        if (lyrics_preferred_filename_from_song(&filename,
+                                                &queued->song,
+                                                Config.mpd_music_dir,
+                                                Config.mpd_music_dir_len,
+                                                Config.lyrics_directory,
+                                                dir_len, in_song_dir,
+                                                win32_filename) < 0) {
             lyrics_queued_song_destroy(queued);
             free2(queued, SIZEOF(*queued));
             queued = NULL;
@@ -1437,10 +1436,10 @@ lyrics_screen_refetch_current(LyricsScreen *screen, NcmError *err) {
         return;
     }
 
-    if ((status = lyrics_screen_start_foreground_fetch(screen, &screen->song,
-                                                       screen->fetcher,
-                                                       &filename,
-                                                       err)) < 0) {
+    if (lyrics_screen_start_foreground_fetch(screen, &screen->song,
+                                             screen->fetcher,
+                                             &filename,
+                                             err) < 0) {
         str_free(&filename);
         return;
     }

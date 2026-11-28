@@ -1574,7 +1574,6 @@ static int32
 action_runtime_repeat_search(enum SearchDirection direction) {
     StrView constraint;
     NcmError err;
-    int32 status;
     bool wrap;
 
     if (!current_screen_can_search()) {
@@ -1588,9 +1587,9 @@ action_runtime_repeat_search(enum SearchDirection direction) {
 
     ncm_error_clear(&err);
     wrap = Config.default_find_mode == NCM_DEFAULT_FIND_MODE_WRAPPED;
-    if ((status = current_screen_search(direction, constraint.data,
-                                        constraint.len, wrap, true,
-                                        &err)) < 0) {
+    if (current_screen_search(direction, constraint.data,
+                              constraint.len, wrap, true,
+                              &err) < 0) {
         return action_runtime_mpd_error_status(&err);
     }
     return 0;
@@ -1993,7 +1992,6 @@ action_runtime_add_playlist_edit_item(bool play) {
 static int32
 action_runtime_add_item_to_playlist(bool play) {
     NcmError err;
-    int32 status;
 
     if (!ncm_mpd_client_is_connected(&global_mpd)) {
         return -NCM_ERROR_UNAVAILABLE;
@@ -2002,8 +2000,7 @@ action_runtime_add_item_to_playlist(bool play) {
     if (action_runtime_current_screen_is(SCREEN_TYPE_MEDIA_LIBRARY)) {
         MediaLibraryScreen *library = app_screen_media_lib();
         ncm_error_clear(&err);
-        if ((status = media_lib_screen_add_item_to_playlist(library, play,
-                                                            &err)) < 0) {
+        if (media_lib_screen_add_item_to_playlist(library, play, &err) < 0) {
             return action_runtime_mpd_error_status(&err);
         }
         return 0;
@@ -3402,11 +3399,10 @@ action_runtime_jump_to_playlist_edit(void) {
     }
 
     ncm_error_clear(&err);
-    if ((status =
-             playlist_edit_screen_locate_playlist(app_screen_playlist_edit(),
-                                                  &global_mpd,
-                                                  path.data, path.len,
-                                                  &err)) < 0) {
+    if (playlist_edit_screen_locate_playlist(app_screen_playlist_edit(),
+                                             &global_mpd,
+                                             path.data, path.len,
+                                             &err) < 0) {
         return action_runtime_mpd_error_status(&err);
     }
     return 0;
@@ -4484,7 +4480,6 @@ action_runtime_edit_lyrics(void) {
     int32 music_len;
     int32 lyric_dir_len;
     int32 filename_len;
-    int32 status;
     bool store_in_song_dir;
     bool win32_names;
     bool success;
@@ -4506,10 +4501,9 @@ action_runtime_edit_lyrics(void) {
     lyric_dir_len = Config.lyrics_directory_len;
     store_in_song_dir = Config.store_lyrics_in_song_dir;
     win32_names = Config.generate_win32_compatible_filenames;
-    if ((status = lyrics_screen_build_filename(lyrics, song, music, music_len,
-                                               lyric_dir, lyric_dir_len,
-                                               store_in_song_dir, win32_names))
-        < 0) {
+    if (lyrics_screen_build_filename(lyrics, song, music, music_len,
+                                     lyric_dir, lyric_dir_len,
+                                     store_in_song_dir, win32_names) < 0) {
         ncm_statusbar_print(Config.message_delay_time,
                             SL("failed to build lyrics filename"));
         return -NCM_ERROR_UNAVAILABLE;
@@ -4539,11 +4533,10 @@ action_runtime_edit_lyrics(void) {
             return action_runtime_mpd_error_status(&err);
         }
 
-        if ((status = lyrics_screen_load_file(lyrics, filename_data,
-                                              filename_len, &err)) < 0) {
+        if (lyrics_screen_load_file(lyrics, filename_data,
+                                    filename_len, &err) < 0) {
             lyrics->has_song = false;
-            status = lyrics_screen_fetch(lyrics, song, NULL, &err);
-            success = status >= 0;
+            success = lyrics_screen_fetch(lyrics, song, NULL, &err) >= 0;
         }
     } else {
         success = ncm_run_external_command(command.data, command.len,
@@ -4563,7 +4556,6 @@ static int32
 action_runtime_fetch_lyrics_background(void) {
     NcmSongArray songs = {0};
     NcmError err;
-    int32 status;
 
     if ((action_runtime_selected_songs(&songs) < 0) || (songs.len <= 0)) {
         ncm_song_array_destroy(&songs);
@@ -4572,9 +4564,9 @@ action_runtime_fetch_lyrics_background(void) {
 
     ncm_error_clear(&err);
     for (int32 i = 0; i < songs.len; i += 1) {
-        if ((status = lyrics_screen_fetch_in_background(app_screen_lyrics(),
-                                                        &songs.items[i], true,
-                                                        &err)) < 0) {
+        if (lyrics_screen_fetch_in_background(app_screen_lyrics(),
+                                              &songs.items[i], true,
+                                              &err) < 0) {
             ncm_song_array_destroy(&songs);
             return action_runtime_mpd_error_status(&err);
         }

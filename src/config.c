@@ -546,17 +546,16 @@ ncm_config_options_apply(NcmConfigurationOptions *options, NcmError *err) {
         ncm_mpd_client_set_port(&global_mpd, (uint16)options->port);
     }
     if (options->screen) {
-        if ((status = screen_type_parse_startup(options->screen_name.data,
-                                                options->screen_name.len,
-                                                &Config.startup_screen)) < 0) {
+        if (screen_type_parse_startup(options->screen_name.data,
+                                      options->screen_name.len,
+                                      &Config.startup_screen) < 0) {
             return ncm_error_set_status(err, -EINVAL, SL("unknown screen"));
         }
     }
     if (options->slave_screen) {
-        if ((status =
-                 screen_type_parse_startup(options->slave_screen_name.data,
-                                           options->slave_screen_name.len,
-                                           &Config.startup_slave_screen)) < 0) {
+        if (screen_type_parse_startup(options->slave_screen_name.data,
+                                      options->slave_screen_name.len,
+                                      &Config.startup_slave_screen) < 0) {
             return ncm_error_set_status(err, -EINVAL,
                                         SL("unknown slave screen"));
         }

@@ -1666,7 +1666,6 @@ static void
 tag_edit_update(NcScreen *screen) {
     TagEditScreen *editor = tag_edit_from_screen(screen);
     NcmError err;
-    int32 status;
     bool changed = false;
     bool continue_update = true;
 
@@ -1675,8 +1674,8 @@ tag_edit_update(NcScreen *screen) {
     if (editor->directories_update_requested
         || (nc_menu_item_len(nc_editor_pair_menu_base(&editor->directories))
             <= 0)) {
-        if ((status = tag_edit_reload_directories_from_mpd(editor, &global_mpd,
-                                                           &err)) < 0) {
+        if (tag_edit_reload_directories_from_mpd(editor, &global_mpd,
+                                                 &err) < 0) {
             editor->directories_update_requested = false;
             tag_edit_report_error(SL("Could not fetch directories"), &err);
             ncm_error_clear(&err);
@@ -1698,8 +1697,7 @@ tag_edit_update(NcScreen *screen) {
 
     if (continue_update) {
         ncm_error_clear(&err);
-        if ((status = tag_edit_reload_songs_from_mpd(editor, &global_mpd,
-                                                     &err)) < 0) {
+        if (tag_edit_reload_songs_from_mpd(editor, &global_mpd, &err) < 0) {
             editor->tags_update_requested = false;
             tag_edit_report_error(SL("Could not fetch songs"), &err);
             ncm_error_clear(&err);

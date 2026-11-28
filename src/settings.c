@@ -641,7 +641,7 @@ settings_parse_columns(ColumnArray *columns, NcmFormatAst *format,
             width.len -= 1;
             width.data[width.len] = '\0';
         }
-        if ((status = parse_integer(width.data, width.len, &width_value)) < 0) {
+        if (parse_integer(width.data, width.len, &width_value) < 0) {
             str_free(&width);
             str_free(&color);
             str_free(&tag);

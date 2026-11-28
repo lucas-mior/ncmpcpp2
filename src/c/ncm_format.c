@@ -134,13 +134,12 @@ ncm_format_parse_named_color(NcmFormatExpr *expr, char *data, int32 len) {
         return 0;
     }
 
-    if ((status = parse_color_component(data, underscore, false,
-                                        &foreground)) < 0) {
+    if (parse_color_component(data, underscore, false, &foreground) < 0) {
         return -NCM_ERROR_PARSE;
     }
-    if ((status = parse_color_component(data + underscore + 1,
-                                        len - underscore - 1, true,
-                                        &background)) < 0) {
+    if (parse_color_component(data + underscore + 1,
+                              len - underscore - 1, true,
+                              &background) < 0) {
         return -NCM_ERROR_PARSE;
     }
     expr->color = nc_color_make(foreground, background, false, false);
