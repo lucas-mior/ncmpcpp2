@@ -1317,7 +1317,7 @@ config_read(Configuration *config, StrViewList *config_paths,
         }
     }
 
-    if ((status = config_validate(config, err)) < 0) {
+    if (config_validate(config, err) < 0) {
         return settings_report_or_ignore(err, ignore_errors);
     }
     return 0;
