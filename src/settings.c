@@ -1238,9 +1238,8 @@ config_read(Configuration *config, StrViewList *config_paths,
                        || (current_line[line_len - 1] == '\r'))) {
                 line_len -= 1;
             }
-            if ((status = ncm_option_parser_parse_line(current_line, line_len,
-                                                       &parsed,
-                                                       &has_option)) < 0) {
+            if (ncm_option_parser_parse_line(current_line, line_len,
+                                             &parsed, &has_option) < 0) {
                 settings_invalid_value(err, current_line, line_len);
                 if ((status = settings_report_or_ignore(err,
                                                         ignore_errors)) < 0) {
