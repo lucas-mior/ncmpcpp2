@@ -667,8 +667,9 @@ nc_window_has_title(NcWindow *window) {
 
 void
 nc_window_init(NcWindow *window, int32 start_x, int32 start_y,
-               int32 width, int32 height, char *title,
-               int32 title_len, NcColor color, NcBorder border) {
+               int32 width, int32 height,
+               char *title, int32 title_len,
+               NcColor color, NcBorder border) {
     if ((title == NULL) || (title_len < 0)) {
         title_len = 0;
     }

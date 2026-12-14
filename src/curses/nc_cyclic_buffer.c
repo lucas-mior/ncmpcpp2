@@ -87,9 +87,11 @@ nc_cyclic_text_append(String *output, char *string, int32 string_len,
 }
 
 void
-nc_cyclic_text_write(String *output, char *string, int32 string_len,
-                     int32 *start_pos, int32 width, char *separator,
-                     int32 separator_len, bool scrolling_enabled) {
+nc_cyclic_text_write(String *output,
+                     char *string, int32 string_len,
+                     int32 *start_pos, int32 width,
+                     char *separator, int32 separator_len,
+                     bool scrolling_enabled) {
     int32 string_width;
     int32 start;
     int32 start_byte;
@@ -249,8 +251,8 @@ nc_cyclic_window_write_text(NcWindow *window, char *string, int32 string_len,
 
 void
 nc_cyclic_buffer_write(NcBuffer *buffer, NcWindow *window,
-                       int32 *start_pos, int32 width, char *separator,
-                       int32 separator_len) {
+                       int32 *start_pos, int32 width,
+                       char *separator, int32 separator_len) {
     char *string;
     int32 string_len;
     int32 string_width;

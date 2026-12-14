@@ -1140,8 +1140,7 @@ bindings_config_read(BindingsConfiguration *bindings,
             status = bindings_finalize_definition(bindings, in_progress,
                                                   &actions, key,
                                                   key_name, key_name_len,
-                                                  cmd_name,
-                                                  cmd_name_len,
+                                                  cmd_name, cmd_name_len,
                                                   cmd_immediate,
                                                   err);
             binding_clear(&actions);
@@ -1194,8 +1193,7 @@ bindings_config_read(BindingsConfiguration *bindings,
             status = bindings_finalize_definition(bindings, in_progress,
                                                   &actions, key,
                                                   key_name, key_name_len,
-                                                  cmd_name,
-                                                  cmd_name_len,
+                                                  cmd_name, cmd_name_len,
                                                   cmd_immediate,
                                                   err);
             binding_clear(&actions);

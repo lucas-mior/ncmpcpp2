@@ -25,8 +25,8 @@ lastfm_result_clear_unchecked(NcmLastfmResult *result) {
 }
 
 static void
-lastfm_result_set_unchecked(NcmLastfmResult *result, bool success, char *text,
-                            int32 text_len) {
+lastfm_result_set_unchecked(NcmLastfmResult *result, bool success,
+                            char *text, int32 text_len) {
     stupid_string_set(&result->text, &result->text_len, text, text_len);
     result->success = success;
     return;
@@ -51,8 +51,8 @@ ncm_lastfm_result_clear(NcmLastfmResult *result) {
 }
 
 int32
-ncm_lastfm_result_set(NcmLastfmResult *result, bool success, char *text,
-                      int32 text_len) {
+ncm_lastfm_result_set(NcmLastfmResult *result, bool success,
+                      char *text, int32 text_len) {
     if ((result == NULL) || (text_len < 0)
         || ((text == NULL) && (text_len > 0))) {
         return -EINVAL;
@@ -79,8 +79,9 @@ ncm_lastfm_service_destroy(NcmLastfmService *service) {
 }
 
 int32
-ncm_lastfm_artist_info_init(NcmLastfmService *service, char *artist,
-                            int32 artist_len, char *lang, int32 lang_len) {
+ncm_lastfm_artist_info_init(NcmLastfmService *service,
+                            char *artist, int32 artist_len,
+                            char *lang, int32 lang_len) {
     if ((service == NULL) || (artist == NULL) || (artist_len <= 0)
         || (lang_len < 0) || ((lang == NULL) && (lang_len > 0))) {
         return -EINVAL;
@@ -223,8 +224,8 @@ lastfm_strip_unescape_trim(String *out, char *data, int32 data_len) {
 static void
 lastfm_append_similars(String *out, char *data, int32 data_len,
                        char *section_start, int32 section_start_len,
-                       char *section_end, int32 section_end_len, char *heading,
-                       int32 heading_len) {
+                       char *section_end, int32 section_end_len,
+                       char *heading, int32 heading_len) {
     int32 a;
     int32 b;
     int32 pos;

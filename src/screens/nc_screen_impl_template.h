@@ -230,8 +230,9 @@ NC_SCREEN_IMPL_CURRENT_FILTER(NcScreen *screen) {
 
 #if defined(NC_SCREEN_IMPL_FILTER_APPLY_CALLBACK)
 static int32
-NC_SCREEN_IMPL_APPLY_FILTER(NcScreen *screen, char *pattern,
-                            int32 pattern_len, uint32 regex_flags,
+NC_SCREEN_IMPL_APPLY_FILTER(NcScreen *screen,
+                            char *pattern, int32 pattern_len,
+                            uint32 regex_flags,
                             NcmError *err) {
     NC_SCREEN_IMPL_TYPE *impl = NC_SCREEN_IMPL_FROM_SCREEN(screen);
 

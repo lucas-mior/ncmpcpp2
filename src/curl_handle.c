@@ -40,8 +40,10 @@ write_data(char *buffer, size_t size, size_t nmemb, void *data) {
 }
 
 int32
-ncm_curl_perform(String *data, char *url, int32 url_len, char *referer,
-                 int32 referer_len, bool follow_redirect,
+ncm_curl_perform(String *data,
+                 char *url, int32 url_len,
+                 char *referer, int32 referer_len,
+                 bool follow_redirect,
                  int32 timeout_seconds) {
     CURLcode result;
     CURL *curl;

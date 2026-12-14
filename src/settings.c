@@ -410,8 +410,10 @@ settings_parse_border(char *value, int32 value_len, NcBorder *border,
 }
 
 static void
-settings_next_list_item(char *value, int32 value_len, int32 *pos, char **item,
-                        int32 *item_len, bool *found) {
+settings_next_list_item(char *value, int32 value_len,
+                        int32 *pos,
+                        char **item, int32 *item_len,
+                        bool *found) {
     int32 start;
     int32 end;
     bool quoted;

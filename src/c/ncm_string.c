@@ -218,8 +218,8 @@ ncm_string_remove_invalid_filename_chars(char *filename, int32 *filename_len,
 }
 
 void
-ncm_string_append_shell_escaped_single_quotes(String *buffer, char *string,
-                                              int32 string_len) {
+ncm_string_append_shell_escaped_single_quotes(String *buffer,
+                                              char *string, int32 string_len) {
     for (int32 i = 0; i < string_len; i += 1) {
         if (string[i] == '\'') {
             STR_APPEND(buffer, "'\\''");

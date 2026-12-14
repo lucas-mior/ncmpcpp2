@@ -44,8 +44,9 @@ void ncm_lastfm_result_clear(NcmLastfmResult *);
 int32 ncm_lastfm_result_set(NcmLastfmResult *, bool, char *, int32);
 
 void ncm_lastfm_service_destroy(NcmLastfmService *);
-int32 ncm_lastfm_artist_info_init(NcmLastfmService *, char *artist,
-                                  int32 artist_len, char *lang, int32 lang_len);
+int32 ncm_lastfm_artist_info_init(NcmLastfmService *,
+                                  char *artist, int32 artist_len,
+                                  char *lang, int32 lang_len);
 bool ncm_lastfm_service_is_equal(NcmLastfmService *left,
                                  NcmLastfmService *right);
 char *ncm_lastfm_service_name(NcmLastfmService *);

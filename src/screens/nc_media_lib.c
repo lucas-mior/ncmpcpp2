@@ -66,8 +66,9 @@ media_lib_filter_constraint_capability(NcScreen *base) {
 }
 
 static int32
-media_lib_filter_apply_capability(NcScreen *base, char *pattern,
-                                  int32 pattern_len, uint32 regex_flags,
+media_lib_filter_apply_capability(NcScreen *base,
+                                  char *pattern, int32 pattern_len,
+                                  uint32 regex_flags,
                                   NcmError *err) {
     (void)regex_flags;
     return media_lib_screen_apply_filter((MediaLibraryScreen *)base,
@@ -3238,7 +3239,8 @@ media_lib_screen_add_item_to_playlist(MediaLibraryScreen *screen,
                 }
                 STR_APPEND(&message, "\" added");
             }
-            STR_APPEND(&message, ncm_helpers_with_errors(result),
+            STR_APPEND(&message,
+                       ncm_helpers_with_errors(result),
                        opt_strlen32(ncm_helpers_with_errors(result)));
         } else if (result && (songs.len == 1)) {
             NcmFormatAst *format = &Config.song_status_format;
@@ -3249,7 +3251,8 @@ media_lib_screen_add_item_to_playlist(MediaLibraryScreen *screen,
             str_free(&rendered);
         } else if (result) {
             STR_APPEND(&message, "Songs added");
-            STR_APPEND(&message, ncm_helpers_with_errors(result),
+            STR_APPEND(&message,
+                       ncm_helpers_with_errors(result),
                        opt_strlen32(ncm_helpers_with_errors(result)));
         }
 

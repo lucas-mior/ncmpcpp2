@@ -743,8 +743,9 @@ int32 ncm_mpd_client_get_tag_types(MpdClient *, StrFlexList *, NcmError *);
 #endif
 #include "cbase/xenums.c"
 
-int32 ncm_compare_locale_strings(char *left, int32 left_len, char *right,
-                                 int32 right_len, bool);
+int32 ncm_compare_locale_strings(char *left, int32 left_len,
+                                 char *right, int32 right_len,
+                                 bool);
 
 int32 ncm_parse_double(char *, int32, double *, NcmError *);
 
@@ -786,14 +787,16 @@ void ncm_fs_entry_destroy(NcmFsEntry *);
 int32 ncm_fs_stat(char *, int32, NcmFsStat *, NcmError *);
 bool ncm_fs_path_is_existing(char *, int32);
 int32 ncm_fs_unlink(char *, int32, NcmError *);
-int32 ncm_fs_rename(char *old_path, int32 old_path_len, char *new_path,
-                    int32 new_path_len, NcmError *);
+int32 ncm_fs_rename(char *old_path, int32 old_path_len,
+                    char *new_path, int32 new_path_len,
+                    NcmError *);
 int32 ncm_fs_mkdir_all(char *, int32, NcmError *);
 int32 ncm_fs_directory_open(NcmFsDirectory *, char *, int32, NcmError *);
 int32 ncm_fs_directory_read(NcmFsDirectory *, NcmFsEntry *, NcmError *);
 void ncm_fs_directory_close(NcmFsDirectory *);
-int32 ncm_fs_join(String *, char *left, int32 left_len, char *right,
-                  int32 right_len);
+int32 ncm_fs_join(String *,
+                  char *left, int32 left_len,
+                  char *right, int32 right_len);
 
 String ncm_html_unescape_utf8(char *, int32);
 String ncm_html_unescape_entities(char *, int32);
@@ -930,8 +933,8 @@ void ncm_string_view_set(StrView *, char *, int32);
 void ncm_string_lowercase_ascii(char *, int32);
 int32 ncm_string_find_char(char *, int32, char);
 bool ncm_string_contains_char(char *, int32, char);
-String ncm_string_shared_directory(char *left, int32 left_len, char *right,
-                                   int32 right_len);
+String ncm_string_shared_directory(char *left, int32 left_len,
+                                   char *right, int32 right_len);
 String ncm_string_get_enclosed(char *, int32 string_len, char open,
                                char close, int32 start, int32 *);
 void ncm_string_remove_chars(char *string, int32 *, char *chars, int32);

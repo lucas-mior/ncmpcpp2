@@ -1947,8 +1947,7 @@ lyrics_fetch_page(LyricsFetcherDef *fetcher, LyricsResult *result,
         }
 
         second_marker = lyrics_find_ignore_case(content_data, content_len,
-                                                song_marker,
-                                                song_marker_len,
+                                                song_marker, song_marker_len,
                                                 marker + song_marker_len);
         if (second_marker >= 0) {
             marker = second_marker;

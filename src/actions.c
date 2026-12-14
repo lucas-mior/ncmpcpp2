@@ -1047,8 +1047,9 @@ action_runtime_add_random_items(void) {
 
 static void
 action_runtime_print_toggle(char *prefix, int32 prefix_len, char *value) {
-    action_runtime_print_message(prefix, prefix_len, value,
-                                 opt_strlen32(value), SL(""));
+    action_runtime_print_message(prefix, prefix_len,
+                                 value, opt_strlen32(value),
+                                 SL(""));
     return;
 }
 
@@ -4254,8 +4255,8 @@ action_runtime_edit_library_tag(void) {
                 STR_APPEND(&message, "Error while writing tags to \"");
                 STR_APPEND(&message, name.data, name.len);
                 STR_APPEND(&message, "\": ");
-                STR_APPEND(&message, error_message,
-                           opt_strlen32(error_message));
+                STR_APPEND(&message,
+                           error_message, opt_strlen32(error_message));
                 ncm_statusbar_print(Config.message_delay_time,
                                     message.data, message.len);
                 str_free(&message);

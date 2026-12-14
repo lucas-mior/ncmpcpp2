@@ -127,8 +127,9 @@ playlist_edit_filter_constraint_capability(NcScreen *base) {
 }
 
 static int32
-playlist_edit_filter_apply_capability(NcScreen *base, char *pattern,
-                                      int32 pattern_len, uint32 regex_flags,
+playlist_edit_filter_apply_capability(NcScreen *base,
+                                      char *pattern, int32 pattern_len,
+                                      uint32 regex_flags,
                                       NcmError *err) {
     return playlist_edit_screen_apply_active_filter((PlaylistEditScreen *)base,
                                                     pattern, pattern_len,

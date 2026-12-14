@@ -809,8 +809,8 @@ tag_edit_hook_status_message(void *user, char *message, int32 message_len) {
 }
 
 static void
-tag_edit_hook_update_directory(void *user, char *directory,
-                               int32 directory_len) {
+tag_edit_hook_update_directory(void *user,
+                               char *directory, int32 directory_len) {
     NcmError err = {0};
 
     (void)user;

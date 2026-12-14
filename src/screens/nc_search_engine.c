@@ -958,8 +958,8 @@ search_engine_screen_set_hooks(SearchEngineScreen *screen,
 }
 
 void
-search_engine_screen_status_message(SearchEngineScreen *screen, char *message,
-                                    int32 message_len) {
+search_engine_screen_status_message(SearchEngineScreen *screen,
+                                    char *message, int32 message_len) {
     if ((screen == NULL) || (message == NULL) || (message_len < 0)
         || (screen->hooks.status_message == NULL)) {
         return;
@@ -1080,8 +1080,7 @@ search_engine_collect_local_songs(SearchEngineScreen *screen,
                     }
                     if (exact_match) {
                         if (search_view_exact(value,
-                                              constraint,
-                                              constraint_len)) {
+                                              constraint, constraint_len)) {
                             matches = true;
                             break;
                         }

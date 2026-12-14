@@ -648,8 +648,8 @@ selected_items_add_screen_init(SelectedItemsAdderScreen *screen,
 }
 
 static void
-adder_add_to_stored_playlist(SelectedItemsAdderScreen *screen, char *playlist,
-                             int32 playlist_len) {
+adder_add_to_stored_playlist(SelectedItemsAdderScreen *screen,
+                             char *playlist, int32 playlist_len) {
     String message = {0};
     NcmError err;
     int32 status;

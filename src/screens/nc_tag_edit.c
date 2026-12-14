@@ -2979,8 +2979,7 @@ tag_edit_screen_rename_directory_available(TagEditScreen *screen,
 
 int32
 tag_edit_screen_rename_current_directory(TagEditScreen *screen,
-                                         char *music_dir,
-                                         int32 music_dir_len) {
+                                         char *music_dir, int32 music_dir_len) {
     StrBuilderPair *pair;
     StrView initial;
     String name = {0};

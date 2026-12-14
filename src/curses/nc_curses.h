@@ -483,8 +483,8 @@ typedef struct NcScrollpad {
 
 void nc_scrollpad_init(NcScrollpad *, int32);
 void nc_scrollpad_refresh(NcScrollpad *, NcWindow *);
-void nc_scrollpad_resize(NcScrollpad *, NcWindow *, int32 new_width,
-                         int32 new_height);
+void nc_scrollpad_resize(NcScrollpad *, NcWindow *,
+                         int32 new_width, int32 new_height);
 void nc_scrollpad_scroll(NcScrollpad *, NcWindow *, enum NcScroll);
 void nc_scrollpad_flush(NcScrollpad *, NcWindow *, NcBuffer *);
 int32 nc_scrollpad_max_beginning(NcScrollpad *, NcWindow *);
@@ -493,9 +493,11 @@ void nc_scrollpad_center_on_buffer_position(NcScrollpad *, NcWindow *,
                                             NcBuffer *, int32);
 void nc_scrollpad_reset(NcScrollpad *);
 
-void nc_cyclic_text_write(String *, char *string, int32 string_len,
-                          int32 *, int32 width, char *separator,
-                          int32 separator_len, bool);
+void nc_cyclic_text_write(String *,
+                          char *string, int32 string_len,
+                          int32 *, int32 width,
+                          char *separator, int32 separator_len,
+                          bool);
 void nc_cyclic_buffer_write(NcBuffer *, NcWindow *, int32 *, int32 width,
                             char *, int32 separator_len);
 
