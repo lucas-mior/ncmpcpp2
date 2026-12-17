@@ -585,8 +585,8 @@ playlist_edit_mouse_callback(NcScreen *screen, MEVENT event) {
                         String message = {0};
 
                         STR_APPEND(&message, "Playlist \"");
-                        STR_APPEND(&message, playlist->path,
-                                   playlist->path_len);
+                        STR_APPEND(&message,
+                                   playlist->path, playlist->path_len);
                         STR_APPEND(&message, "\" loaded");
 
                         ncm_statusbar_print(Config.message_delay_time,
