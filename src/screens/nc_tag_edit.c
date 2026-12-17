@@ -2364,8 +2364,8 @@ tag_edit_layout(TagEditScreen *screen) {
     nc_window_move_to(&screen->parser_dialog_window,
                       screen->parser_dialog_start_x,
                       screen->parser_dialog_start_y);
-    nc_window_resize(&screen->parser_dialog_window, screen->parser_dialog_width,
-                     screen->parser_dialog_height);
+    nc_window_resize(&screen->parser_dialog_window,
+                     screen->parser_dialog_width, screen->parser_dialog_height);
     nc_window_move_to(&screen->parser_window,
                       screen->parser_start_x, screen->parser_start_y);
     nc_window_resize(&screen->parser_window, screen->parser_width_one,
