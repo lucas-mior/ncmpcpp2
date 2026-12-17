@@ -531,8 +531,7 @@ library_mouse_select(MediaLibraryScreen *screen,
         if (media_lib_screen_add_item_to_playlist(screen, play, &err) < 0) {
             if (ncm_error_is_set(&err)) {
                 ncm_statusbar_print(Config.message_delay_time,
-                                    err.message,
-                                    err.message_len);
+                                    err.message, err.message_len);
             }
         }
     }
