@@ -514,7 +514,8 @@ bool nc_screen_registry_is_current(NcScreenRegistry *, NcScreen *);
 void nc_screen_registry_request_resize_current(NcScreenRegistry *);
 void nc_screen_registry_request_update_current(NcScreenRegistry *);
 NcScreenResizeParams nc_screen_registry_resize_params(NcScreenRegistry *,
-                                                      NcScreen *, bool);
+                                                      NcScreen *,
+                                                      bool);
 int32 nc_screen_registry_switch_to(NcScreenRegistry *, NcScreen *);
 int32 nc_screen_registry_lock_current(NcScreenRegistry *);
 void nc_screen_registry_unlock(NcScreenRegistry *);
