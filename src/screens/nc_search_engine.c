@@ -1466,7 +1466,8 @@ search_engine_screen_apply_filter(SearchEngineScreen *screen,
         return status;
     }
     stupid_string_set(&screen->filter_constraint,
-                      &screen->filter_constraint_len, pattern, pattern_len);
+                      &screen->filter_constraint_len,
+                      pattern, pattern_len);
     callbacks = search_display_callbacks(screen, true);
     nc_menu_set_display_callbacks(search_engine_screen_menu(screen), callbacks);
     screen->filter_enabled = true;
