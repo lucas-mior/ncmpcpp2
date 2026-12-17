@@ -3810,7 +3810,8 @@ tag_edit_screen_prepare_parser_menus(TagEditScreen *screen,
         tag_edit_set_pattern(screen, pattern, pattern_len);
     } else if ((mode != TAG_EDIT_PARSER_MODE_NONE) && (screen->pattern_len <= 0)
                && Config.default_tag_edit_pattern) {
-        tag_edit_set_pattern(screen, Config.default_tag_edit_pattern,
+        tag_edit_set_pattern(screen,
+                             Config.default_tag_edit_pattern,
                              Config.default_tag_edit_pattern_len);
     }
 
