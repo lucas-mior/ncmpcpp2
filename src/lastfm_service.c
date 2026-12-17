@@ -314,7 +314,8 @@ ncm_lastfm_service_fetch(NcmLastfmService *service, NcmLastfmResult *result) {
     }
     if (service->lang_len > 0) {
         STR_APPEND(&url, "&lang=");
-        if ((status = lastfm_append_escaped(&url, service->lang,
+        if ((status = lastfm_append_escaped(&url,
+                                            service->lang,
                                             service->lang_len)) < 0) {
             goto cleanup;
         }
