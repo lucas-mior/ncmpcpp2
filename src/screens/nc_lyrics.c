@@ -945,8 +945,8 @@ lyrics_job_complete(int32 status, NcmError *err, void *user) {
                               job->result.text_len);
         str_copy(&screen->filename, &job->filename);
         if (lyrics_screen_save_file(screen, job->filename.data,
-                                    job->filename.len, job->result.text,
-                                    job->result.text_len,
+                                    job->filename.len,
+                                    job->result.text, job->result.text_len,
                                     &save_error) < 0) {
             String output = {0};
             char *message = "unknown error";
