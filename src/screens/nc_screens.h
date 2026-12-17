@@ -1202,8 +1202,7 @@ int32 media_lib_screen_set_mode(MediaLibraryScreen *, enum MediaLibraryMode);
 
 int32 media_lib_screen_toggle_mode(MediaLibraryScreen *,
                                    enum MediaLibraryMode *);
-enum MediaLibraryColumn
-media_lib_screen_active_column(MediaLibraryScreen *);
+enum MediaLibraryColumn media_lib_screen_active_column(MediaLibraryScreen *);
 bool media_lib_screen_has_available_item(MediaLibraryScreen *);
 int32 media_lib_screen_set_active_column(MediaLibraryScreen *,
                                          enum MediaLibraryColumn);
