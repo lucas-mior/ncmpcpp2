@@ -1105,7 +1105,8 @@ playlist_screen_apply_filter(PlaylistScreen *screen,
         return status;
     }
     stupid_string_set(&screen->filter_constraint,
-                      &screen->filter_constraint_len, pattern, pattern_len);
+                      &screen->filter_constraint_len,
+                      pattern, pattern_len);
     callbacks = playlist_display_callbacks();
     callbacks.matches_filter = playlist_song_matches_filter;
     callbacks.user = screen;
@@ -1163,7 +1164,8 @@ playlist_screen_search(PlaylistScreen *screen, char *pattern, int32 pattern_len,
         return status;
     }
     stupid_string_set(&screen->search_constraint,
-                      &screen->search_constraint_len, pattern, pattern_len);
+                      &screen->search_constraint_len,
+                      pattern, pattern_len);
 
     context.screen = screen;
     context.regex = &regex;
