@@ -907,7 +907,8 @@ config_apply_runtime(Configuration *config, MpdClient *client, bool quiet,
                                     SL("missing runtime configuration"));
     }
 
-    if ((status = ncm_mpd_client_set_hostname(client, config->mpd_host,
+    if ((status = ncm_mpd_client_set_hostname(client,
+                                              config->mpd_host,
                                               config->mpd_host_len,
                                               err)) < 0) {
         return status;
