@@ -475,7 +475,7 @@ bool nc_screen_can_find(NcScreen *);
 StrView nc_screen_current_search_constraint(NcScreen *);
 void nc_screen_clear_search_constraint(NcScreen *);
 int32 nc_screen_search(NcScreen *, enum SearchDirection, char *, int32,
-                       uint32, bool, bool, NcmError *);
+                       uint32, bool wrap, bool skip_current, NcmError *);
 typedef NcmSong *NcScreenMenuSongCallback(void *);
 
 int32 nc_screen_optional_song_status(int32);
