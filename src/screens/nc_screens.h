@@ -1671,8 +1671,7 @@ int32 selected_items_add_screen_open(SelectedItemsAdderScreen *,
                                      NcmSongArray *, PlaylistScreen *,
                                      MpdClient *, NcmError *);
 int32 selected_items_add_screen_run_current(SelectedItemsAdderScreen *);
-int32
-selected_items_add_screen_return_to_previous(SelectedItemsAdderScreen *);
+int32 selected_items_add_screen_return_to_previous(SelectedItemsAdderScreen *);
 int32 selected_items_add_screen_search(SelectedItemsAdderScreen *, char *,
                                        int32, uint32,
                                        bool forward, bool wrap,
