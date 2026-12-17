@@ -1234,7 +1234,7 @@ int32 media_lib_tags_from_songs(MediaLibraryTagArray *, NcmSongArray *,
 int32 media_lib_albums_from_songs(MediaLibraryAlbumArray *,
                                   NcmSongArray *, enum MediaLibraryMode,
                                   enum TagType, char *, int32);
-int32 media_lib_copy_sorted_songs(NcmSongArray *, NcmSongArray *);
+int32 media_lib_copy_sorted_songs(NcmSongArray *a, NcmSongArray *b);
 
 int32 media_lib_screen_toggle_sort_mode(MediaLibraryScreen *, bool *);
 int32 media_lib_screen_set_grouping_tag_type(MediaLibraryScreen *,
