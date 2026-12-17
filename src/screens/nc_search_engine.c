@@ -285,8 +285,8 @@ search_build_constraint_row(SearchEngineScreen *screen, uint32 idx,
     }
     nc_buffer_add_text_style(buffer, buffer->len,
                              &Config.empty_tag_color, 0);
-    nc_buffer_append_data(buffer, Config.empty_tag_marker,
-                          Config.empty_tag_marker_len);
+    nc_buffer_append_data(buffer,
+                          Config.empty_tag_marker, Config.empty_tag_marker_len);
     nc_buffer_add_text_style_end(buffer, buffer->len,
                                  &Config.empty_tag_color, 0);
     return;
