@@ -2710,7 +2710,8 @@ tag_edit_screen_finish_directory_change(TagEditScreen *screen) {
     } else {
         changed = !screen->observed_dir_valid
                   || !STREQUAL(screen->observed_dir,
-                               screen->observed_dir_len, path, path_len)
+                               screen->observed_dir_len,
+                               path, path_len)
                   || (screen->last_directory_highlight
                       != nc_menu_highlight(menu));
         if (changed) {
