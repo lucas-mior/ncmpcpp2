@@ -269,9 +269,9 @@ visualizer_update_callback(NcScreen *screen) {
         }
 
         ncm_error_clear(&err);
-        status = hooks->enable_output(hooks->user, visualizer->output_id,
-                                      &err);
-        if (status < 0) {
+
+        if ((status = hooks->enable_output(hooks->user, visualizer->output_id,
+                                           &err)) < 0) {
             String message = {0};
 
             STR_APPEND(&message, "Could not enable visualizer output: ");
