@@ -1047,8 +1047,8 @@ bindings_finalize_definition(BindingsConfiguration *bindings,
             copy.name_len = command.name_len;
             copy.immediate = command.immediate;
             binding_copy(&copy.binding, &command.binding);
-            at = bindings_cmd_lower_bound(bindings, command.name,
-                                          command.name_len);
+            at = bindings_cmd_lower_bound(bindings,
+                                          command.name, command.name_len);
             if (at < bindings->commands_len) {
                 memmove64(bindings->commands + at + 1, bindings->commands + at,
                           (bindings->commands_len - at)
