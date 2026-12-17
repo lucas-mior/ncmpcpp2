@@ -2119,8 +2119,10 @@ browser_screen_apply_filter(BrowserScreen *screen,
                                     err)) < 0) {
         return status;
     }
+
     stupid_string_set(&screen->filter_constraint,
-                      &screen->filter_constraint_len, pattern, pattern_len);
+                      &screen->filter_constraint_len,
+                      pattern, pattern_len);
     screen->filter_enabled = true;
     browser_install_menu_callbacks(screen);
     nc_menu_apply_filter(browser_screen_menu(screen));
@@ -2174,7 +2176,8 @@ browser_screen_search(BrowserScreen *screen, char *pattern, int32 pattern_len,
         return status;
     }
     stupid_string_set(&screen->search_constraint,
-                      &screen->search_constraint_len, pattern, pattern_len);
+                      &screen->search_constraint_len,
+                      pattern, pattern_len);
 
     menu = browser_screen_menu(screen);
     context.screen = screen;
