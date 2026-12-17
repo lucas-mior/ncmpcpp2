@@ -920,8 +920,9 @@ lyrics_job_complete(int32 status, NcmError *err, void *user) {
             NcmError save_error = {0};
 
             lyrics_screen_save_file(screen, job->filename.data,
-                                    job->filename.len, job->result.text,
-                                    job->result.text_len, &save_error);
+                                    job->filename.len,
+                                    job->result.text, job->result.text_len,
+                                    &save_error);
             ncm_error_clear(&save_error);
         }
         return;
