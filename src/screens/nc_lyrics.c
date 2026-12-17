@@ -1585,7 +1585,8 @@ lyrics_screen_find(LyricsScreen *screen, char *pattern, int32 pattern_len,
                            &screen->search_constraint_len);
     } else {
         stupid_string_set(&screen->search_constraint,
-                          &screen->search_constraint_len, pattern, pattern_len);
+                          &screen->search_constraint_len,
+                          pattern, pattern_len);
     }
     nc_scrollpad_flush(&screen->scrollpad, &screen->window, &screen->display);
     lyrics_display(screen);
