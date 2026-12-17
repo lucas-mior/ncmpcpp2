@@ -18,8 +18,8 @@ sort_dialog_refresh_rows(SortPlaylistDialog *dialog) {
 
     nc_menu_prepare_refresh(menu, dialog->window.height, NULL, NULL);
     nc_window_display(&dialog->window);
-    nc_menu_refresh(menu, &dialog->window, dialog->window.width,
-                    dialog->window.height);
+    nc_menu_refresh(menu, &dialog->window,
+                    dialog->window.width, dialog->window.height);
     return;
 }
 
