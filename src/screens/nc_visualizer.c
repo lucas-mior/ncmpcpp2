@@ -617,7 +617,8 @@ visualizer_screen_init_data_source(VisualizerScreen *screen,
     if ((source_location_len > 0) && (source_location[0] != '/')
         && (colon >= 0)) {
         stupid_string_set(&screen->source_location,
-                          &screen->source_location_len, source_location, colon);
+                          &screen->source_location_len,
+                          source_location, colon);
         stupid_string_set(&screen->source_port, &screen->source_port_len,
                           source_location + colon + 1,
                           source_location_len - colon - 1);
