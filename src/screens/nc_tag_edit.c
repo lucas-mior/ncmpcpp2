@@ -988,7 +988,8 @@ tag_edit_build_parser_preview(TagEditScreen *screen,
             String new_name = {0};
             int32 extension_start;
 
-            if ((status = tag_edit_generate_filename(song, screen->pattern,
+            if ((status = tag_edit_generate_filename(song,
+                                                     screen->pattern,
                                                      screen->pattern_len,
                                                      &stem)) < 0) {
                 str_free(&new_name);
