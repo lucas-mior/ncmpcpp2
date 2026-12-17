@@ -3671,7 +3671,8 @@ tag_edit_screen_apply_tag_filter(TagEditScreen *screen,
         return status;
     }
     stupid_string_set(&screen->tag_filter_constraint,
-                      &screen->tag_filter_constraint_len, pattern, pattern_len);
+                      &screen->tag_filter_constraint_len,
+                      pattern, pattern_len);
     nc_menu_set_display_callbacks(nc_tag_row_menu_base(&screen->tags),
                                   tag_edit_tag_display_callbacks(screen));
     screen->tag_filter_enabled = true;
