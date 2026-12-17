@@ -204,7 +204,8 @@ nc_help_screen_find(NcHelpScreen *screen, char *pattern, int32 pattern_len,
     }
 
     stupid_string_set(&screen->search_constraint,
-                      &screen->search_constraint_len, pattern, pattern_len);
+                      &screen->search_constraint_len,
+                      pattern, pattern_len);
 
     data = nc_buffer_data(&screen->buffer);
     match_count = ncm_regex_for_each_match(&regex, data, screen->buffer.len,
