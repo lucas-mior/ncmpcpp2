@@ -941,8 +941,8 @@ lyrics_job_complete(int32 status, NcmError *err, void *user) {
         NcmError save_error = {0};
 
         lyrics_screen_clear_lyrics_state(screen, LYRICS_MODE_PLAIN);
-        nc_buffer_append_data(&screen->display, job->result.text,
-                              job->result.text_len);
+        nc_buffer_append_data(&screen->display,
+                              job->result.text, job->result.text_len);
         str_copy(&screen->filename, &job->filename);
         if (lyrics_screen_save_file(screen, job->filename.data,
                                     job->filename.len,
