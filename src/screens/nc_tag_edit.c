@@ -845,8 +845,7 @@ tag_edit_history_path(String *path) {
     ASSERT(path != NULL);
     if (Config.ncmpcpp_directory && (Config.ncmpcpp_directory_len > 0)) {
         ncm_fs_join(path,
-                    Config.ncmpcpp_directory,
-                    Config.ncmpcpp_directory_len,
+                    Config.ncmpcpp_directory, Config.ncmpcpp_directory_len,
                     SL("patterns.list"));
         return;
     }
