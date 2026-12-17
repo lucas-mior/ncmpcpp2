@@ -530,8 +530,7 @@ status_handle_song_change(NcmMpdStatus *mpd_status) {
                     && status_ui_hooks.current_song_changed) {
                     void *user = status_ui_hooks.user;
 
-                    status_ui_hooks.current_song_changed(&song,
-                                                         user);
+                    status_ui_hooks.current_song_changed(&song, user);
                 }
             }
             status_draw_song_title(&song);
