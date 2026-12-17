@@ -658,7 +658,8 @@ playlist_edit_search_text_matches(NcmRegex *regex, char *data, int32 len) {
 
 static bool
 playlist_edit_playlist_matches_regex(NcmRegex *regex, NcmPlaylist *playlist) {
-    return playlist_edit_search_text_matches(regex, playlist->path,
+    return playlist_edit_search_text_matches(regex,
+                                             playlist->path,
                                              playlist->path_len);
 }
 
