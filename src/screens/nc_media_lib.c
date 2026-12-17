@@ -3088,8 +3088,7 @@ media_lib_screen_list_tags(MediaLibraryScreen *screen,
     if (tags == NULL) {
         return ncm_error_set_status(err, -EINVAL, SL("missing tag list"));
     }
-    return screen->hooks.list_tags(screen->hooks.user, tag_type, tags,
-                                   err);
+    return screen->hooks.list_tags(screen->hooks.user, tag_type, tags, err);
 }
 
 int32
