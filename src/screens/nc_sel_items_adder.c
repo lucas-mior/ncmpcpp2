@@ -65,7 +65,8 @@ selected_items_add_search_capability(NcScreen *base,
                                               skip_current, err);
     if (status >= 0) {
         stupid_string_set(&screen->search_constraint,
-                          &screen->search_constraint_len, pattern, pattern_len);
+                          &screen->search_constraint_len,
+                          pattern, pattern_len);
         screen->search_enabled = true;
     }
     return status;
