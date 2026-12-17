@@ -1456,7 +1456,8 @@ media_lib_screen_format_album_row(MediaLibraryScreen *screen,
     if (screen && (screen->mode == MEDIA_LIBRARY_MODE_TWO_COLUMNS)) {
         if ((row->tag == NULL) || (row->tag_len <= 0)) {
             if (Config.empty_tag_marker && (Config.empty_tag_marker_len > 0)) {
-                STR_APPEND(&raw, Config.empty_tag_marker,
+                STR_APPEND(&raw,
+                           Config.empty_tag_marker,
                            Config.empty_tag_marker_len);
             }
         } else {
