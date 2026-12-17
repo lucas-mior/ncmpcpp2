@@ -3125,8 +3125,7 @@ media_lib_screen_search_songs(MediaLibraryScreen *screen,
         return ncm_error_set_status(err, -EINVAL,
                                     SL("missing song search value"));
     }
-    return screen->hooks.search_songs(screen->hooks.user, query, songs,
-                                      err);
+    return screen->hooks.search_songs(screen->hooks.user, query, songs, err);
 }
 
 int32
