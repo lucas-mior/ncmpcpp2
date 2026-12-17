@@ -270,8 +270,8 @@ ncm_fs_directory_read(NcmFsDirectory *directory, NcmFsEntry *entry,
     if (errno != 0) {
         code = errno;
         return ncm_fs_set_errno_error(err, code,
-                                      "readdir", directory->path,
-                                      directory->path_len);
+                                      "readdir",
+                                      directory->path, directory->path_len);
     }
 
     return ncm_error_ok(err);
