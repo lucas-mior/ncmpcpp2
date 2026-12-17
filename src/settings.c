@@ -915,7 +915,8 @@ config_apply_runtime(Configuration *config, MpdClient *client, bool quiet,
     }
     ncm_mpd_client_set_port(client, (uint16)config->mpd_port);
     if (config->mpd_password_len > 0) {
-        if ((status = ncm_mpd_client_set_password(client, config->mpd_password,
+        if ((status = ncm_mpd_client_set_password(client,
+                                                  config->mpd_password,
                                                   config->mpd_password_len,
                                                   err)) < 0) {
             return status;
