@@ -406,7 +406,8 @@ playlist_edit_displayed_playlist_is_current(PlaylistEditScreen *screen) {
         return false;
     }
     return STREQUAL(screen->displayed_playlist_path,
-                    screen->displayed_playlist_path_len, path, path_len);
+                    screen->displayed_playlist_path_len,
+                    path, path_len);
 }
 
 static int32
