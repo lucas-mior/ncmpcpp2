@@ -178,8 +178,7 @@ search_print_error(SearchEngineScreen *screen, NcmError *err) {
     }
     len = err->message_len;
     if (len > 0) {
-        screen->hooks.status_message(screen->hooks.user,
-                                     err->message, len);
+        screen->hooks.status_message(screen->hooks.user, err->message, len);
     }
     return;
 }
