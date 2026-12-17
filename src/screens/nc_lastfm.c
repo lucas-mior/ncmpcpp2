@@ -502,7 +502,8 @@ lastfm_screen_find(LastfmScreen *screen, char *pattern, int32 pattern_len,
                            &screen->search_constraint_len);
     } else {
         stupid_string_set(&screen->search_constraint,
-                          &screen->search_constraint_len, pattern, pattern_len);
+                          &screen->search_constraint_len,
+                          pattern, pattern_len);
     }
     lastfm_flush(screen);
     return result;
