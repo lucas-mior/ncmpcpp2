@@ -2123,6 +2123,7 @@ browser_screen_apply_filter(BrowserScreen *screen,
     stupid_string_set(&screen->filter_constraint,
                       &screen->filter_constraint_len,
                       pattern, pattern_len);
+
     screen->filter_enabled = true;
     browser_install_menu_callbacks(screen);
     nc_menu_apply_filter(browser_screen_menu(screen));
