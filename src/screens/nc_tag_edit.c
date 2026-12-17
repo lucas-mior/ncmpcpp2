@@ -1288,8 +1288,7 @@ tag_edit_run_current(NcScreen *screen) {
                                                         editor->pattern_len);
                 if (existing < 0) {
                     strflex_list_push(&editor->recent_patterns,
-                                      editor->pattern,
-                                      editor->pattern_len);
+                                      editor->pattern, editor->pattern_len);
                     existing = strflex_list_len(&editor->recent_patterns) - 1;
                 }
                 if (existing > 0) {
