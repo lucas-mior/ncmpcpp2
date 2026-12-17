@@ -120,7 +120,8 @@ void ncm_song_move(NcmSong *dest, NcmSong *source);
 int32 ncm_song_copy(NcmSong *dest, NcmSong *source);
 int32 ncm_song_set_uri(NcmSong *, char *, int32);
 int32 ncm_song_add_tag(NcmSong *, enum TagType, char *, int32);
-int32 ncm_song_add_property(NcmSong *, char *, int32, char *, int32);
+int32 ncm_song_add_property(NcmSong *, char *name, int32 name_len,
+                                       char *value, int32 value_len);
 void ncm_song_set_duration(NcmSong *, int32);
 void ncm_song_set_position(NcmSong *, int32);
 void ncm_song_set_id(NcmSong *, int32);
