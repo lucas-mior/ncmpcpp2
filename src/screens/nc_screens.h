@@ -1214,8 +1214,7 @@ media_lib_screen_column_state(MediaLibraryScreen *, enum MediaLibraryColumn);
 StrView media_lib_screen_active_filter_constraint(MediaLibraryScreen *);
 StrView media_lib_screen_active_search_constraint(MediaLibraryScreen *);
 NcMediaLibraryTagRow *media_lib_screen_current_tag(MediaLibraryScreen *);
-NcMediaLibraryAlbumRow *
-media_lib_screen_current_album(MediaLibraryScreen *);
+NcMediaLibraryAlbumRow *media_lib_screen_current_album(MediaLibraryScreen *);
 
 bool media_lib_screen_has_current_grouping_tag_value(MediaLibraryScreen *,
                                                      char **, int32 *);
