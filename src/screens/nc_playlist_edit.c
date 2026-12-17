@@ -315,7 +315,8 @@ playlist_edit_observe_current_playlist(PlaylistEditScreen *screen) {
     }
 
     stupid_string_set(&screen->observed_playlist_path,
-                      &screen->observed_playlist_path_len, path, path_len);
+                      &screen->observed_playlist_path_len,
+                      path, path_len);
     screen->observed_playlist_valid = true;
     return;
 }
