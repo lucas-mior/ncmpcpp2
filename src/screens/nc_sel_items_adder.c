@@ -901,8 +901,8 @@ selected_items_add_screen_open(SelectedItemsAdderScreen *screen,
 
             ncm_playlist_array_clear(&playlists);
             STR_APPEND(&message, "Could not fetch playlists: ");
-            STR_APPEND(&message, playlist_error.message,
-                       playlist_error.message_len);
+            STR_APPEND(&message,
+                       playlist_error.message, playlist_error.message_len);
             ncm_statusbar_print(Config.message_delay_time,
                                 message.data, message.len);
             str_free(&message);
