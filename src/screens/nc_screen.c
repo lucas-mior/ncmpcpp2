@@ -451,7 +451,8 @@ nc_screen_menu_song_tag_at(NcMenu *menu, int32 pos,
     if ((song == NULL) || (tag == NULL)) {
         return -NCM_ERROR_UNAVAILABLE;
     }
-    *tag = ncm_song_tags_buffer(song, getter, Config.tags_separator,
+    *tag = ncm_song_tags_buffer(song, getter,
+                                Config.tags_separator,
                                 Config.tags_separator_len,
                                 Config.show_duplicate_tags);
     return 0;
