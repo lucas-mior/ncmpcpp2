@@ -481,8 +481,7 @@ typedef NcmSong *NcScreenMenuSongCallback(void *);
 int32 nc_screen_optional_song_status(int32);
 NcmSong *nc_screen_menu_item_as_song(void *);
 int32 nc_screen_menu_song_tag_at(NcMenu *, int32, enum SongGetter,
-                                 String *,
-                                 NcScreenMenuSongCallback *);
+                                 String *, NcScreenMenuSongCallback *);
 int32 nc_screen_collect_selected_menu_songs(NcMenu *, NcmSongArray *,
                                             NcScreenMenuSongCallback *);
 int32 nc_screen_menu_mutable_song_tag_at(NcMenu *, int32, enum SongGetter,
