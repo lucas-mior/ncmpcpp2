@@ -167,8 +167,8 @@ adder_apply_geometry(SelectedItemsAdderScreen *screen) {
     position_start_x = (screen_width - screen->position_width)/2;
     position_start_y = main_start_y
                        + (main_height - screen->position_height)/2;
-    nc_window_resize(&screen->playlist_window, screen->playlist_width,
-                     screen->playlist_height);
+    nc_window_resize(&screen->playlist_window,
+                     screen->playlist_width, screen->playlist_height);
     nc_window_move_to(&screen->playlist_window,
                       playlist_start_x, playlist_start_y);
     nc_window_resize(&screen->position_window,
