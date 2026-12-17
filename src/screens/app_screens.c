@@ -1707,7 +1707,8 @@ song_info_render(void *user, NcSongInfoScreen *screen, NcBuffer *buffer) {
             }
             if (!duplicate) {
                 if (properties.len > 0) {
-                    STR_APPEND(&properties, Config.tags_separator,
+                    STR_APPEND(&properties,
+                               Config.tags_separator,
                                Config.tags_separator_len);
                 }
                 STR_APPEND(&properties, candidate->value, candidate->value_len);
