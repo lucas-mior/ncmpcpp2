@@ -1874,10 +1874,10 @@ bool tag_edit_screen_previous_column_available(TagEditScreen *);
 bool tag_edit_screen_next_column_available(TagEditScreen *);
 void tag_edit_screen_previous_column(TagEditScreen *);
 void tag_edit_screen_next_column(TagEditScreen *);
-int32
-tag_edit_screen_apply_tag_to_selection(TagEditScreen *, enum TagType,
-                                       char *value, int32 value_len,
-                                       char *separator, int32 separator_len);
+int32 tag_edit_screen_apply_tag_to_selection(TagEditScreen *, enum TagType,
+                                             char *value, int32 value_len,
+                                             char *separator,
+                                             int32 separator_len);
 int32 tag_edit_screen_number_tracks(TagEditScreen *, bool);
 void tag_edit_screen_capitalize_first_letters(TagEditScreen *);
 void tag_edit_screen_lower_all_letters(TagEditScreen *);
