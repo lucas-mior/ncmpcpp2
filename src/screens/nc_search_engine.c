@@ -318,11 +318,10 @@ search_run_current(NcScreen *base_screen) {
             StrView initial = ncm_string_view(screen->constraints[pos],
                                               screen->constraint_lens[pos]);
 
-            prompt_status =
-                screen->hooks.prompt_constraint(screen->hooks.user,
-                                                metadata->name,
-                                                metadata->name_len,
-                                                initial, &value);
+            prompt_status = screen->hooks.prompt_constraint(screen->hooks.user,
+                                                            metadata->name,
+                                                            metadata->name_len,
+                                                            initial, &value);
         }
 
         if (prompt_status == SEARCH_ENGINE_PROMPT_ACCEPTED) {
