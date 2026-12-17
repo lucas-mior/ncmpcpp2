@@ -900,7 +900,8 @@ visualizer_screen_init(VisualizerScreen *screen, int32 start_x, int32 start_y,
                           &screen->visualizer_chars_len,
                           visualizer_chars, visualizer_chars_len);
         next = utf8_next_position(screen->visualizer_chars,
-                                  screen->visualizer_chars_len, 0);
+                                  screen->visualizer_chars_len,
+                                  0);
         screen->point_char_offset = 0;
         screen->point_char_len = next;
         screen->bar_char_offset = next;
