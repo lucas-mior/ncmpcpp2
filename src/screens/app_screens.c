@@ -1673,8 +1673,8 @@ song_info_render(void *user, NcSongInfoScreen *screen, NcBuffer *buffer) {
                 continue;
             }
             if (value.len > 0) {
-                STR_APPEND(&value, Config.tags_separator,
-                           Config.tags_separator_len);
+                STR_APPEND(&value,
+                           Config.tags_separator, Config.tags_separator_len);
             }
             STR_APPEND(&value, view.data, view.len);
         }
