@@ -60,8 +60,8 @@ void ncm_status_handle_server_error_value(MpdClient *, int32 code,
                                           char *, int32 message_len);
 void ncm_status_trace(MpdClient *, bool update_timer,
                       bool update_window_timeout, NcmError *);
-void ncm_status_set_database_update_observer(void (*)(void *), void *user);
-void ncm_status_set_playlist_update_observer(void (*)(void *), void *user);
+void ncm_status_set_database_update_observer(void (*)(void *), void *);
+void ncm_status_set_playlist_update_observer(void (*)(void *), void *);
 int32 ncm_status_apply_mpd_status(NcmMpdStatus *, uint32, NcmStatusHooks *,
                                   NcmError *);
 int32 ncm_status_update(MpdClient *, uint32, NcmError *);
