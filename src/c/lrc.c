@@ -323,7 +323,7 @@ lrc_parse(LrcDocument *document, char *data, int32 data_len, NcmError *err) {
                     uint8 left = (uint8)tag[i];
                     uint8 right = (uint8)offset[i];
 
-                    if (tolower(left) != tolower(right)) {
+                    if (ascii_to_lower(left) != ascii_to_lower(right)) {
                         is_offset = false;
                     }
                 }
