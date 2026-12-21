@@ -310,8 +310,7 @@ lrc_parse(LrcDocument *document, char *data, int32 data_len, NcmError *err) {
                 int32 offset_ms;
                 bool is_offset;
 
-                close = lrc_find_tag_close(line, line_len, cursor);
-                if (close < 0) {
+                if ((close = lrc_find_tag_close(line, line_len, cursor)) < 0) {
                     break;
                 }
 
