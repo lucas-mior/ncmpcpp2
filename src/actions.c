@@ -3071,6 +3071,7 @@ action_runtime_jump_to_position_in_song(void) {
     if (ncm_status_state_player() == NCM_STATUS_PLAYER_STOP) {
         return -NCM_ERROR_UNAVAILABLE;
     }
+
     total = ncm_status_state_total_time();
     song_position = ncm_status_state_current_song_position();
     if ((total == 0) || (song_position < 0)) {
@@ -3085,6 +3086,7 @@ action_runtime_jump_to_position_in_song(void) {
         str_free(&input);
         return 0;
     }
+
     if (action_runtime_parse_seek_position(input.data, input.len, total,
                                            &target) < 0) {
         str_free(&input);
@@ -3099,6 +3101,7 @@ action_runtime_jump_to_position_in_song(void) {
     if (ncm_mpd_client_seek_pos(&global_mpd, song_position, target, &err) < 0) {
         return action_runtime_mpd_error_status(&err);
     }
+
     (void)ncm_status_update_full(&global_mpd, NULL, &err);
     return 0;
 }
@@ -3168,6 +3171,7 @@ action_runtime_select_found_items(void) {
     if (!current_screen_can_search()) {
         return -NCM_ERROR_UNAVAILABLE;
     }
+
     constraint = current_screen_current_search_constraint();
     if ((constraint.data == NULL) || (constraint.len <= 0)) {
         return -NCM_ERROR_UNAVAILABLE;
@@ -3210,6 +3214,7 @@ action_runtime_select_found_items(void) {
         ncm_statusbar_print(Config.message_delay_time,
                             SL("Found items selected"));
     }
+
     nc_menu_highlight_position(menu, original, height);
     nc_screen_finish_list_change(app_controller_current_screen());
     return 0;
@@ -3299,6 +3304,7 @@ action_runtime_seek_relative(bool forward) {
     if (ncm_mpd_client_seek_pos(&global_mpd, position, target, &err) < 0) {
         return action_runtime_mpd_error_status(&err);
     }
+
     (void)ncm_status_update_full(&global_mpd, NULL, &err);
     return 0;
 }
@@ -3668,6 +3674,7 @@ action_runtime_toggle_browser_sort_mode(void) {
     if (!action_runtime_current_screen_is(SCREEN_TYPE_BROWSER)) {
         return -NCM_ERROR_UNAVAILABLE;
     }
+
     Config.browser_sort_mode += 1;
     if (Config.browser_sort_mode >= NCM_SORT_MODE_COUNT) {
         Config.browser_sort_mode = NCM_SORT_MODE_TYPE;
@@ -3712,6 +3719,7 @@ action_runtime_toggle_library_tag_type(void) {
     if (!action_runtime_current_screen_is(SCREEN_TYPE_MEDIA_LIBRARY)) {
         return -NCM_ERROR_UNAVAILABLE;
     }
+
     column = media_lib_screen_active_column(screen);
     if ((column != MEDIA_LIBRARY_COLUMN_TAGS)
         && ((media_lib_screen_column_len(screen) != 2)
@@ -3731,6 +3739,7 @@ action_runtime_toggle_media_lib_sort_mode(void) {
     if (!action_runtime_current_screen_is(SCREEN_TYPE_MEDIA_LIBRARY)) {
         return -NCM_ERROR_UNAVAILABLE;
     }
+
     if ((status = media_lib_screen_toggle_sort_mode(app_screen_media_lib(),
                                                     &sort_by_mtime)) < 0) {
         return status;
@@ -3756,6 +3765,7 @@ action_runtime_toggle_media_lib_columns(void) {
     if ((status = media_lib_screen_toggle_mode(screen, NULL)) < 0) {
         return status;
     }
+
     app_controller_request_current_screen_resize();
     return 0;
 }
@@ -3797,10 +3807,12 @@ action_runtime_toggle_replay_gain_mode(void) {
     if (ncm_mpd_client_set_replay_gain_mode(&global_mpd, mode, &err) < 0) {
         return action_runtime_mpd_error_status(&err);
     }
+
     ncm_error_clear(&err);
     if (ncm_mpd_client_get_replay_gain_mode(&global_mpd, &mode, &err) < 0) {
         return action_runtime_mpd_error_status(&err);
     }
+
     action_runtime_print_toggle(SL("Replay gain mode: "),
                                 NCM_MPD_REPLAY_GAIN_alias(mode));
     return 0;
@@ -4563,6 +4575,7 @@ action_runtime_edit_lyrics(void) {
     if (!success) {
         return action_runtime_mpd_error_status(&err);
     }
+
     ncm_error_clear(&err);
     return 0;
 }
@@ -4721,6 +4734,7 @@ action_runtime_mouse_event(void) {
         if (ncm_status_state_player() == NCM_STATUS_PLAYER_STOP) {
             return 0;
         }
+
         position = ncm_status_state_current_song_position();
         seconds = (ncm_status_state_total_time()*event->x / COLS);
         ncm_error_clear(&err);
@@ -5052,6 +5066,7 @@ action_availability_custom_can_run(enum ActionType type, int32 argument) {
         if (!action_runtime_playlist_edit_content_is_active()) {
             return false;
         }
+
         editor = app_screen_playlist_edit();
         content = playlist_edit_screen_content(editor);
         menu = nc_song_menu_base(content);
@@ -5080,6 +5095,7 @@ action_availability_custom_can_run(enum ActionType type, int32 argument) {
             item = browser_screen_current_item(app_screen_browser());
             return item && (ncm_mpd_item_kind(item) == NCM_MPD_ITEM_PLAYLIST);
         }
+
         return true;
     case ACTION_CROP_MAIN_PLAYLIST:
         return playlist_screen_song_len(app_screen_playlist()) > 1;
@@ -5106,6 +5122,7 @@ action_availability_custom_can_run(enum ActionType type, int32 argument) {
         if (!action_runtime_current_screen_is(SCREEN_TYPE_MEDIA_LIBRARY)) {
             return false;
         }
+
         library = app_screen_media_lib();
         column = media_lib_screen_active_column(library);
         return (column == MEDIA_LIBRARY_COLUMN_TAGS)
@@ -5480,6 +5497,7 @@ action_runtime_custom_run(ActionRuntime *runtime, enum ActionType type) {
         if ((status = action_runtime_add_item_to_playlist(false)) < 0) {
             return status;
         }
+
         app_controller_scroll_current_screen(NC_SCROLL_DOWN);
         nc_screen_finish_list_change(app_controller_current_screen());
         return 0;
@@ -5496,6 +5514,7 @@ action_runtime_custom_run(ActionRuntime *runtime, enum ActionType type) {
         if ((status = action_runtime_add_item_to_playlist(true)) < 0) {
             return status;
         }
+
         nc_screen_finish_list_change(app_controller_current_screen());
         return 0;
     }
@@ -5538,10 +5557,12 @@ action_runtime_custom_run(ActionRuntime *runtime, enum ActionType type) {
         if ((menu = action_runtime_current_menu()) == NULL) {
             return -NCM_ERROR_UNAVAILABLE;
         }
+
         source = action_runtime_menu_item_source(menu);
         if (ncm_menu_find_selected_range(menu, source, &first, &last) <= 0) {
             return -NCM_ERROR_UNAVAILABLE;
         }
+
         for (int32 i = first; i < last; i += 1) {
             (void)nc_menu_set_position_selected(menu, i, true);
         }
@@ -5554,6 +5575,7 @@ action_runtime_custom_run(ActionRuntime *runtime, enum ActionType type) {
         if ((menu = action_runtime_current_menu()) == NULL) {
             return -NCM_ERROR_UNAVAILABLE;
         }
+
         ncm_menu_reverse_selection(menu, action_runtime_menu_item_source(menu));
         ncm_statusbar_print(Config.message_delay_time,
                             SL("Selection reversed"));
@@ -5665,6 +5687,7 @@ action_run_execute(ActionRuntime *runtime, enum ActionType type,
             getter = (enum SongGetter)(run.argument - 1000);
             return action_runtime_scroll_by_tag(getter, true);
         }
+
         getter = (enum SongGetter)run.argument;
         return action_runtime_scroll_by_tag(getter, false);
     case ACTION_RUN_COLUMN:
@@ -5681,6 +5704,7 @@ action_run_execute(ActionRuntime *runtime, enum ActionType type,
         if (change < 0) {
             return -NCM_ERROR_UNAVAILABLE;
         }
+
         ncm_title_draw_current_header();
         return 0;
     case ACTION_RUN_MPD_SIMPLE:

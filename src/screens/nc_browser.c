@@ -252,7 +252,7 @@ browser_stat_local_path(char *path, int32 path_len, NcmFsStat *out,
         }
 
         message_len = SNPRINTF(message, "stat '%.*s': %s",
-                                        path_len, path, strerror(code));
+                                                 path_len, path, strerror(code));
         return ncm_error_set_status(err, -code, message, message_len);
     }
 
@@ -1685,7 +1685,7 @@ browser_delete_path_recursive(char *path, int32 path_len, NcmError *err) {
         }
 
         message_len = SNPRINTF(message, "rmdir '%.*s': %s",
-                               path_len, path, strerror(code));
+                                        path_len, path, strerror(code));
         status = ncm_error_set_status(err, -code, message, message_len);
         free2(copy, path_len + 1);
         return status;

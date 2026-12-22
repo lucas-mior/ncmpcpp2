@@ -53,6 +53,7 @@ app_state_switch_to_screen(NcScreen *screen) {
     if ((status = nc_screen_registry_switch_to(&screen_registry, screen)) < 0) {
         return status;
     }
+
     last_switch_has_changed_screen = changed_screen;
     return 0;
 }

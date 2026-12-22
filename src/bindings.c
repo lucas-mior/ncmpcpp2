@@ -31,19 +31,6 @@ bindings_error(NcmError *err, char *format, ...) {
     return;
 }
 
-static char *
-ncm_string_copy(char *string, int32 string_len, int32 *cap) {
-    char *result;
-
-    result = malloc2(string_len + 1);
-    if (string_len > 0) {
-        memcpy64(result, string, string_len);
-    }
-    result[string_len] = '\0';
-    *cap = string_len + 1;
-    return result;
-}
-
 static int32
 ncm_trim_start(char *string, int32 string_len) {
     int32 result = 0;
@@ -153,9 +140,9 @@ binding_action_copy(BindingAction *dest, BindingAction *source) {
     case BINDING_ACTION_RUN_EXTERNAL_CONSOLE_COMMAND:
         dest->argument.len = source->argument.len;
         if (source->argument.len > 0) {
-            dest->argument.data = ncm_string_copy(source->argument.data,
-                                                  source->argument.len,
-                                                  &dest->argument.cap);
+            dest->argument.data = xstrndup(source->argument.data,
+                                               source->argument.len);
+            dest->argument.cap = source->argument.len + 1;
         } else {
             dest->argument.data = NULL;
             dest->argument.cap = 0;
@@ -649,6 +636,7 @@ bindings_key_is_unbound(BindingsConfiguration *bindings, NcKey key) {
     if (key == NC_KEY_NONE) {
         return false;
     }
+
     at = bindings_key_index(bindings, key);
     return at < 0;
 }
@@ -876,6 +864,7 @@ binding_parse_directive(BindingAction *action, BindingDirective *directive,
                            argument.len, argument.data);
             return -NCM_ERROR_PARSE;
         }
+
         action->kind = BINDING_ACTION_PUSH_CHARACTERS;
         action->keys.len = 1;
         action->keys.data = malloc2(SIZEOF(*action->keys.data));
@@ -887,6 +876,7 @@ binding_parse_directive(BindingAction *action, BindingDirective *directive,
             bindings_error(err, "empty argument passed to push_characters");
             return -NCM_ERROR_PARSE;
         }
+
         action->kind = BINDING_ACTION_PUSH_CHARACTERS;
         action->keys.len = argument.len;
         action->keys.data = malloc2(action->keys.len
@@ -903,6 +893,7 @@ binding_parse_directive(BindingAction *action, BindingDirective *directive,
                            argument.len, argument.data);
             return -NCM_ERROR_PARSE;
         }
+
         action->kind = BINDING_ACTION_REQUIRE_SCREEN;
         return 0;
     case BINDING_DIRECTIVE_REQUIRE_RUNNABLE:
@@ -913,6 +904,7 @@ binding_parse_directive(BindingAction *action, BindingDirective *directive,
                            argument.len, argument.data);
             return -NCM_ERROR_PARSE;
         }
+
         action->kind = BINDING_ACTION_REQUIRE_RUNNABLE;
         return 0;
     case BINDING_DIRECTIVE_EXTERNAL_COMMAND:
@@ -923,12 +915,13 @@ binding_parse_directive(BindingAction *action, BindingDirective *directive,
                            directive->name_len, directive->name);
             return -NCM_ERROR_PARSE;
         }
+
         if (directive->kind == BINDING_DIRECTIVE_EXTERNAL_COMMAND) {
             action->kind = BINDING_ACTION_RUN_EXTERNAL_COMMAND;
         } else {
             action->kind = BINDING_ACTION_RUN_EXTERNAL_CONSOLE_COMMAND;
         }
-        action->argument.data = ncm_string_copy(argument.data, argument.len,
+        action->argument.data = xstrndup(argument.data, argument.len,
                                                 &action->argument.cap);
         action->argument.len = argument.len;
         return 0;
@@ -970,6 +963,7 @@ binding_parse_action_line(BindingAction *action, char *line, int32 line_len,
             bindings_error(err, "unknown action: '%.*s'", name_len, line);
             return -NCM_ERROR_PARSE;
         }
+
         action->kind = BINDING_ACTION_NORMAL;
         return 0;
     }
@@ -1042,7 +1036,7 @@ bindings_finalize_definition(BindingsConfiguration *bindings,
                 bindings->commands_cap = new_cap;
             }
 
-            copy.name = ncm_string_copy(command.name, command.name_len,
+            copy.name = xstrndup(command.name, command.name_len,
                                         &copy.name_cap);
             copy.name_len = command.name_len;
             copy.immediate = command.immediate;
@@ -1094,7 +1088,8 @@ bindings_config_read(BindingsConfiguration *bindings,
     NcKey key = NC_KEY_NONE;
     bool cmd_immediate = false;
 
-    path_copy = ncm_string_copy(path, path_len, &path_cap);
+    path_copy = xstrndup(path, path_len);
+    path_cap = path_len + 1;
     if (!ncm_fs_path_is_existing(path, path_len)) {
         free2(path_copy, path_cap);
         return 0;
@@ -1164,7 +1159,7 @@ bindings_config_read(BindingsConfiguration *bindings,
                 break;
             }
             free2(cmd_name, cmd_name_cap);
-            cmd_name = ncm_string_copy(enclosed.data, enclosed.len,
+            cmd_name = xstrndup(enclosed.data, enclosed.len,
                                        &cmd_name_cap);
             cmd_name_len = enclosed.len;
             if (ncm_extract_enclosed(current_line + start, len - start,
@@ -1218,7 +1213,7 @@ bindings_config_read(BindingsConfiguration *bindings,
                 break;
             }
             free2(key_name, key_name_cap);
-            key_name = ncm_string_copy(enclosed.data, enclosed.len,
+            key_name = xstrndup(enclosed.data, enclosed.len,
                                        &key_name_cap);
             key_name_len = enclosed.len;
             in_progress = IN_PROGRESS_KEY;
