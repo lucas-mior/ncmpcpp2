@@ -250,6 +250,7 @@ NCM_ARRAY_FUNC(_append_move)(NCM_ARRAY_TYPE *array, NCM_ARRAY_ITEM_TYPE *item) {
     if ((array == NULL) || (item == NULL)) {
         return;
     }
+
     if (DEBUGGING && array->items) {
         ASSERT_OUTSIDE(item, array->items, array->items + array->cap);
     }
