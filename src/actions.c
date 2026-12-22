@@ -763,6 +763,7 @@ action_runtime_search_prompt_apply(ActionRuntimeSearchPrompt *state,
     if (finish_status < 0) {
         return finish_status;
     }
+
     if (found) {
         *found = last_found;
     }
