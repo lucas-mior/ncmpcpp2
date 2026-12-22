@@ -652,6 +652,7 @@ ncm_format_render_expr(NcmFormatExpr *expr, NcmSong *song,
         if (expr->text.len <= 0) {
             return NCM_FORMAT_RESULT_EMPTY;
         }
+
         if (*no_output <= 0) {
             ncm_format_emit_text(cb, output,
                                  expr->text.data, expr->text.len, NULL);
