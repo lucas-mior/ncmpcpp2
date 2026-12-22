@@ -246,8 +246,7 @@ browser_stat_local_path(char *path, int32 path_len, NcmFsStat *out,
     out->exists = false;
 
     if (stat(path, &statbuf) != 0) {
-        code = errno;
-        if (code == ENOENT) {
+        if ((code = errno) == ENOENT) {
             return ncm_error_ok(err);
         }
 
