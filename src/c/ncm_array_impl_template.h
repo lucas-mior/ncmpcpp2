@@ -141,6 +141,7 @@ NCM_ARRAY_FUNC(_swap)(NCM_ARRAY_TYPE *left, NCM_ARRAY_TYPE *right) {
     if (right == NULL) {
         return;
     }
+
     temp = *left;
     *left = *right;
     *right = temp;
