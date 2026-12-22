@@ -1025,6 +1025,7 @@ action_runtime_add_random_items(void) {
                                "number"));
         return 0;
     }
+
     str_free(&input);
     count = (int32)parsed;
     if (count <= 0) {
