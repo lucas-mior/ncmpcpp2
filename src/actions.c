@@ -475,6 +475,7 @@ action_runtime_volume(int32 change) {
     if (ncm_mpd_client_change_volume(&global_mpd, change, &err) < 0) {
         return action_runtime_mpd_error_status(&err);
     }
+
     (void)ncm_status_update_full(&global_mpd, NULL, &err);
     return 0;
 }
