@@ -224,6 +224,7 @@ lrc_parse_line_entries(LrcDocument *document, char *line, int32 line_len,
             if (minutes > (MAXOF(value) - seconds)/60) {
                 return lrc_malformed_line(err);
             }
+
             value = minutes*60 + seconds;
             if (value > (MAXOF(value) - milliseconds)/1000) {
                 return lrc_malformed_line(err);
