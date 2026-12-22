@@ -737,6 +737,7 @@ ncm_format_render_expr(NcmFormatExpr *expr, NcmSong *song,
         if (result == NCM_FORMAT_RESULT_MISSING) {
             return NCM_FORMAT_RESULT_EMPTY;
         }
+
         if ((*no_output <= 0) && (result == NCM_FORMAT_RESULT_OK)) {
             result = NCM_FORMAT_RESULT_EMPTY;
             for (int32 i = 0; i < expr->list.len; i += 1) {
