@@ -4169,6 +4169,7 @@ tag_edit_generate_filename(MutableSong *song,
         ncm_song_destroy(&format_song);
         return status;
     }
+
     {
         String uri = {0};
 

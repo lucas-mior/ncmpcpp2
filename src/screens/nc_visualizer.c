@@ -1256,7 +1256,6 @@ visualizer_screen_split_stereo(VisualizerScreen *screen,
 void
 visualizer_screen_apply_auto_scale(VisualizerScreen *screen,
                                    int16 *samples, int32 samples_len) {
-
     if (!screen->autoscale) {
         return;
     }

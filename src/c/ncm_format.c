@@ -87,6 +87,7 @@ parse_color_component(char *data, int32 data_len,
     if ((value < lower_bound) || (value > 256)) {
         return -NCM_ERROR_PARSE;
     }
+
     *result = (int16)(value - 1);
     return 0;
 }
@@ -142,6 +143,7 @@ ncm_format_parse_named_color(NcmFormatExpr *expr, char *data, int32 len) {
                               &background) < 0) {
         return -NCM_ERROR_PARSE;
     }
+
     expr->color = nc_color_make(foreground, background, false, false);
     return 0;
 }
