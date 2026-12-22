@@ -192,7 +192,6 @@ browser_load_mpd_items(BrowserScreen *screen, NcmMpdItemArray *items) {
     browser_screen_sort(screen);
 
     if (screen->filter_enabled) {
-
         nc_menu_apply_filter(menu);
     } else {
         nc_menu_show_all_items(menu);
