@@ -239,15 +239,14 @@ nc_key_parse(char *string, int32 string_len) {
             return result;
         }
 
-        if ((string_len >= 2) && (string_len <= 3)
-            && (string[0] == 'f')) {
+        if (BETWEEN(string_len, 2, 3) && (string[0] == 'f')) {
             int32 n;
             char buffer[4];
 
             memcpy64(buffer, string + 1, string_len - 1);
             buffer[string_len - 1] = '\0';
             n = (int32)atoi2(buffer, string_len);
-            if ((n >= 1) && (n <= 12)) {
+            if (BETWEEN(n, 1, 12)) {
                 result = NC_KEY_F1 + (NcKey)n - 1;
             }
         }
@@ -291,7 +290,7 @@ nc_key_name(NcKey key, char *buffer, int32 buffer_len) {
         return result;
     }
 
-    if ((key >= NC_KEY_CTRL_A) && (key <= NC_KEY_CTRL_Z)) {
+    if (BETWEEN(key, NC_KEY_CTRL_A, NC_KEY_CTRL_Z)) {
         result = fmt_sprintf(buffer, buffer_len,
                              "Ctrl-%c", (char)('A' + key - NC_KEY_CTRL_A));
     } else if (key == NC_KEY_CTRL_LEFT_BRACKET) {
@@ -313,10 +312,10 @@ nc_key_name(NcKey key, char *buffer, int32 buffer_len) {
     } else if (key & NC_KEY_SHIFT) {
         nc_key_name(key & ~NC_KEY_SHIFT, rest, LENGTH(rest));
         result = fmt_sprintf(buffer, buffer_len, "Shift-%s", rest);
-    } else if ((key >= NC_KEY_F1) && (key <= NC_KEY_F9)) {
+    } else if (BETWEEN(key, NC_KEY_F1, NC_KEY_F9)) {
         result = fmt_sprintf(buffer, buffer_len, "F%c",
                                                  (char)('1' + key - NC_KEY_F1));
-    } else if ((key >= NC_KEY_F10) && (key <= NC_KEY_F12)) {
+    } else if (BETWEEN(key, NC_KEY_F10, NC_KEY_F12)) {
         result = fmt_sprintf(buffer, buffer_len,
                              "F1%c", (char)('0' + key - NC_KEY_F10));
     } else {
@@ -1214,7 +1213,7 @@ nc_window_get_input_char(NcWindow *window, int32 key) {
 
             key -= '0';
             delim = nc_window_parse_number(window, &key);
-            if ((key >= 2) && (key <= 8)) {
+            if (BETWEEN(key, 2, 8)) {
                 NcKey modifier;
 
                 switch (delim) {

@@ -42,7 +42,7 @@ ncm_option_parser_parse_line(char *line, int32 line_len,
     result->value_len = 0;
     *parsed = false;
 
-    if (line_len == 0) {
+    if (line_len <= 0) {
         return 0;
     }
 

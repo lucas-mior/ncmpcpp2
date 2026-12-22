@@ -1097,7 +1097,7 @@ ncm_status_changes_player_state(void) {
         if (state_window && ncm_statusbar_is_unlocked()
             && Config.statusbar_visibility) {
             nc_window_go_to_xy(state_window, 0, 1);
-            if (player_state_len == 0) {
+            if (player_state_len <= 0) {
                 nc_window_apply_term_manip(state_window, NC_TERM_CLEAR_TO_EOL);
             } else {
                 nc_window_apply_format(state_window, NC_FORMAT_BOLD);

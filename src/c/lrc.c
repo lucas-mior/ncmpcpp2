@@ -241,7 +241,7 @@ lrc_parse_line_entries(LrcDocument *document, char *line, int32 line_len,
             }
 
             value += document->offset_ms;
-            if ((value < INT32_MIN) || (value > INT32_MAX)) {
+            if (!BETWEEN(value, INT32_MIN, INT32_MAX)) {
                 return lrc_malformed_line(err);
             }
 
@@ -334,8 +334,8 @@ lrc_parse(LrcDocument *document, char *data, int32 data_len, NcmError *err) {
                         lrc_document_destroy_unchecked(&parsed);
                         return status;
                     }
-                    if ((signed_value < MINOF(offset_ms))
-                        || (signed_value > MAXOF(offset_ms))) {
+                    if (!BETWEEN(signed_value,
+                                 MINOF(offset_ms), MAXOF(offset_ms))) {
                         status = lrc_malformed_offset(err);
                         lrc_document_destroy_unchecked(&parsed);
                         return status;

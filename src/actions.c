@@ -121,8 +121,8 @@ current_screen_apply_filter(char *pattern, int32 pattern_len, NcmError *err) {
     int32 status;
 
     if ((status = nc_screen_apply_filter(screen, pattern, pattern_len,
-                                         Config.regular_expressions, err))
-        < 0) {
+                                         Config.regular_expressions,
+                                         err)) < 0) {
         if (!ncm_error_is_set(err)) {
             return ncm_error_set_status(err, status,
                                         SL("screen cannot filter"));
@@ -192,8 +192,8 @@ action_runtime_switch_to_screen(enum ScreenType type) {
     if ((type != SCREEN_TYPE_SELECTED_ITEMS_ADD)
         && action_runtime_current_screen_is(SCREEN_TYPE_SELECTED_ITEMS_ADD)) {
         adder = app_screen_selected_items_add();
-        if ((status = selected_items_add_screen_return_to_previous(adder))
-            < 0) {
+        if ((status =
+                 selected_items_add_screen_return_to_previous(adder)) < 0) {
             return status;
         }
     }
@@ -623,7 +623,7 @@ ncm_action_immediate_cmd_prompt_should_stop(String *previous,
         text_len = 0;
     }
 
-    if ((previous->len == text_len) && ((text_len == 0)
+    if ((previous->len == text_len) && ((text_len <= 0)
             || (memcmp64(previous->data, text, text_len) == 0))) {
         return false;
     }
@@ -894,7 +894,7 @@ action_runtime_set_crossfade(void) {
     }
 
     if ((parse_integer(input.data, input.len, &parsed) < 0)
-        || (parsed < 0) || (parsed > MAXOF(seconds))) {
+        || !BETWEEN(parsed, 0, MAXOF(seconds))) {
         str_free(&input);
         ncm_statusbar_print(Config.message_delay_time,
                             SL("Crossfade must be a non-negative number"));
@@ -935,7 +935,7 @@ action_runtime_set_volume(void) {
     }
 
     if ((parse_integer(input.data, input.len, &parsed) < 0)
-        || (parsed < 0) || (parsed > 100)) {
+        || !BETWEEN(parsed, 0, 100)) {
         str_free(&input);
         ncm_statusbar_print(Config.message_delay_time,
                             SL("Volume must be between 0 and 100"));
@@ -1029,7 +1029,7 @@ action_runtime_add_random_items(void) {
     }
 
     if ((parse_integer(input.data, input.len, &parsed) < 0)
-        || (parsed < 0) || (parsed > MAXOF(count))) {
+        || !BETWEEN(parsed, 0, MAXOF(count))) {
         str_free(&input);
         ncm_statusbar_print(Config.message_delay_time,
                             SL("Random item count must be a non-negative "
@@ -1240,7 +1240,7 @@ action_runtime_parse_seek_position(char *text, int32 text_len, int32 total,
             }
             if ((parse_integer(text, first_colon, &first) < 0)
                 || (parse_integer(text + first_colon + 1, 2, &second) < 0)
-                || (first < 0) || (second < 0) || (second > 60)) {
+                || (first < 0) || !BETWEEN(second, 0, 60)) {
                 return -NCM_ERROR_PARSE;
             }
 
@@ -1253,8 +1253,8 @@ action_runtime_parse_seek_position(char *text, int32 text_len, int32 total,
             if ((parse_integer(text, first_colon, &first) < 0)
                 || (parse_integer(text + first_colon + 1, 2, &second) < 0)
                 || (parse_integer(text + second_colon + 1, 2, &third) < 0)
-                || (first < 0) || (second < 0) || (third < 0)
-                || (second > 60) || (third > 60)) {
+                || (first < 0)
+                || !BETWEEN(second, 0, 60) || !BETWEEN(third, 0, 60)) {
                 return -NCM_ERROR_PARSE;
             }
 
@@ -1274,8 +1274,8 @@ action_runtime_parse_seek_position(char *text, int32 text_len, int32 total,
         if (number_len <= 0) {
             return -NCM_ERROR_PARSE;
         }
-        if ((parse_integer(text, number_len, &first) < 0) || (first < 0)
-            || (first > MAXOF(*position))) {
+        if ((parse_integer(text, number_len, &first) < 0)
+            || !BETWEEN(first, 0, MAXOF(*position))) {
             return -NCM_ERROR_PARSE;
         }
 
@@ -1289,8 +1289,8 @@ action_runtime_parse_seek_position(char *text, int32 text_len, int32 total,
     if (number_len <= 0) {
         return -NCM_ERROR_PARSE;
     }
-    if ((parse_integer(text, number_len, &first) < 0) || (first < 0)
-        || (first > 100)) {
+    if ((parse_integer(text, number_len, &first) < 0)
+        || !BETWEEN(first, 0, 100)) {
         return -NCM_ERROR_PARSE;
     }
 
@@ -2780,7 +2780,7 @@ action_runtime_move_main_playlist_items_to(void) {
     }
 
     action_runtime_sort_positions(positions, count, false);
-    if ((target >= positions[0]) && (target <= positions[count - 1])) {
+    if (BETWEEN(target, positions[0], positions[count - 1])) {
         free2(positions, item_len*SIZEOF(*positions));
         return 0;
     }
@@ -2887,7 +2887,7 @@ action_runtime_move_playlist_edit_items_to(void) {
     }
 
     action_runtime_sort_positions(positions, count, false);
-    if ((target >= positions[0]) && (target <= positions[count - 1])) {
+    if (BETWEEN(target, positions[0], positions[count - 1])) {
         ncm_playlist_destroy(&playlist);
         free2(positions, item_len*SIZEOF(*positions));
         return 0;
@@ -3100,7 +3100,7 @@ action_runtime_set_selected_items_priority(void) {
     }
 
     if ((parse_integer(input.data, input.len, &parsed) < 0)
-        || (parsed < 0) || (parsed > 255)) {
+        || !BETWEEN(parsed, 0, 255)) {
         str_free(&input);
         ncm_statusbar_print(Config.message_delay_time,
                             SL("Priority must be between 0 and 255"));
@@ -3395,8 +3395,8 @@ action_runtime_jump_to_browser(void) {
     }
 
     if (!action_runtime_current_screen_is(SCREEN_TYPE_BROWSER)) {
-        if ((status = action_runtime_switch_to_screen(SCREEN_TYPE_BROWSER))
-            < 0) {
+        if ((status =
+                 action_runtime_switch_to_screen(SCREEN_TYPE_BROWSER)) < 0) {
             ncm_song_destroy(&song);
             return status;
         }
@@ -3871,8 +3871,8 @@ action_runtime_toggle_replay_gain_mode(void) {
 
     ncm_statusbar_print(0, SL("Replay gain: off [o], track [t], album [a]"));
     choice = 'o';
-    if ((status = ncm_statusbar_prompt_return_one_of(window, "ota", 3, &choice))
-        < 0) {
+    if ((status = ncm_statusbar_prompt_return_one_of(window, "ota", 3,
+                                                     &choice)) < 0) {
         return status;
     }
     if (status == 0) {
@@ -4069,7 +4069,7 @@ action_runtime_toggle_screen_lock(void) {
         }
 
         if ((parse_integer(input.data, input.len, &parsed) < 0)
-            || (parsed < MINOF(part)) || (parsed > MAXOF(part))) {
+            || !BETWEEN(parsed, MINOF(part), MAXOF(part))) {
             action_runtime_print_message(SL("Invalid value: "),
                                          input.data, input.len, SL(""));
             str_free(&input);
@@ -4080,7 +4080,7 @@ action_runtime_toggle_screen_lock(void) {
         str_free(&input);
     }
 
-    if ((part < 20) || (part > 80)) {
+    if (!BETWEEN(part, 20, 80)) {
         str_printf(&message,
                   "Error: value is out of bounds ([20, 80] expected, %d given)",
                   part);
@@ -4360,8 +4360,8 @@ action_runtime_edit_library_tag(void) {
         }
 
         action_runtime_print_updating_song(song);
-        if ((status = mutable_song_write(&mutable_song, Config.mpd_music_dir))
-            < 0) {
+        if ((status = mutable_song_write(&mutable_song,
+                                         Config.mpd_music_dir)) < 0) {
             StrView name;
 
             if (action_runtime_song_filename_or_uri_view(song, &name)) {
@@ -4476,8 +4476,8 @@ action_runtime_edit_library_album(void) {
             if ((status =
                      action_runtime_shared_directory_update(&shared_directory,
                                                             valid,
-                                                            dir.data, dir.len))
-                < 0) {
+                                                            dir.data,
+                                                            dir.len)) < 0) {
                 break;
             }
         }

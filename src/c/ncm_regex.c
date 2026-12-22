@@ -54,7 +54,7 @@ ncm_regex_compile(NcmRegex *regex, char *pattern, int32 pattern_len,
 
     ncm_regex_destroy(regex);
 
-    if (pattern_len == 0) {
+    if (pattern_len <= 0) {
         STR_APPEND(&compiled_pattern, "^");
     } else if (flags & NCM_REGEX_LITERAL) {
         char c;

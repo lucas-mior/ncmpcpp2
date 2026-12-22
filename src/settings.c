@@ -298,10 +298,10 @@ settings_parse_single_color(char *value, int32 value_len, bool background,
     }
 
     if (background) {
-        if ((parsed < 0) || (parsed > 256)) {
+        if (!BETWEEN(parsed, 0, 256)) {
             return settings_invalid_value(err, value, value_len);
         }
-    } else if ((parsed < 1) || (parsed > 256)) {
+    } else if (!BETWEEN(parsed, 1, 256)) {
         return settings_invalid_value(err, value, value_len);
     }
     if (parsed == 0) {
@@ -531,7 +531,7 @@ settings_parse_ratio(NcmInt32Array *array, char *value, int32 value_len,
         if (parse_integer(value + start, end - start, &parsed) < 0) {
             return settings_invalid_value(err, value, value_len);
         }
-        if ((parsed < 0) || (parsed > INT32_MAX)) {
+        if (!BETWEEN(parsed, 0, INT32_MAX)) {
             return settings_invalid_value(err, value, value_len);
         }
 
@@ -662,7 +662,7 @@ settings_parse_columns(ColumnArray *columns, NcmFormatAst *format,
             str_free(&tag);
             return settings_invalid_value(err, value, value_len);
         }
-        if ((width_value < 0) || (width_value > MAXOF(parsed_width))) {
+        if (!BETWEEN(width_value, 0, MAXOF(parsed_width))) {
             str_free(&width);
             str_free(&color);
             str_free(&tag);
@@ -763,7 +763,7 @@ settings_parse_look(String *look, char *value, int32 value_len,
                     NcmError *err) {
     int32 characters = utf8_characters(value, value_len);
 
-    if ((characters < min_chars) || (characters > max_chars)) {
+    if (!BETWEEN(characters, min_chars, max_chars)) {
         return settings_invalid_value(err, value, value_len);
     }
 

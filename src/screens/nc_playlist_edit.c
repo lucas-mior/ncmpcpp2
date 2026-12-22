@@ -290,8 +290,8 @@ playlist_edit_has_current_playlist_path(PlaylistEditScreen *screen,
                                         char **path, int32 *path_len) {
     NcmPlaylist *playlist;
 
-    if ((playlist = nc_playlist_entry_menu_current(&screen->playlists))
-        == NULL) {
+    if ((playlist =
+             nc_playlist_entry_menu_current(&screen->playlists)) == NULL) {
         return false;
     }
 
@@ -1354,8 +1354,8 @@ playlist_edit_screen_reload_content_from_mpd(PlaylistEditScreen *screen,
         return ncm_error_set_status(err, -EINVAL,
                                     SL("missing playlist editor"));
     }
-    if ((playlist = nc_playlist_entry_menu_current(&screen->playlists))
-        == NULL) {
+    if ((playlist =
+             nc_playlist_entry_menu_current(&screen->playlists)) == NULL) {
         return ncm_error_set_status(err, -EINVAL, SL("missing playlist"));
     }
 
@@ -1557,9 +1557,9 @@ playlist_edit_locate_song_in_playlist_range(PlaylistEditScreen *screen,
                                                                    err)) < 0) {
             return status;
         }
-        if ((status = playlist_edit_highlight_content_position(screen,
-                                                               song_index))
-            < 0) {
+        if ((status =
+                 playlist_edit_highlight_content_position(screen,
+                                                          song_index)) < 0) {
             return ncm_error_set_status(err, status,
                                         SL("song is not in playlist view"));
         }
@@ -1589,10 +1589,9 @@ playlist_edit_screen_locate_song(PlaylistEditScreen *screen,
     playlists = nc_playlist_entry_menu_base(&screen->playlists);
     if ((nc_menu_all_item_len(playlists) <= 0)
         || screen->playlists_update_requested) {
-        if ((status = playlist_edit_screen_reload_playlists_from_mpd(screen,
-                                                                     client,
-                                                                     err))
-            < 0) {
+        if ((status =
+                 playlist_edit_screen_reload_playlists_from_mpd(screen, client,
+                                                                err)) < 0) {
             return status;
         }
     }
@@ -1677,8 +1676,8 @@ playlist_edit_screen_current_playlist(PlaylistEditScreen *screen,
     if ((screen == NULL) || (playlist == NULL)) {
         return -EINVAL;
     }
-    if ((current = nc_playlist_entry_menu_current(&screen->playlists))
-        == NULL) {
+    if ((current =
+             nc_playlist_entry_menu_current(&screen->playlists)) == NULL) {
         return 0;
     }
 

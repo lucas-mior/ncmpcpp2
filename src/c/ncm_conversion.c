@@ -69,7 +69,7 @@ ncm_parse_double(char *source, int32 source_len, double *out, NcmError *err) {
 
 int32
 ncm_bounds_check_i64(int64 value, int64 lbound, int64 ubound, NcmError *err) {
-    if ((value < lbound) || (value > ubound)) {
+    if (!BETWEEN(value, lbound, ubound)) {
         char message[256];
         int32 len;
 
@@ -86,7 +86,7 @@ ncm_bounds_check_i64(int64 value, int64 lbound, int64 ubound, NcmError *err) {
 int32
 ncm_bounds_check_f64(double value, double lbound, double ubound,
                      NcmError *err) {
-    if ((value < lbound) || (value > ubound)) {
+    if (!BETWEEN(value, lbound, ubound)) {
         char message[256];
         int32 len;
 

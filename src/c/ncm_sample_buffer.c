@@ -27,7 +27,7 @@ ncm_sample_buffer_put(NcmSampleBuffer *buffer,
     if (buffer == NULL) {
         return -EINVAL;
     }
-    if ((buffer->len < 0) || (buffer->cap < 0) || (buffer->len > buffer->cap)) {
+    if ((buffer->cap < 0) || !BETWEEN(buffer->len, 0, buffer->cap)) {
         return -EINVAL;
     }
     if (samples_len <= 0) {

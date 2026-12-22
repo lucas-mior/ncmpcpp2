@@ -263,8 +263,8 @@ ncm_mpd_item_song_copy_internal(NcmSong *dest, void *mpd_song,
                 }
                 if ((status = ncm_song_add_property(&replacement,
                                                     name, strlen32(name),
-                                                    value, strlen32(value)))
-                    < 0) {
+                                                    value,
+                                                    strlen32(value))) < 0) {
                     ncm_song_destroy(&replacement);
                     return status;
                 }
@@ -453,8 +453,8 @@ ncm_mpd_item_from_entity_copy(NcmMpdItem *item, void *mpd_entity) {
         replacement.kind = NCM_MPD_ITEM_PLAYLIST;
         replacement.playlist = (NcmPlaylist){0};
         playlist = &replacement.playlist;
-        if ((status = ncm_mpd_item_playlist_from_mpd_playlist(playlist, source))
-            < 0) {
+        if ((status = ncm_mpd_item_playlist_from_mpd_playlist(playlist,
+                                                              source)) < 0) {
             ncm_mpd_item_destroy(&replacement);
             return status;
         }

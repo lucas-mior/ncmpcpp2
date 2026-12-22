@@ -527,11 +527,11 @@ ncm_config_options_apply(NcmConfigurationOptions *options, NcmError *err) {
     if (env_port) {
         int64 parsed_port;
 
-        if ((status = parse_integer(env_port, strlen32(env_port), &parsed_port))
-            < 0) {
+        if ((status = parse_integer(env_port, strlen32(env_port),
+                                    &parsed_port)) < 0) {
             return ncm_error_set_status(err, status, SL("invalid MPD_PORT"));
         }
-        if ((parsed_port < 0) || (parsed_port > 65535)) {
+        if (!BETWEEN(parsed_port, 0, 65535)) {
             return ncm_error_set_status(err, -ERANGE,
                                         SL("MPD_PORT is out of range"));
         }

@@ -658,9 +658,9 @@ lyrics_append_slug_profile(String *buffer, enum LyricsSlugProfile profile,
             continue;
         }
         if ((rune == 0x00a0) || (rune == 0x1680)
-            || ((rune >= 0x2000) && (rune <= 0x200a))
+            || BETWEEN(rune, 0x2000, 0x200a)
             || (rune == 0x202f) || (rune == 0x205f) || (rune == 0x3000)
-            || ((rune >= 0x2010) && (rune <= 0x2015)) || (rune == 0x2212)) {
+            || BETWEEN(rune, 0x2010, 0x2015) || (rune == 0x2212)) {
             if (wrote && !compact) {
                 pending_separator = true;
             }
@@ -1233,7 +1233,7 @@ lyrics_url_path_end(char *url, int32 url_len, int32 path_start) {
     int32 path_end = path_start;
 
     if ((url == NULL) || (url_len <= 0)
-        || (path_start < 0) || (path_start > url_len)) {
+        || !BETWEEN(path_start, 0, url_len)) {
         return -1;
     }
 
@@ -1508,13 +1508,13 @@ lyrics_decode_quoted(String *out, char *data, int32 data_len,
 
             i += 4;
             rune = first;
-            if ((first >= 0xd800) && (first <= 0xdbff)
+            if (BETWEEN(first, 0xd800, 0xdbff)
                 && (i + 6 <= data_len) && (data[i] == '\\')
                 && (data[i + 1] == 'u')) {
                 uint32 second;
 
                 if ((lyrics_parse_hex4(data, data_len, i + 2, &second) == 0)
-                    && (second >= 0xdc00) && (second <= 0xdfff)) {
+                    && BETWEEN(second, 0xdc00, 0xdfff)) {
                     rune = 0x10000 + ((first - 0xd800) << 10)
                            + (second - 0xdc00);
                     i += 6;
@@ -1550,7 +1550,7 @@ lyrics_json_value_start(char *data, int32 data_len,
     int32 key_pos;
     int32 pos;
 
-    if ((data_len == 0) || (start >= data_len)) {
+    if ((data_len <= 0) || (start >= data_len)) {
         return -NCM_ERROR_NOT_FOUND;
     }
 

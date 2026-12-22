@@ -9,3 +9,8 @@ These implementations maintain the application's owned char * plus length
 field representation. The cbase String API owns a String value and does not
 operate on these paired fields. Replacing these helpers would require a broad
 migration across existing call sites.
+
+STYLE-IF-LEN-ZERO src/screens/nc_playlist_edit.c:489
+last_known_content_len uses -1 as a sentinel for "unknown", while 0 means that
+the playlist is known to be empty. Using <= 0 would treat an unknown length as
+empty and skip fetching the playlist content.

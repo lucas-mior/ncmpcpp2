@@ -989,7 +989,7 @@ bindings_finalize_definition(BindingsConfiguration *bindings,
     if (in_progress == 0) {
         return 0;
     }
-    if (actions->actions_len == 0) {
+    if (actions->actions_len <= 0) {
         if (in_progress == 1) {
             bindings_error(err,
                            "definition of command '%.*s' cannot be empty",

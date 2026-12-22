@@ -86,7 +86,7 @@ parse_color_component(char *data, int32 data_len,
     } else {
         lower_bound = 1;
     }
-    if ((value < lower_bound) || (value > 256)) {
+    if (!BETWEEN(value, lower_bound, 256)) {
         return -NCM_ERROR_PARSE;
     }
 
