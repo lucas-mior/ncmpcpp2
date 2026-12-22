@@ -938,6 +938,7 @@ action_runtime_set_volume(void) {
     if (ncm_mpd_client_set_volume(&global_mpd, volume, &err) < 0) {
         return action_runtime_mpd_error_status(&err);
     }
+
     str_printf(&message, "Volume set to %d%%", volume);
     ncm_statusbar_print(Config.message_delay_time, message.data, message.len);
     str_free(&message);
