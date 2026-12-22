@@ -486,7 +486,7 @@ playlist_edit_update_callback(NcScreen *screen) {
         if (editor->content_update_requested && displayed_is_current) {
             content_fetch_due = true;
         } else if (!displayed_is_current
-                   && !((editor->last_known_content_len == 0)
+                   && !((editor->last_known_content_len <= 0)
                         && editor->displayed_playlist_valid)
                    && (nc_menu_item_len(content) <= 0)) {
             if (editor->fetching_delay_ms < 0) {
