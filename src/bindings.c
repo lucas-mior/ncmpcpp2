@@ -550,8 +550,7 @@ bindings_key_lower_bound(BindingsConfiguration *bindings, NcKey key) {
 }
 
 static int32
-bindings_cmd_idx(BindingsConfiguration *bindings,
-                 char *name, int32 name_len) {
+bindings_cmd_idx(BindingsConfiguration *bindings, char *name, int32 name_len) {
     int32 at;
 
     at = bindings_cmd_lower_bound(bindings, name, name_len);
