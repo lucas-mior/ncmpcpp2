@@ -32,6 +32,7 @@ write_data(char *buffer, size_t size, size_t nmemb, void *data) {
         || (bytes > (size_t)(INT32_MAX - writer->buffer->len - 1))) {
         return 0;
     }
+
     if (bytes > 0) {
         STR_APPEND(writer->buffer, buffer, (int32)bytes);
     }
