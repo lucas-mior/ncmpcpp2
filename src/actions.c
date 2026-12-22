@@ -341,6 +341,7 @@ action_runtime_playlist_remove_song(NcmSong *song, NcmError *err) {
         ncm_error_set(err, EINVAL, SL("missing playlist screen"));
         return -NCM_ERROR_UNAVAILABLE;
     }
+
     menu = nc_song_menu_base(song_menu);
     count = nc_menu_all_item_len(menu);
 
