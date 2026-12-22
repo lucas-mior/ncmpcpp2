@@ -550,7 +550,7 @@ bindings_key_lower_bound(BindingsConfiguration *bindings, NcKey key) {
 }
 
 static int32
-bindings_cmd_index(BindingsConfiguration *bindings,
+bindings_cmd_idx(BindingsConfiguration *bindings,
                    char *name, int32 name_len) {
     int32 at;
 
@@ -564,7 +564,7 @@ bindings_cmd_index(BindingsConfiguration *bindings,
 }
 
 static int32
-bindings_key_index(BindingsConfiguration *bindings, NcKey key) {
+bindings_key_idx(BindingsConfiguration *bindings, NcKey key) {
     int32 at;
 
     at = bindings_key_lower_bound(bindings, key);
@@ -580,7 +580,7 @@ bindings_bind(BindingsConfiguration *bindings, NcKey key, Binding *binding) {
     NcmKeyBindings *key_bindings;
     Binding copy;
 
-    at = bindings_key_index(bindings, key);
+    at = bindings_key_idx(bindings, key);
     if (at < 0) {
         NcmKeyBindings item;
 
@@ -637,7 +637,7 @@ bindings_key_is_unbound(BindingsConfiguration *bindings, NcKey key) {
         return false;
     }
 
-    at = bindings_key_index(bindings, key);
+    at = bindings_key_idx(bindings, key);
     return at < 0;
 }
 
@@ -1013,7 +1013,7 @@ bindings_finalize_definition(BindingsConfiguration *bindings,
 
         binding_copy(&command.binding, actions);
 
-        if (bindings_cmd_index(bindings, command.name, command.name_len) >= 0) {
+        if (bindings_cmd_idx(bindings, command.name, command.name_len) >= 0) {
             bindings_error(err,
                            "redefinition of command '%.*s'",
                            command.name_len, command.name);
@@ -1285,7 +1285,7 @@ bindings_config_find_command(BindingsConfiguration *bindings,
                              char *name, int32 name_len) {
     int32 at;
 
-    at = bindings_cmd_index(bindings, name, name_len);
+    at = bindings_cmd_idx(bindings, name, name_len);
     if (at < 0) {
         return NULL;
     }
@@ -1303,7 +1303,7 @@ bindings_config_get(BindingsConfiguration *bindings, NcKey key,
 
     result->data = NULL;
     result->len = 0;
-    at = bindings_key_index(bindings, key);
+    at = bindings_key_idx(bindings, key);
     if (at < 0) {
         return 0;
     }

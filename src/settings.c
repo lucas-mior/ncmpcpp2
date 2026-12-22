@@ -1244,7 +1244,7 @@ config_read(Configuration *config, StrViewList *config_paths,
             char *line_end;
             char *next;
             int32 line_len;
-            uint32 option_index = SETTINGS_OPTION_COUNT;
+            uint32 option_idx = SETTINGS_OPTION_COUNT;
             bool has_option;
 
             current_line = line;
@@ -1279,11 +1279,11 @@ config_read(Configuration *config, StrViewList *config_paths,
                 if (STREQUAL(parsed.option, parsed.option_len,
                              ncmpcpp_options[j].name,
                              ncmpcpp_options[j].name_len)) {
-                    option_index = j;
+                    option_idx = j;
                     break;
                 }
             }
-            if (option_index == SETTINGS_OPTION_COUNT) {
+            if (option_idx == SETTINGS_OPTION_COUNT) {
                 char message[256];
                 int32 len;
 
@@ -1297,15 +1297,15 @@ config_read(Configuration *config, StrViewList *config_paths,
                 }
                 continue;
             }
-            if (used[option_index]) {
+            if (used[option_idx]) {
                 char message[256];
                 int32 len;
 
                 len = SNPRINTF(message,
                                "error while processing option \"%.*s\": "
                                "option already set",
-                               ncmpcpp_options[option_index].name_len,
-                               ncmpcpp_options[option_index].name);
+                               ncmpcpp_options[option_idx].name_len,
+                               ncmpcpp_options[option_idx].name);
                 ncm_error_set_status(err, -NCM_ERROR_PARSE, message, len);
                 if ((status = settings_report_or_ignore(err,
                                                         ignore_errors)) < 0) {
@@ -1314,9 +1314,9 @@ config_read(Configuration *config, StrViewList *config_paths,
                 }
                 continue;
             }
-            used[option_index] = true;
+            used[option_idx] = true;
             if ((status = settings_apply_option(config,
-                                                ncmpcpp_options[option_index],
+                                                ncmpcpp_options[option_idx],
                                                 parsed.value, parsed.value_len,
                                                 false, ignore_errors,
                                                 err)) < 0) {

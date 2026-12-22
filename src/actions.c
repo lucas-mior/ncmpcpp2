@@ -224,8 +224,8 @@ action_runtime_switch_to_next_screen(bool reverse) {
     ScreenTypeArray *sequence = &Config.screen_switcher_mode;
     SelectedItemsAdderScreen *adder;
     NcScreen *current;
-    int32 current_index;
-    int32 next_index;
+    int32 current_idx;
+    int32 next_idx;
 
     if (Config.screen_switcher_previous
         && action_runtime_current_screen_is(SCREEN_TYPE_SELECTED_ITEMS_ADD)) {
@@ -249,32 +249,32 @@ action_runtime_switch_to_next_screen(bool reverse) {
         return action_runtime_switch_to_screen(sequence->items[0]);
     }
 
-    current_index = -1;
+    current_idx = -1;
     for (int32 i = 0; i < sequence->len; i += 1) {
         if (screen_type_to_nc_type(sequence->items[i])
             == nc_screen_type(current)) {
-            current_index = i;
+            current_idx = i;
             break;
         }
     }
-    if (current_index < 0) {
+    if (current_idx < 0) {
         if (reverse) {
-            next_index = sequence->len - 1;
+            next_idx = sequence->len - 1;
         } else {
-            next_index = 0;
+            next_idx = 0;
         }
     } else if (reverse) {
-        next_index = current_index - 1;
-        if (next_index < 0) {
-            next_index = sequence->len - 1;
+        next_idx = current_idx - 1;
+        if (next_idx < 0) {
+            next_idx = sequence->len - 1;
         }
     } else {
-        next_index = current_index + 1;
-        if (next_index >= sequence->len) {
-            next_index = 0;
+        next_idx = current_idx + 1;
+        if (next_idx >= sequence->len) {
+            next_idx = 0;
         }
     }
-    return action_runtime_switch_to_screen(sequence->items[next_index]);
+    return action_runtime_switch_to_screen(sequence->items[next_idx]);
 }
 
 static void
