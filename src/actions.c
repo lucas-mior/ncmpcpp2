@@ -890,6 +890,7 @@ action_runtime_set_crossfade(void) {
                             SL("Crossfade must be a non-negative number"));
         return 0;
     }
+
     seconds = (int32)parsed;
     str_free(&input);
 
