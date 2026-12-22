@@ -538,6 +538,7 @@ action_runtime_toggle_crossfade(void) {
     if (ncm_mpd_client_set_crossfade(&global_mpd, seconds, &err) < 0) {
         return action_runtime_mpd_error_status(&err);
     }
+
     (void)ncm_status_update_full(&global_mpd, NULL, &err);
     return 0;
 }
