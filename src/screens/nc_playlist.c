@@ -75,8 +75,8 @@ void
 nc_playlist_screen_scroll(NcPlaylistScreen *screen, enum NcScroll where) {
     if (screen->menu == NULL) {
         return;
-
     }
+
     nc_menu_scroll_selectable(screen->menu, screen->main_height, where);
     return;
 }
@@ -462,8 +462,8 @@ void
 playlist_screen_destroy(PlaylistScreen *screen) {
     if (screen == NULL) {
         return;
-
     }
+
     playlist_screen_unregister(screen);
     nc_playlist_screen_set_menu(&screen->screen, NULL);
     nc_window_destroy(&screen->window);
@@ -492,8 +492,8 @@ playlist_screen_unregister(PlaylistScreen *screen) {
              app_controller_unregister_screen(playlist_screen_base(screen)))
         < 0) {
         return status;
-
     }
+
     screen->registered = false;
     return 0;
 }
@@ -569,8 +569,8 @@ playlist_screen_set_geometry(PlaylistScreen *screen, int32 start_x, int32 width,
                              int32 main_start_y, int32 main_height) {
     if (screen == NULL) {
         return;
-
     }
+
     nc_playlist_screen_set_geometry(&screen->screen, start_x, width,
                                     main_start_y, main_height);
     nc_window_resize(&screen->window, width, main_height);
@@ -584,8 +584,8 @@ playlist_screen_set_mouse_config(PlaylistScreen *screen, int32 lines_scrolled,
                                  bool scroll_whole_page) {
     if (screen == NULL) {
         return;
-
     }
+
     nc_playlist_screen_set_mouse_config(&screen->screen, lines_scrolled,
                                         scroll_whole_page);
     return;
@@ -622,8 +622,8 @@ void
 playlist_screen_request_highlighting(PlaylistScreen *screen) {
     if (screen == NULL) {
         return;
-
     }
+
     screen->highlighting_requested = true;
     playlist_screen_set_highlighting(screen, true);
     screen->highlight_timer = global_timer;
@@ -639,8 +639,8 @@ void
 playlist_screen_clear(PlaylistScreen *screen) {
     if (screen == NULL) {
         return;
-
     }
+
     nc_menu_clear_items(playlist_storage_menu(screen));
     playlist_screen_reload_total_length(screen);
     playlist_screen_reload_remaining(screen);
@@ -773,8 +773,8 @@ playlist_screen_current_song(PlaylistScreen *screen, NcmSong *song) {
     current = nc_song_menu_current(playlist_screen_song_menu(screen));
     if (current == NULL) {
         return -ENOENT;
-
     }
+
     ncm_song_copy(song, current);
     return 0;
 }
@@ -937,8 +937,8 @@ int32
 playlist_screen_selected_songs(PlaylistScreen *screen, NcmSongArray *songs) {
     if (songs == NULL) {
         return -EINVAL;
-
     }
+
     ncm_song_array_clear(songs);
     if (screen == NULL) {
         return -EINVAL;
@@ -1125,8 +1125,8 @@ playlist_screen_apply_filter(PlaylistScreen *screen,
                                     Config.regular_expressions,
                                     err)) < 0) {
         return status;
-
     }
+
     stupid_string_set(&screen->filter_constraint,
                       &screen->filter_constraint_len,
                       pattern, pattern_len);
