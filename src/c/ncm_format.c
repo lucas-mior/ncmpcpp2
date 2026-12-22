@@ -248,6 +248,7 @@ ncm_format_ast_clear(NcmFormatAst *ast) {
     if (ast == NULL) {
         return;
     }
+
     ncm_format_expr_list_clear_unchecked(&ast->root);
     return;
 }
