@@ -610,6 +610,7 @@ ncm_action_immediate_cmd_prompt_should_stop(String *previous,
     if (previous == NULL) {
         return false;
     }
+
     if (text == NULL) {
         text = "";
         text_len = 0;
