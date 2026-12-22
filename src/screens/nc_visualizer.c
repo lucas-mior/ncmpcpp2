@@ -77,6 +77,7 @@ visualizer_fft_reserve_bar_heights(VisualizerScreen *screen, int32 capacity) {
     if (capacity <= fft->bar_heights_cap) {
         return;
     }
+
     if (new_cap <= 0) {
         new_cap = VISUALIZER_BAR_HEIGHTS_CAP;
     }
@@ -105,6 +106,7 @@ visualizer_generate_frequency_space(VisualizerScreen *screen) {
     if ((width <= 0) || (fft->hz_min <= 0.0) || (fft->hz_max <= fft->hz_min)) {
         return;
     }
+
     if (width > fft->dft_frequency_space_cap) {
         int32 old_cap = fft->dft_frequency_space_cap;
         int32 new_cap = old_cap;
@@ -133,6 +135,7 @@ visualizer_generate_frequency_space(VisualizerScreen *screen) {
         if (denominator == 0.0) {
             return;
         }
+
         left_bins_value = (min_log - (double)width*min_log)
                           /denominator;
         if (left_bins_value < 0.0) {
@@ -145,6 +148,7 @@ visualizer_generate_frequency_space(VisualizerScreen *screen) {
             fft->dft_frequency_space_len = 1;
             return;
         }
+
         scale = max_log/denominator;
         for (int32 i = 0; i < width; i += 1) {
             fft->dft_frequency_space[i] =
@@ -156,6 +160,7 @@ visualizer_generate_frequency_space(VisualizerScreen *screen) {
         if (denominator == 0.0) {
             return;
         }
+
         left_bins_value = (fft->hz_min - (double)width*fft->hz_min)
                           /denominator;
         if (left_bins_value < 0.0) {
@@ -168,6 +173,7 @@ visualizer_generate_frequency_space(VisualizerScreen *screen) {
             fft->dft_frequency_space_len = 1;
             return;
         }
+
         scale = fft->hz_max/denominator;
         for (int32 i = 0; i < width; i += 1) {
             fft->dft_frequency_space[i] = (double)(left_bins + i)*scale;
@@ -243,6 +249,7 @@ visualizer_update_callback(NcScreen *screen) {
     if (visualizer->source_fd < 0) {
         return;
     }
+
     if (visualizer->reset_output && (visualizer->output_id >= 0)) {
         NcmError err;
         int32 status;
@@ -264,6 +271,7 @@ visualizer_update_callback(NcScreen *screen) {
             str_free(&message);
             return;
         }
+
         if (hooks->sleep_microseconds) {
             hooks->sleep_microseconds(hooks->user, 50000);
         }
@@ -1367,6 +1375,7 @@ visualizer_draw_wave_filled(VisualizerScreen *screen,
     if (height <= 0) {
         return;
     }
+
     samples_per_column = samples_len / width;
     if (samples_per_column <= 0) {
         return;
@@ -1475,6 +1484,7 @@ visualizer_draw_frequency(VisualizerScreen *screen,
     if (fft->dft_frequency_space_len <= 0) {
         return;
     }
+
     visualizer_fft_reserve_bar_heights(screen, width);
     fft->bar_heights_len = 0;
 
@@ -1722,6 +1732,7 @@ visualizer_screen_draw(VisualizerScreen *screen,
         if (channel_samples <= 0) {
             return;
         }
+
         half_height = height / 2;
         switch (screen->visualization_type) {
         case VISUALIZER_WAVE:

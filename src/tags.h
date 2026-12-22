@@ -157,10 +157,12 @@ ncm_tag_type_taglib_property_len(enum TagType tag, char *out, int32 cap) {
         out[0] = '\0';
         return -1;
     }
+
     result = ascii_normalize_upper_compact(out, alias, alias_len);
     if ((tag != TAG_TRACK) && (tag != TAG_DISC)) {
         return result;
     }
+
     number_len = strlen32(number);
     if (result + number_len >= cap) {
         out[0] = '\0';

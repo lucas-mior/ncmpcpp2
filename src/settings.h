@@ -70,7 +70,6 @@ enum SettingsOptionId {
 
 /* Fields and intrinsic companion state come from the option schema. */
 typedef struct Configuration {
-
 #define XX_BOOL(NAME, DEFAULT)                                            \
     bool NAME;
 #define XX_STRING(NAME, DEFAULT)                                          \

@@ -114,11 +114,13 @@ settings_expand_home(String *buffer, char *value, int32 value_len) {
         STR_APPEND(buffer, value, value_len);
         return;
     }
+
     home_len = strlen32(home);
     STR_APPEND(buffer, home, home_len);
     if (value_len == 1) {
         return;
     }
+
     str_append_byte(buffer, '/');
     if (value[1] == '/') {
         if (value_len > 2) {
@@ -212,6 +214,7 @@ settings_parse_int_range(char *value, int32 value_len, int32 *result,
     if ((status = ncm_bounds_check_i64(parsed, minimum, maximum, err)) < 0) {
         return status;
     }
+
     *result = (int32)parsed;
     return 0;
 }
@@ -230,6 +233,7 @@ settings_parse_double_range(char *value, int32 value_len, double *result,
         *result = parsed;
         return 0;
     }
+
     if (maximum == HUGE_VAL) {
         status = ncm_lower_bound_check_f64(parsed, minimum, err);
     } else {
@@ -238,6 +242,7 @@ settings_parse_double_range(char *value, int32 value_len, double *result,
     if (status < 0) {
         return status;
     }
+
     *result = parsed;
     return 0;
 }
@@ -291,6 +296,7 @@ settings_parse_single_color(char *value, int32 value_len, bool background,
     if (parse_integer(value, value_len, &parsed) < 0) {
         return settings_invalid_value(err, value, value_len);
     }
+
     if (background) {
         if ((parsed < 0) || (parsed > 256)) {
             return settings_invalid_value(err, value, value_len);
@@ -330,6 +336,7 @@ settings_parse_color(char *value, int32 value_len, NcColor *color,
                                                   err)) < 0) {
             return status;
         }
+
         *color = nc_color_make(foreground, NC_COLOR_CURRENT, false, false);
         return 0;
     }
@@ -344,6 +351,7 @@ settings_parse_color(char *value, int32 value_len, NcColor *color,
                                               err)) < 0) {
         return status;
     }
+
     *color = nc_color_make(foreground, background, false, false);
     return 0;
 }
@@ -405,6 +413,7 @@ settings_parse_border(char *value, int32 value_len, NcBorder *border,
     if ((status = settings_parse_color(value, value_len, &color, err)) < 0) {
         return status;
     }
+
     *border = nc_border_make(color);
     return 0;
 }
@@ -422,6 +431,7 @@ settings_next_list_item(char *value, int32 value_len,
         *found = false;
         return;
     }
+
     start = *pos;
     end = start;
     quoted = false;
@@ -524,6 +534,7 @@ settings_parse_ratio(NcmInt32Array *array, char *value, int32 value_len,
         if ((parsed < 0) || (parsed > INT32_MAX)) {
             return settings_invalid_value(err, value, value_len);
         }
+
         slot = ncm_int32_array_append(array);
         *slot = (int32)parsed;
         total += parsed;
@@ -550,6 +561,7 @@ settings_parse_startup_screen(char *value, int32 value_len,
     if (!screen_type_is_startup(parsed)) {
         return settings_invalid_value(err, value, value_len);
     }
+
     *screen = parsed;
     return 0;
 }
@@ -566,6 +578,7 @@ settings_parse_media_lib_grouping_tag(char *value, int32 value_len,
     if ((value_len < 0) || (value_len >= LENGTH(normalized))) {
         return -NCM_ERROR_PARSE;
     }
+
     normalized_len = ascii_normalize_upper_snake(normalized, value, value_len);
     if ((normalized_len <= 0)
         || BEGINS_WITH(normalized, normalized_len, "TAG_")) {
@@ -655,6 +668,7 @@ settings_parse_columns(ColumnArray *columns, NcmFormatAst *format,
             str_free(&tag);
             return settings_invalid_value(err, value, value_len);
         }
+
         parsed_width = (int32)width_value;
         column->width = parsed_width;
         if (color.len > 0) {
@@ -752,6 +766,7 @@ settings_parse_look(String *look, char *value, int32 value_len,
     if ((characters < min_chars) || (characters > max_chars)) {
         return settings_invalid_value(err, value, value_len);
     }
+
     str_clear(look);
     STR_APPEND(look, value, value_len);
     if (pad_to_max) {
@@ -796,6 +811,7 @@ settings_append_screen(void *context, char *item, int32 item_len,
                                                 err)) < 0) {
         return status;
     }
+
     slot = screen_type_array_append(array);
     *slot = screen;
     return 0;
@@ -809,6 +825,7 @@ settings_parse_screen_list(ScreenTypeArray *array, bool *previous,
         screen_type_array_clear(array);
         return 0;
     }
+
     *previous = false;
     screen_type_array_clear(array);
     return settings_parse_list(value, value_len, array,
@@ -840,6 +857,7 @@ settings_report_or_ignore(NcmError *err, bool ignore_errors) {
     if (!ignore_errors) {
         return ncm_error_status(err);
     }
+
     ncm_error_clear(err);
     return 0;
 }
@@ -913,6 +931,7 @@ config_apply_runtime(Configuration *config, MpdClient *client, bool quiet,
                                               err)) < 0) {
         return status;
     }
+
     ncm_mpd_client_set_port(client, (uint16)config->mpd_port);
     if (config->mpd_password_len > 0) {
         if ((status = ncm_mpd_client_set_password(client,

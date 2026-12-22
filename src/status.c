@@ -830,6 +830,7 @@ ncm_status_update(MpdClient *client, uint32 event, NcmError *err) {
     if ((status = ncm_mpd_client_get_status(client, &mpd_status, err)) < 0) {
         return status;
     }
+
     status_reset_visualizer_for_player_event(event);
 
     return ncm_status_apply_mpd_status(&mpd_status, event, NULL, err);
@@ -872,6 +873,7 @@ ncm_status_update_from_noidle(MpdClient *client, NcmStatusHooks *hooks,
     if ((status = ncm_mpd_client_get_status(client, &mpd_status, err)) < 0) {
         return status;
     }
+
     status_reset_visualizer_for_player_event(flags);
 
     return ncm_status_apply_mpd_status(&mpd_status, flags, hooks, err);
