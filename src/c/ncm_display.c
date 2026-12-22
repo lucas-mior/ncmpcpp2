@@ -242,6 +242,7 @@ ncm_display_playlist_row(NcBuffer *buffer, NcmPlaylist *playlist,
     if (!ncm_playlist_has_path_view(playlist, &path)) {
         return;
     }
+
     ncm_display_append_basename(buffer, path.data, path.len);
     return;
 }

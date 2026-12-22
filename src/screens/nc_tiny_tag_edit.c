@@ -24,6 +24,7 @@ tiny_editor_action_runnable(TinyTagEditScreen *screen) {
     if (!screen->has_edited) {
         return false;
     }
+
     menu = nc_editor_buffer_menu_base(&screen->rows);
     if (nc_menu_item_len(menu) <= 0) {
         return false;
@@ -375,6 +376,7 @@ tiny_editor_mouse_callback(NcScreen *screen, MEVENT event) {
         if (nc_menu_goto_selectable(menu, y) < 0) {
             return;
         }
+
         if (event.bstate & BUTTON3_PRESSED) {
             tiny_editor_display(editor);
             tiny_editor_run_current(screen);
@@ -522,6 +524,7 @@ tiny_tag_edit_screen_set_hooks(TinyTagEditScreen *screen,
     if (screen == NULL) {
         return;
     }
+
     screen->hooks = hooks;
     return;
 }
@@ -580,6 +583,7 @@ tiny_tag_edit_screen_open_song(TinyTagEditScreen *screen, NcmSong *song,
     if (ncm_song_is_from_database(song) && (music_dir_len <= 0)) {
         return TINY_TAG_EDIT_OPEN_MISSING_MUSIC_DIRECTORY;
     }
+
     stupid_string_set(&screen->music_dir, &screen->music_dir_len,
                       music_dir, music_dir_len);
     stupid_string_set(&screen->tag_separator, &screen->tag_separator_len,
@@ -590,6 +594,7 @@ tiny_tag_edit_screen_open_song(TinyTagEditScreen *screen, NcmSong *song,
         mutable_song_destroy(&edited);
         return TINY_TAG_EDIT_OPEN_PREPARE_FAILED;
     }
+
     edited.duration = ncm_song_duration(song);
     edited.mtime = (int32)ncm_song_mtime(song);
     mutable_song_move(&screen->edited, &edited);
@@ -745,6 +750,7 @@ tiny_tag_edit_screen_run_row(TinyTagEditScreen *screen, int32 row) {
     if (!screen->has_edited) {
         return -NCM_ERROR_UNAVAILABLE;
     }
+
     menu = nc_editor_buffer_menu_base(&screen->rows);
     if ((row < 0) || (row >= nc_menu_all_item_len(menu))
         || !nc_menu_position_is_selectable(menu, row)) {

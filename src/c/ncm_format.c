@@ -73,6 +73,7 @@ parse_color_component(char *data, int32 data_len,
         if (!is_digit(data[i])) {
             return -NCM_ERROR_PARSE;
         }
+
         digit = data[i] - '0';
         if (value > (MAXOF(value) - digit)/10) {
             return -EOVERFLOW;

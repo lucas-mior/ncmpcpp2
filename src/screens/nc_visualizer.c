@@ -528,6 +528,7 @@ visualizer_color(VisualizerScreen *screen, double number, double max,
     if ((max <= 0.0) || !isfinite(number) || !isfinite(max)) {
         return &screen->visualizer_colors[0];
     }
+
     if (number < 0.0) {
         number = -number;
     }
@@ -671,6 +672,7 @@ visualizer_screen_open_data_source(VisualizerScreen *screen) {
     if (fd < 0) {
         return fd;
     }
+
     screen->source_fd = fd;
     return fd;
 }
@@ -704,6 +706,7 @@ visualizer_screen_drain_data_source(VisualizerScreen *screen) {
     if ((screen->source_fd < 0) || (hooks->read_source == NULL)) {
         return 0;
     }
+
     buffer_size = screen->samples_in.cap
                   *SIZEOF(*screen->samples_in.data);
     total_read = 0;
@@ -1275,6 +1278,7 @@ visualizer_screen_apply_auto_scale(VisualizerScreen *screen,
     if (screen->auto_scale_multiplier > 50.0) {
         return;
     }
+
     for (int32 i = 0; i < samples_len; i += 1) {
         int32 scaled;
         scaled = (int32)((double)samples[i]*screen->auto_scale_multiplier);
@@ -1309,6 +1313,7 @@ visualizer_draw_wave(VisualizerScreen *screen,
     if (height <= 0) {
         return;
     }
+
     samples_per_column = samples_len / width;
     if (samples_per_column <= 0) {
         return;

@@ -1869,6 +1869,7 @@ tag_edit_mouse_callback(NcScreen *screen, MEVENT event) {
             if (!tag_edit_mouse_move_to_parser_focus(editor, focus)) {
                 return;
             }
+
             if (event.bstate & (BUTTON1_PRESSED | BUTTON3_PRESSED)) {
                 if ((y >= 0) && (y < nc_menu_item_len(menu))
                     && (nc_menu_goto_selectable(menu, y) >= 0)
@@ -1894,6 +1895,7 @@ tag_edit_mouse_callback(NcScreen *screen, MEVENT event) {
             if (!tag_edit_mouse_move_to_parser_focus(editor, focus)) {
                 return;
             }
+
             if (event.bstate & BUTTON5_PRESSED) {
                 nc_scrollpad_scroll(&editor->parser_helper_scrollpad,
                                     &editor->parser_helper_window,
@@ -1917,6 +1919,7 @@ tag_edit_mouse_callback(NcScreen *screen, MEVENT event) {
                                            TAG_EDIT_COLUMN_DIRECTORIES)) {
             return;
         }
+
         if (event.bstate & (BUTTON1_PRESSED | BUTTON3_PRESSED)) {
             NcMenu *menu = nc_editor_pair_menu_base(&editor->directories);
 
@@ -1943,6 +1946,7 @@ tag_edit_mouse_callback(NcScreen *screen, MEVENT event) {
         if (!tag_edit_mouse_move_to_column(editor, TAG_EDIT_COLUMN_TAG_TYPES)) {
             return;
         }
+
         if (event.bstate & (BUTTON1_PRESSED | BUTTON3_PRESSED)) {
             NcMenu *menu = nc_editor_string_menu_base(&editor->tag_types);
 
@@ -1969,6 +1973,7 @@ tag_edit_mouse_callback(NcScreen *screen, MEVENT event) {
         if (!tag_edit_mouse_move_to_column(editor, TAG_EDIT_COLUMN_TAGS)) {
             return;
         }
+
         if (event.bstate & (BUTTON1_PRESSED | BUTTON3_PRESSED)) {
             NcMenu *menu = nc_tag_row_menu_base(&editor->tags);
 
@@ -2603,6 +2608,7 @@ tag_edit_screen_set_hooks(TagEditScreen *screen, TagEditHooks hooks) {
     if (screen == NULL) {
         return;
     }
+
     screen->hooks = hooks;
     return;
 }
@@ -2638,6 +2644,7 @@ tag_edit_screen_active_window(TagEditScreen *screen) {
     if (screen == NULL) {
         return NULL;
     }
+
     switch (screen->active_focus) {
     case TAG_EDIT_FOCUS_DIRECTORIES:
         return &screen->directories_window;
@@ -2678,6 +2685,7 @@ tag_edit_screen_clear_directories(TagEditScreen *screen) {
     if (screen == NULL) {
         return;
     }
+
     nc_menu_clear_items(nc_editor_pair_menu_base(&screen->directories));
     return;
 }
@@ -2747,6 +2755,7 @@ tag_edit_screen_current_dir(TagEditScreen *screen, StrView *view) {
     if ((screen == NULL) || (view == NULL)) {
         return -EINVAL;
     }
+
     ncm_string_view_set(view, screen->current_dir, screen->current_dir_len);
     if (screen->current_dir == NULL) {
         return -NCM_ERROR_NOT_FOUND;
@@ -2763,6 +2772,7 @@ tag_edit_screen_current_directory_path(TagEditScreen *screen, StrView *view) {
     if (!tag_edit_current_directory_path(screen, &path, &path_len)) {
         return -NCM_ERROR_NOT_FOUND;
     }
+
     ncm_string_view_set(view, path, path_len);
     return 0;
 }
@@ -2800,6 +2810,7 @@ tag_edit_screen_enter_directory(TagEditScreen *screen) {
         tag_edit_status_message(screen, SL("No subdirectories found"));
         return -NCM_ERROR_NOT_FOUND;
     }
+
     stupid_string_free(&screen->highlighted_dir, &screen->highlighted_dir_len);
     tag_edit_screen_set_current_dir(screen, path.data, path.len);
     nc_menu_clear_items(nc_editor_pair_menu_base(&screen->directories));
@@ -2948,6 +2959,7 @@ tag_edit_current_directory_pair(TagEditScreen *screen, StrBuilderPair **pair) {
     if (current == NULL) {
         return false;
     }
+
     ASSERT(current->first.data != NULL);
     ASSERT(current->second.data != NULL);
     *pair = current;
@@ -3150,6 +3162,7 @@ tag_edit_screen_selected_songs(TagEditScreen *screen, NcmSongArray *songs) {
     if ((screen == NULL) || (songs == NULL)) {
         return -EINVAL;
     }
+
     ncm_song_array_clear(songs);
     if (screen->active_focus != TAG_EDIT_FOCUS_TAGS) {
         return -NCM_ERROR_UNAVAILABLE;
@@ -3160,6 +3173,7 @@ tag_edit_screen_selected_songs(TagEditScreen *screen, NcmSongArray *songs) {
         if (nc_menu_item_len(menu) <= 0) {
             return 0;
         }
+
         tag_edit_copy_selected_song_at(screen, songs, nc_menu_highlight(menu));
         return 0;
     }
@@ -3230,6 +3244,7 @@ tag_edit_screen_previous_column(TagEditScreen *screen) {
     if (!tag_edit_screen_previous_column_available(screen)) {
         return;
     }
+
     if (screen->active_focus == TAG_EDIT_FOCUS_TAGS) {
         tag_edit_set_focus(screen, TAG_EDIT_FOCUS_TAG_TYPES);
     } else if (screen->active_focus == TAG_EDIT_FOCUS_TAG_TYPES) {
@@ -3265,6 +3280,7 @@ tag_edit_screen_next_column(TagEditScreen *screen) {
     if (!tag_edit_screen_next_column_available(screen)) {
         return;
     }
+
     if (screen->active_focus == TAG_EDIT_FOCUS_DIRECTORIES) {
         tag_edit_set_focus(screen, TAG_EDIT_FOCUS_TAG_TYPES);
     } else if (screen->active_focus == TAG_EDIT_FOCUS_TAG_TYPES) {
@@ -3598,6 +3614,7 @@ tag_edit_compile_constraint(NcmRegex *regex,
         ncm_regex_destroy(&compiled);
         return status;
     }
+
     ncm_regex_destroy(regex);
     *regex = compiled;
     return ncm_error_ok(err);
@@ -3629,6 +3646,7 @@ tag_edit_screen_apply_directory_filter(TagEditScreen *screen,
                                               err)) < 0) {
         return status;
     }
+
     stupid_string_set(&screen->directory_filter_constraint,
                       &screen->directory_filter_constraint_len,
                       pattern, pattern_len);
@@ -3669,6 +3687,7 @@ tag_edit_screen_apply_tag_filter(TagEditScreen *screen,
                                               err)) < 0) {
         return status;
     }
+
     stupid_string_set(&screen->tag_filter_constraint,
                       &screen->tag_filter_constraint_len,
                       pattern, pattern_len);
@@ -3735,6 +3754,7 @@ tag_edit_screen_search(TagEditScreen *screen, char *pattern, int32 pattern_len,
                                               err)) < 0) {
         return status;
     }
+
     stupid_string_set(constraint, constraint_len, pattern, pattern_len);
     *enabled = true;
 
@@ -3894,6 +3914,7 @@ tag_edit_screen_show_parser_actions(TagEditScreen *screen,
     if (mode == TAG_EDIT_PARSER_MODE_NONE) {
         return;
     }
+
     if (!screen->recent_patterns_loaded) {
         String path = {0};
         char *content = NULL;
@@ -3960,6 +3981,7 @@ tag_edit_screen_show_parser_legend(TagEditScreen *screen) {
     if (screen->parser_mode == TAG_EDIT_PARSER_MODE_NONE) {
         return;
     }
+
     tag_edit_set_focus(screen, TAG_EDIT_FOCUS_PARSER_LEGEND);
     return;
 }
@@ -3969,6 +3991,7 @@ tag_edit_screen_show_parser_preview(TagEditScreen *screen) {
     if (screen->parser_mode == TAG_EDIT_PARSER_MODE_NONE) {
         return;
     }
+
     tag_edit_set_focus(screen, TAG_EDIT_FOCUS_PARSER_PREVIEW);
     return;
 }
@@ -4044,6 +4067,7 @@ tag_edit_parse_filename(MutableSong *song, char *mask, int32 mask_len,
             str_free(&file);
             return -NCM_ERROR_PARSE;
         }
+
         file_pos += separator_len;
         next_mask_pos = percent_pos + 2;
         if (tag_edit_next_mask_tag(mask, mask_len, next_mask_pos,
@@ -4161,6 +4185,7 @@ tag_edit_generate_filename(MutableSong *song,
     if (pattern_len < 0) {
         return -EINVAL;
     }
+
     ncm_error_clear(&err);
     if ((status = ncm_format_parse(&ast, pattern, pattern_len,
                                    NCM_FORMAT_FLAG_TAG, &err)) < 0) {
