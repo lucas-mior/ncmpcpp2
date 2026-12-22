@@ -733,6 +733,7 @@ ncm_song_getter_buffer_unchecked(NcmSong *song, enum SongGetter getter,
         if (idx > 0) {
             return buffer;
         }
+
         str_itoa(&buffer, song->priority);
         return buffer;
     case SONG_GETTER_ARTIST:
