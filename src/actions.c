@@ -1233,6 +1233,7 @@ action_runtime_parse_seek_position(char *text, int32 text_len, int32 total,
         if ((first_colon == 0) || (first_colon == text_len - 1)) {
             return -NCM_ERROR_PARSE;
         }
+
         if (second_colon < 0) {
             if ((text_len - first_colon - 1) != 2) {
                 return -NCM_ERROR_PARSE;
@@ -1281,6 +1282,7 @@ action_runtime_parse_seek_position(char *text, int32 text_len, int32 total,
         *position = (int32)first;
         return 0;
     }
+
     if (text[text_len - 1] == '%') {
         number_len -= 1;
     }
@@ -1462,6 +1464,7 @@ action_runtime_apply_filter(void) {
         str_free(&filter);
         return action_runtime_mpd_error_status(&err);
     }
+
     if (filter.len == 0) {
         ncm_statusbar_print(Config.message_delay_time,
                             SL("Filtering disabled"));
@@ -2463,6 +2466,7 @@ action_runtime_crop_playlist(bool main_playlist) {
             ncm_song_array_destroy(&songs);
             return 0;
         }
+
         if (Config.ask_before_clearing_playlists) {
             char *question = "Do you really want to crop main playlist?";
 
@@ -2479,6 +2483,7 @@ action_runtime_crop_playlist(bool main_playlist) {
             ncm_song_array_destroy(&songs);
             return -NCM_ERROR_UNAVAILABLE;
         }
+
         if (action_runtime_playlist_edit_has_content()) {
             NcSongMenu *content = playlist_edit_screen_content(editor);
             NcMenu *menu = nc_song_menu_base(content);
@@ -3047,6 +3052,7 @@ action_runtime_shuffle_playlist(void) {
     if (action_runtime_playlist_range(menu, &first, &last) < 0) {
         return -NCM_ERROR_UNAVAILABLE;
     }
+
     if (Config.ask_before_shuffling_playlists) {
         char *question = "Do you really want to shuffle selected range?";
 
@@ -3820,6 +3826,7 @@ action_runtime_toggle_media_lib_sort_mode(void) {
                                                     &sort_by_mtime)) < 0) {
         return status;
     }
+
     if (sort_by_mtime) {
         ncm_statusbar_print(Config.message_delay_time,
                             SL("Sorting library by: modification time"));

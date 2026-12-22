@@ -140,7 +140,8 @@ binding_action_copy(BindingAction *dest, BindingAction *source) {
     case BINDING_ACTION_RUN_EXTERNAL_CONSOLE_COMMAND:
         dest->argument.len = source->argument.len;
         if (source->argument.len > 0) {
-            dest->argument.data = xstrndup(source->argument.data, source->argument.len);
+            dest->argument.data = xstrndup(source->argument.data,
+                                           source->argument.len);
             dest->argument.cap = source->argument.len + 1;
         } else {
             dest->argument.data = NULL;
@@ -1035,7 +1036,8 @@ bindings_finalize_definition(BindingsConfiguration *bindings,
                 bindings->commands_cap = new_cap;
             }
 
-            copy.name = xstrndup(command.name, command.name_len, &copy.name_cap);
+            copy.name = xstrndup(command.name, command.name_len,
+                                 &copy.name_cap);
             copy.name_len = command.name_len;
             copy.immediate = command.immediate;
             binding_copy(&copy.binding, &command.binding);
