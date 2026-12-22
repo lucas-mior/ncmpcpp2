@@ -157,7 +157,6 @@ browser_locate_last_directory(BrowserScreen *screen) {
     target = ncm_string_view(screen->last_highlighted_directory,
                              screen->last_highlighted_directory_len);
     if (target.len <= 0) {
-
         return;
     }
 

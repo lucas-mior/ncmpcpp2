@@ -27,8 +27,8 @@ media_lib_is_grouping_tag(enum TagType tag) {
     for (int32 i = 0; i < LENGTH(media_lib_grouping_tags); i += 1) {
         if (media_lib_grouping_tags[i] == tag) {
             return true;
-
         }
+
     }
     return false;
 }
@@ -39,8 +39,8 @@ media_lib_next_grouping_tag(enum TagType tag) {
         if (media_lib_grouping_tags[i] == tag) {
             if (i + 1 >= LENGTH(media_lib_grouping_tags)) {
                 return media_lib_grouping_tags[0];
-
             }
+
             return media_lib_grouping_tags[i + 1];
 
         }
@@ -130,8 +130,8 @@ media_lib_tag_menu_capability(NcScreen *base) {
 
     if (media_lib_screen_active_column(screen) != MEDIA_LIBRARY_COLUMN_SONGS) {
         return NULL;
-
     }
+
     return media_lib_screen_active_menu(screen);
 }
 
@@ -142,8 +142,8 @@ media_lib_tag_at_capability(NcScreen *base, int32 pos,
 
     if (media_lib_screen_active_column(screen) != MEDIA_LIBRARY_COLUMN_SONGS) {
         return -NCM_ERROR_UNAVAILABLE;
-
     }
+
     return nc_screen_menu_song_tag_at(media_lib_screen_active_menu(screen),
                                       pos, getter, tag,
                                       nc_screen_menu_item_as_song);
@@ -206,8 +206,8 @@ library_ratio_value(NcmInt32Array *ratios, int32 idx, int32 fallback) {
 
     if (ratios->items[idx] <= 0) {
         return fallback;
-
     }
+
     return ratios->items[idx];
 }
 
@@ -657,8 +657,8 @@ library_has_pending_albums(MediaLibraryScreen *screen) {
     if ((screen->mode == MEDIA_LIBRARY_MODE_THREE_COLUMNS)
         && (media_lib_screen_current_tag(screen) == NULL)) {
         return false;
-
     }
+
     albums = nc_media_lib_album_menu_base(&screen->albums);
     return screen->albums_update_request
            || (nc_menu_all_item_len(albums) <= 0);
@@ -670,8 +670,8 @@ library_has_pending_songs(MediaLibraryScreen *screen) {
 
     if (media_lib_screen_current_album(screen) == NULL) {
         return false;
-
     }
+
     songs = nc_media_lib_song_menu_base(&screen->songs);
     return screen->songs_update_request
            || (nc_menu_all_item_len(songs) <= 0);
@@ -685,8 +685,8 @@ library_window_timeout(NcScreen *screen) {
     if (library_has_pending_albums(library)
         || library_has_pending_songs(library)) {
         return library->window_timeout_ms;
-
     }
+
     return NC_SCREEN_DEFAULT_WINDOW_TIMEOUT;
 }
 
@@ -702,8 +702,8 @@ library_has_pending_tags(MediaLibraryScreen *screen) {
 
     if (screen->mode != MEDIA_LIBRARY_MODE_THREE_COLUMNS) {
         return false;
-
     }
+
     tags = nc_media_lib_tag_menu_base(&screen->tags);
     return screen->tags_update_request
            || (nc_menu_all_item_len(tags) <= 0);
@@ -714,8 +714,8 @@ library_has_fetch_delay_elapsed(MediaLibraryScreen *screen) {
     ASSERT(screen != NULL);
     if (screen->fetching_delay_ms < 0) {
         return true;
-
     }
+
     return global_timer_elapsed_ms(screen->update_timer)
            > screen->fetching_delay_ms;
 }
@@ -921,8 +921,8 @@ library_album_filter(NcMenu *menu, void *item, void *user) {
             && (nc_menu_item_flags_at(menu, NC_MENU_ITEMS_ALL, i)
                 & NC_MENU_ITEM_SEPARATOR)) {
             return true;
-
         }
+
     }
     if (row->all_tracks_entry) {
         return true;
@@ -1171,8 +1171,8 @@ media_lib_screen_active_menu(MediaLibraryScreen *screen) {
 
     if (screen->active_column == MEDIA_LIBRARY_COLUMN_SONGS) {
         return nc_media_lib_song_menu_base(&screen->songs);
-
     }
+
     return nc_media_lib_tag_menu_base(&screen->tags);
 }
 
@@ -1188,8 +1188,8 @@ media_lib_screen_active_window(MediaLibraryScreen *screen) {
 
     if (screen->active_column == MEDIA_LIBRARY_COLUMN_SONGS) {
         return &screen->songs_window;
-
     }
+
     return &screen->tags_window;
 }
 
@@ -1217,8 +1217,8 @@ media_lib_screen_column_len(MediaLibraryScreen *screen) {
 
     if (screen->mode == MEDIA_LIBRARY_MODE_THREE_COLUMNS) {
         return 3;
-
     }
+
     return 2;
 }
 
@@ -1286,8 +1286,8 @@ enum MediaLibraryColumn
 media_lib_screen_active_column(MediaLibraryScreen *screen) {
     if (screen == NULL) {
         return MEDIA_LIBRARY_COLUMN_TAGS;
-
     }
+
     return screen->active_column;
 }
 
@@ -1297,8 +1297,8 @@ media_lib_screen_has_available_item(MediaLibraryScreen *screen) {
 
     if ((menu = media_lib_screen_active_menu(screen)) == NULL) {
         return false;
-
     }
+
     return nc_menu_item_len(menu) > 0;
 }
 
@@ -1338,8 +1338,8 @@ media_lib_screen_column_is_visible(MediaLibraryScreen *screen,
 
     if (column == MEDIA_LIBRARY_COLUMN_TAGS) {
         return screen->mode == MEDIA_LIBRARY_MODE_THREE_COLUMNS;
-
     }
+
     return true;
 }
 
@@ -1353,8 +1353,8 @@ media_lib_screen_column_state(MediaLibraryScreen *screen,
     if ((column < MEDIA_LIBRARY_COLUMN_TAGS)
         || (column >= MEDIA_LIBRARY_COLUMN_COUNT)) {
         return NULL;
-
     }
+
     return &screen->column_state[column];
 }
 
@@ -1384,8 +1384,8 @@ NcMediaLibraryTagRow *
 media_lib_screen_current_tag(MediaLibraryScreen *screen) {
     if (screen == NULL) {
         return NULL;
-
     }
+
     return nc_media_lib_tag_menu_current(&screen->tags);
 }
 
@@ -1393,8 +1393,8 @@ NcMediaLibraryAlbumRow *
 media_lib_screen_current_album(MediaLibraryScreen *screen) {
     if (screen == NULL) {
         return NULL;
-
     }
+
     return nc_media_lib_album_menu_current(&screen->albums);
 }
 
@@ -1559,8 +1559,8 @@ library_compare_tag_rows(NcMediaLibraryTagRow *left,
 
         if (left->mtime < right->mtime) {
             return 1;
-
         }
+
         return 0;
     }
 
@@ -1595,8 +1595,8 @@ library_compare_album_items(MediaLibraryAlbumItem *left,
 
         if (left_row->mtime < right_row->mtime) {
             return 1;
-
         }
+
         return 0;
     }
 
@@ -1667,8 +1667,8 @@ library_find_tag(MediaLibraryTagArray *tags, char *tag, int32 tag_len) {
         if (STREQUAL(tags->items[i].tag, tags->items[i].tag_len,
                      tag, tag_len)) {
             return i;
-
         }
+
     }
     return -1;
 }
@@ -1694,8 +1694,8 @@ library_find_album(MediaLibraryAlbumArray *albums, char *tag, int32 tag_len,
         }
 
         return i;
-
     }
+
     return -1;
 }
 
@@ -2140,8 +2140,8 @@ library_column_menu(MediaLibraryScreen *screen,
     case MEDIA_LIBRARY_COLUMN_COUNT:
     default:
         return NULL;
-
     }
+
 }
 
 static bool
@@ -2374,8 +2374,8 @@ media_lib_screen_selected_songs_checked(MediaLibraryScreen *screen,
             if ((status = library_append_query_songs(screen, &query, songs,
                                                      err)) < 0) {
                 return status;
-
             }
+
         }
         return 0;
     }
@@ -2404,8 +2404,8 @@ media_lib_screen_selected_songs_checked(MediaLibraryScreen *screen,
             if ((status = library_append_query_songs(screen, &query, songs,
                                                      err)) < 0) {
                 return status;
-
             }
+
         }
         return 0;
     }
@@ -2525,15 +2525,15 @@ library_search_position(NcMenu *menu, int32 pos, void *user) {
         if (nc_menu_position_is_separator(menu, pos)
             || album->all_tracks_entry) {
             return false;
-
         }
+
         return library_album_matches(screen, album, regex);
     }
 
     if (screen->active_column == MEDIA_LIBRARY_COLUMN_SONGS) {
         return library_song_matches(screen, item, regex);
-
     }
+
     return library_tag_matches(screen, item, regex);
 }
 
@@ -2577,8 +2577,8 @@ media_lib_screen_search(MediaLibraryScreen *screen,
     if (found) {
         nc_screen_finish_list_change(&screen->screen);
         return 1;
-
     }
+
     return 0;
 }
 
@@ -2778,8 +2778,8 @@ media_lib_screen_update(MediaLibraryScreen *screen, NcmError *err) {
                 strflex_list_destroy(&strings);
                 media_lib_tag_array_destroy(&tags);
                 return status;
-
             }
+
             media_lib_tags_from_songs(&tags, &songs, grouping_tag);
         } else {
             if ((status = media_lib_screen_list_tags(screen, grouping_tag,
@@ -2789,8 +2789,8 @@ media_lib_screen_update(MediaLibraryScreen *screen, NcmError *err) {
                 strflex_list_destroy(&strings);
                 media_lib_tag_array_destroy(&tags);
                 return status;
-
             }
+
             media_lib_tags_from_strings(&tags, &strings);
         }
 
@@ -3110,8 +3110,8 @@ library_move_to_tag(MediaLibraryScreen *screen, char *tag, int32 tag_len) {
         if (STREQUAL(row->tag, row->tag_len, tag, tag_len)) {
             nc_menu_goto_selectable(menu, i);
             return 1;
-
         }
+
     }
     return 0;
 }
@@ -3158,8 +3158,8 @@ library_move_to_album(MediaLibraryScreen *screen, char *tag, int32 tag_len,
         if (date_matches) {
             nc_menu_goto_selectable(menu, i);
             return 1;
-
         }
+
     }
 
     if (consider_date) {
@@ -3181,8 +3181,8 @@ media_lib_screen_list_tags(MediaLibraryScreen *screen,
 
     if (tags == NULL) {
         return ncm_error_set_status(err, -EINVAL, SL("missing tag list"));
-
     }
+
     return screen->hooks.list_tags(screen->hooks.user, tag_type, tags, err);
 }
 
@@ -3197,8 +3197,8 @@ media_lib_screen_list_all_songs(MediaLibraryScreen *screen,
 
     if (songs == NULL) {
         return ncm_error_set_status(err, -EINVAL, SL("missing song list"));
-
     }
+
     return screen->hooks.list_all_songs(screen->hooks.user, songs, err);
 }
 
@@ -3238,8 +3238,8 @@ media_lib_screen_add_songs(MediaLibraryScreen *screen,
 
     if ((songs == NULL) || (songs->len <= 0)) {
         return ncm_error_set_status(err, -EINVAL, SL("missing songs"));
-
     }
+
     return screen->hooks.add_songs(screen->hooks.user, songs, play, err);
 }
 
@@ -3418,8 +3418,8 @@ media_lib_screen_locate_song(MediaLibraryScreen *screen,
             media_lib_screen_request_tags_update(screen);
             if ((status = media_lib_screen_update(screen, err)) < 0) {
                 return status;
-
             }
+
         }
         if (!library_move_to_tag(screen, grouping_value.data,
                                  grouping_value.len)) {
@@ -3471,8 +3471,8 @@ media_lib_screen_locate_song(MediaLibraryScreen *screen,
         media_lib_screen_request_albums_update(screen);
         if ((status = media_lib_screen_update(screen, err)) < 0) {
             return status;
-
         }
+
     }
 
     if ((screen->mode == MEDIA_LIBRARY_MODE_THREE_COLUMNS)
