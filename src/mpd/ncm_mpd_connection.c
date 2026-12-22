@@ -110,6 +110,7 @@ ncm_mpd_connection_require_connected(MpdConnection *connection) {
     if (connection == NULL) {
         return -EINVAL;
     }
+
     if (connection->mpd == NULL) {
         ncm_mpd_connection_set_error(connection,
                                      MPD_ERROR_STATE,
@@ -127,6 +128,7 @@ ncm_mpd_connection_mpd_directory(char *directory) {
     if (directory == NULL) {
         return NULL;
     }
+
     if ((directory[0] == '/') && (directory[1] == '\0')) {
         return "";
     }
@@ -174,6 +176,7 @@ ncm_mpd_connection_recv_song_array(MpdConnection *connection,
             mpd_response_finish(connection->mpd);
             return -NCM_ERROR_MPD;
         }
+
         if (ncm_song_is_empty(&song)) {
             ncm_song_destroy(&song);
             break;
@@ -336,6 +339,7 @@ ncm_mpd_connection_set_timeout(MpdConnection *connection, int32 timeout_ms) {
     if (connection == NULL) {
         return -EINVAL;
     }
+
     if (connection->mpd == NULL) {
         return 0;
     }
@@ -455,6 +459,7 @@ ncm_mpd_connection_check_error(MpdConnection *connection) {
     if (connection == NULL) {
         return -EINVAL;
     }
+
     if (connection->mpd == NULL) {
         ncm_mpd_connection_set_error(connection,
                                      MPD_ERROR_STATE,
@@ -685,6 +690,7 @@ ncm_mpd_connection_send_password(MpdConnection *connection, char *password) {
     if (password == NULL) {
         return 0;
     }
+
     if (password[0] == '\0') {
         return 0;
     }
@@ -714,6 +720,7 @@ ncm_mpd_connection_commit_cmd_list(MpdConnection *connection) {
     if (!mpd_command_list_end(connection->mpd)) {
         return ncm_mpd_connection_check_error(connection);
     }
+
     mpd_response_finish(connection->mpd);
     return ncm_mpd_connection_check_error(connection);
 }
@@ -792,6 +799,7 @@ ncm_mpd_connection_set_replay_gain_mode(MpdConnection *connection,
     if (!mpd_send_command(connection->mpd, "replay_gain_mode", name, NULL)) {
         return ncm_mpd_connection_check_error(connection);
     }
+
     mpd_response_finish(connection->mpd);
     return ncm_mpd_connection_check_error(connection);
 }
@@ -1168,6 +1176,7 @@ ncm_mpd_connection_list_tag_values(MpdConnection *connection,
     if (!mpd_search_db_tags(connection->mpd, mpd_tag)) {
         return ncm_mpd_connection_check_error(connection);
     }
+
     if (!mpd_search_commit(connection->mpd)) {
         return ncm_mpd_connection_check_error(connection);
     }
@@ -1206,6 +1215,7 @@ ncm_mpd_connection_update_database(MpdConnection *connection, char *path,
     if (!mpd_send_update(connection->mpd, path)) {
         return ncm_mpd_connection_check_error(connection);
     }
+
     if (id) {
         *id = (int32)mpd_recv_update_id(connection->mpd);
     } else {

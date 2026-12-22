@@ -73,6 +73,7 @@ ncm_mpd_item_move(NcmMpdItem *dest, NcmMpdItem *source) {
     if (dest == NULL) {
         return;
     }
+
     if (dest == source) {
         return;
     }
@@ -96,6 +97,7 @@ ncm_mpd_item_set_song(NcmMpdItem *item, NcmSong *source) {
     if (item == NULL) {
         return -EINVAL;
     }
+
     if (source == NULL) {
         return -EINVAL;
     }
@@ -121,6 +123,7 @@ ncm_mpd_item_set_directory(NcmMpdItem *item, NcmDirectory *source) {
     if (item == NULL) {
         return -EINVAL;
     }
+
     if (source == NULL) {
         return -EINVAL;
     }
@@ -146,6 +149,7 @@ ncm_mpd_item_copy(NcmMpdItem *dest, NcmMpdItem *source) {
     if (dest == NULL) {
         return -EINVAL;
     }
+
     if (source == NULL) {
         return -EINVAL;
     }
@@ -202,6 +206,7 @@ ncm_mpd_item_song_copy_internal(NcmSong *dest, void *mpd_song,
     if (dest == NULL) {
         return -EINVAL;
     }
+
     if (source == NULL) {
         return -EINVAL;
     }
@@ -300,6 +305,7 @@ ncm_mpd_item_playlist_from_mpd_playlist(NcmPlaylist *dest, void *mpd_playlist) {
     if (dest == NULL) {
         return -EINVAL;
     }
+
     if (source == NULL) {
         return -EINVAL;
     }
@@ -335,6 +341,7 @@ ncm_mpd_item_local_song(NcmSong *song, char *path, int32 path_len,
     if (ncm_song_set_uri(song, path, path_len) < 0) {
         return;
     }
+
     ncm_song_set_mtime(song, mtime);
 
 #if defined(HAVE_TAGLIB_H)
@@ -382,6 +389,7 @@ ncm_mpd_item_from_entity_copy(NcmMpdItem *item, void *mpd_entity) {
     if (item == NULL) {
         return -EINVAL;
     }
+
     if (entity == NULL) {
         return -EINVAL;
     }
@@ -476,6 +484,7 @@ ncm_mpd_item_song(NcmMpdItem *item) {
     if (item == NULL) {
         return NULL;
     }
+
     if (item->kind != NCM_MPD_ITEM_SONG) {
         return NULL;
     }
@@ -488,6 +497,7 @@ ncm_mpd_item_directory(NcmMpdItem *item) {
     if (item == NULL) {
         return NULL;
     }
+
     if (item->kind != NCM_MPD_ITEM_DIRECTORY) {
         return NULL;
     }
@@ -500,6 +510,7 @@ ncm_mpd_item_playlist(NcmMpdItem *item) {
     if (item == NULL) {
         return NULL;
     }
+
     if (item->kind != NCM_MPD_ITEM_PLAYLIST) {
         return NULL;
     }

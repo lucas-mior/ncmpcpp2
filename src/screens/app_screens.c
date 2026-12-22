@@ -308,6 +308,7 @@ app_screen_toggle_or_switch_to(NcScreen *screen) {
         }
         return;
     }
+
     app_screen_switch_to(screen);
     return;
 }
@@ -449,6 +450,7 @@ app_screen_playlist_edit_init(void) {
     if (playlist_edit_screen_initialized) {
         return;
     }
+
     playlist_edit_screen_init(&playlist_edit_screen, 0, ui_state_screen_width(),
                               ui_state_main_start_y(), ui_state_main_height(),
                               Config.main_window_color, no_border());
@@ -471,6 +473,7 @@ app_screen_selected_items_add_init(void) {
     if (selected_items_add_screen_initialized) {
         return;
     }
+
     selected_items_add_screen_init(&selected_items_add_screen,
                                    0, ui_state_main_start_y(),
                                    ui_state_screen_width(),
@@ -495,6 +498,7 @@ app_screen_sort_playlist_dialog_init(void) {
     if (sort_playlist_dialog_initialized) {
         return;
     }
+
     sort_playlist_dialog_init(&sort_playlist_dialog,
                               0, ui_state_main_start_y(),
                               30, ui_state_main_height(),
@@ -766,9 +770,11 @@ tag_edit_hook_prompt(void *user, char *label, int32 label_len,
     if (prompt_result == PROMPT_RESULT_ACCEPTED) {
         return TAG_EDIT_PROMPT_ACCEPTED;
     }
+
     if (prompt_result == PROMPT_RESULT_ABORTED) {
         return TAG_EDIT_PROMPT_ABORTED;
     }
+
     return TAG_EDIT_PROMPT_ERROR;
 }
 
@@ -798,6 +804,7 @@ tag_edit_hook_confirm(void *user, char *message, int32 message_len) {
         ncm_statusbar_print(Config.message_delay_time, SL("Action cancelled"));
         return false;
     }
+
     return true;
 }
 
@@ -854,9 +861,11 @@ tiny_tag_edit_prompt(void *user, char *label, int32 label_len,
     if (prompt_result == PROMPT_RESULT_ACCEPTED) {
         return TINY_TAG_EDIT_PROMPT_ACCEPTED;
     }
+
     if (prompt_result == PROMPT_RESULT_ABORTED) {
         return TINY_TAG_EDIT_PROMPT_ABORTED;
     }
+
     return TINY_TAG_EDIT_PROMPT_ERROR;
 }
 
@@ -997,6 +1006,7 @@ app_screens_find_type(enum ScreenType screen_type) {
     if (type == NC_SCREEN_TYPE_UNKNOWN) {
         return NULL;
     }
+
     return app_controller_find_screen_type(type);
 }
 
@@ -1007,6 +1017,7 @@ app_screens_switch_to_type(enum ScreenType screen_type) {
     if ((screen = app_screens_find_type(screen_type)) == NULL) {
         return -ENOENT;
     }
+
     return nc_screen_switcher_switch_to(screen, screen->has_to_be_resized);
 }
 
@@ -1043,6 +1054,7 @@ app_screens_current_type(void) {
     if ((screen = app_controller_current_screen()) == NULL) {
         return SCREEN_TYPE_COUNT;
     }
+
     return screen_type_from_nc_type(nc_screen_type(screen));
 }
 
@@ -1102,6 +1114,7 @@ append_song_tag(NcBuffer *buffer, String *tag) {
         append_text_style_end(buffer, &Config.empty_tag_color);
         return;
     }
+
     append_data(buffer, tag->data, tag->len);
     return;
 }
@@ -1492,6 +1505,7 @@ server_info_render(void *user, NcBuffer *buffer) {
     if (global_timer_elapsed_ms(owner->timer) < 1000) {
         return 0;
     }
+
     owner->timer = global_timer;
 
     ncm_error_clear(&err);
@@ -1731,6 +1745,7 @@ song_info_current_song(void *user, NcmSong *song) {
     if (!owner->has_song || (song == NULL)) {
         return -NCM_ERROR_NOT_FOUND;
     }
+
     return ncm_song_copy(song, &owner->song);
 }
 
