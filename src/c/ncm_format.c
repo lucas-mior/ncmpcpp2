@@ -679,6 +679,7 @@ ncm_format_render_expr(NcmFormatExpr *expr, NcmSong *song,
         if (!(flags & NCM_FORMAT_FLAG_TAG) || (song == NULL)) {
             return NCM_FORMAT_RESULT_MISSING;
         }
+
         tag = ncm_song_tags_buffer(song, expr->song_tag.getter,
                                    SL(" | "), true);
         if ((expr->song_tag.delimiter > 0) && (tag.len > 0)) {
