@@ -79,6 +79,7 @@ ncm_playlist_has_path_view(NcmPlaylist *playlist, StrView *view) {
     if (playlist->path == NULL) {
         return false;
     }
+
     if (view) {
         view->data = playlist->path;
         view->len = playlist->path_len;

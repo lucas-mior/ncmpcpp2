@@ -30,6 +30,7 @@ ncm_channels_to_string(int32 channels, char *buffer, int32 buffer_cap) {
         buffer[0] = '\0';
         return 0;
     }
+
     if (result >= buffer_cap) {
         result = buffer_cap - 1;
     }

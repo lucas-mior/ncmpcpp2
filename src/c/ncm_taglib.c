@@ -47,6 +47,7 @@ ncm_taglib_file_open(TaglibFile *file, char *path) {
     if ((handle = taglib_file_new(path)) == NULL) {
         return -NCM_ERROR_TAGLIB;
     }
+
     file->handle = handle;
     return 0;
 #else

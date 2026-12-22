@@ -11,6 +11,7 @@ ncm_job_destroy(NcmJob *job) {
     if (job == NULL) {
         return;
     }
+
     if (job->destroy) {
         job->destroy(job->user);
     }
@@ -172,6 +173,7 @@ ncm_job_queue_push(NcmJobQueue *queue, NcmJob job, NcmError *err) {
         return ncm_error_set_status(err, -NCM_ERROR_INVALID_STATE,
                                     SL("job queue is stopping"));
     }
+
     ncm_job_array_push(&queue->pending, &queue->pending_len,
                        &queue->pending_cap, job);
     pthread_cond_signal(&queue->cond);

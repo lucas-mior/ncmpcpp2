@@ -66,6 +66,7 @@ ncm_path_expand_home(String *path, NcmError *err) {
         return ncm_error_set_status(err, -ENAMETOOLONG,
                                     SL("expanded path is too long"));
     }
+
     str_reserve(path, home_len - 1);
     memmove64(path->data + tilde + home_len,
               path->data + tilde + 1, old_len - tilde);

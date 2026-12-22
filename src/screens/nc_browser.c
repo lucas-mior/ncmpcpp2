@@ -191,7 +191,7 @@ browser_load_mpd_items(BrowserScreen *screen, NcmMpdItemArray *items) {
     browser_add_parent_directory_item(screen);
     for (int32 i = 0; i < items->len; i += 1) {
         nc_browser_entry_menu_add(browser_screen_entries(screen),
-                              &items->items[i]);
+                                  &items->items[i]);
     }
     browser_screen_sort(screen);
 
@@ -207,7 +207,7 @@ browser_load_mpd_items(BrowserScreen *screen, NcmMpdItemArray *items) {
 
 static bool
 browser_supported_extensions_contains(StrFlexList *extensions,
-                                     char *extension, int32 extension_len) {
+                                      char *extension, int32 extension_len) {
     for (int32 i = 0; i < strflex_list_len(extensions); i += 1) {
         StrFlex *item = strflex_list_at(extensions, i);
 
@@ -220,7 +220,7 @@ browser_supported_extensions_contains(StrFlexList *extensions,
 
 static bool
 browser_local_path_has_supported_extension(BrowserScreen *screen,
-                                          char *path, int32 path_len) {
+                                           char *path, int32 path_len) {
     int32 extension;
 
     if ((extension = ncm_path_extension_start(path, path_len)) <= 0) {

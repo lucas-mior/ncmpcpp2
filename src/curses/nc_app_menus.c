@@ -12,6 +12,7 @@ nc_search_row_destroy(NcSearchRow *row) {
     if (row == NULL) {
         return;
     }
+
     ncm_song_destroy(&row->song);
     nc_buffer_destroy(&row->buffer);
     *row = (NcSearchRow){0};
@@ -40,6 +41,7 @@ nc_media_lib_tag_row_destroy(NcMediaLibraryTagRow *row) {
     if (row == NULL) {
         return;
     }
+
     stupid_string_free(&row->tag, &row->tag_len);
     row->mtime = 0;
     return;
@@ -67,6 +69,7 @@ nc_media_lib_album_row_destroy(NcMediaLibraryAlbumRow *row) {
     if (row == NULL) {
         return;
     }
+
     free2(row->tag, row->tag_len + 1);
     free2(row->album, row->album_len + 1);
     free2(row->date, row->date_len + 1);
@@ -112,6 +115,7 @@ nc_editor_action_row_destroy(NcEditorActionRow *row) {
     if (row == NULL) {
         return;
     }
+
     stupid_string_free(&row->label, &row->label_len);
     row->run = NULL;
     row->user = NULL;
@@ -141,6 +145,7 @@ nc_editor_sort_row_destroy(NcEditorSortRow *row) {
     if (row == NULL) {
         return;
     }
+
     nc_editor_action_row_destroy(&row->action);
     row->getter = SONG_GETTER_COUNT;
     return;

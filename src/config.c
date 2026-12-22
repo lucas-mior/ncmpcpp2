@@ -82,6 +82,7 @@ config_default_file_exists(String *path) {
         str_free(&expanded);
         return false;
     }
+
     exists = ncm_fs_path_is_existing(expanded.data, expanded.len);
     str_free(&expanded);
     return exists;
@@ -402,6 +403,7 @@ ncm_config_options_parse(NcmConfigurationOptions *options,
                                                 err)) < 0) {
                     return status;
                 }
+
                 options->port_provided = true;
                 break;
             case 'c':
@@ -533,6 +535,7 @@ ncm_config_options_apply(NcmConfigurationOptions *options, NcmError *err) {
             return ncm_error_set_status(err, -ERANGE,
                                         SL("MPD_PORT is out of range"));
         }
+
         port = (int32)parsed_port;
         ncm_mpd_client_set_port(&global_mpd, (uint16)port);
     }
@@ -682,6 +685,7 @@ configure(int32 argc, char **argv) {
         ncm_config_options_destroy(&options);
         return 0;
     }
+
     if (options.test_lyrics_fetchers) {
         ConfigurationLyricsFetcherTest tests[] = {
             {

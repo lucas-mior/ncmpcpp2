@@ -286,6 +286,7 @@ scroll_internal(NcMenu *menu, int32 height, enum NcScroll where,
                             user, depth + 1);
             return;
         }
+
         if (menu->highlight < height) {
             menu->highlight = 0;
         } else {
@@ -313,6 +314,7 @@ scroll_internal(NcMenu *menu, int32 height, enum NcScroll where,
                             user, depth + 1);
             return;
         }
+
         menu->highlight += height;
         menu->beginning += height;
         menu->beginning = MIN(menu->beginning, max_beginning);

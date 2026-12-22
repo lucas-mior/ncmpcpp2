@@ -1314,6 +1314,7 @@ bindings_config_get(BindingsConfiguration *bindings, NcKey key,
     if (at < 0) {
         return 0;
     }
+
     result->data = bindings->keys[at].bindings;
     result->len = bindings->keys[at].bindings_len;
     return result->len;

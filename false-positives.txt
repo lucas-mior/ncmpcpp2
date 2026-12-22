@@ -1,49 +1,11 @@
-csanecheck false positives (2026-11-04)
+STYLE-STRING-HELPER src/c/ncm_c.h:45
+The declarations are project-wide operations for owned char * plus length
+fields, which are used throughout the application. The cbase String API owns a
+String value and does not operate on these paired fields. Replacing these
+helpers would require a broad migration across existing call sites.
 
-1. src/c/ncm_regex.c:186:13 [STYLE-POINTER-NOT]
-   Function: ncm_regex_for_each_match
-   Expression: if (!callback(match_start, match_len, user))
-   Reason: NcmRegexMatchCallback returns bool; negation applies to a
-   boolean result, not to a pointer.
-
-2. src/c/ncm_tags.c:86:17 [STYLE-POINTER-NOT]
-   Function: ncm_tags_write
-   Expression: if (!callback(tag, value_i, &value, user))
-   Reason: TagsGetTagCallback returns bool; negation applies to a
-   boolean result, not to a pointer.
-
-3. src/curses/nc_menu.c:615:13 [STYLE-POINTER-NOT]
-   Function: nc_menu_search_selectable
-   Expression: if (!matches(menu, pos, user))
-   Reason: NcMenuPositionMatchesFunc returns bool; negation applies
-   to a boolean result, not to a pointer.
-
-All three cases are covered by file-scoped rule exceptions in
-cbase/csanecheck.conf.
-
-4. src/screens/nc_screen_impl_template.h:227:34
-   [STYLE-MEMBER-NAME-DEPTH]
-   Expression: impl->NC_SCREEN_IMPL_FILTER_CONSTRAINT_LEN_FIELD
-   Reason: The macro expands to filter_constraint_len, so the concrete member
-   chain is within the limit.
-
-5. src/screens/nc_screen_impl_template.h:259:34
-   [STYLE-MEMBER-NAME-DEPTH]
-   Expression: impl->NC_SCREEN_IMPL_SEARCH_CONSTRAINT_LEN_FIELD
-   Reason: The macro expands to search_constraint_len, so the concrete member
-   chain is within the limit.
-
-6. src/screens/nc_screen_impl_template.h:277:31
-   [STYLE-MEMBER-NAME-DEPTH]
-   Expression: impl->NC_SCREEN_IMPL_SEARCH_CONSTRAINT_LEN_FIELD
-   Reason: The macro expands to search_constraint_len, so the concrete member
-   chain is within the limit.
-
-7. src/screens/nc_screen_impl_template.h:299:34
-   [STYLE-MEMBER-NAME-DEPTH]
-   Expression: impl->NC_SCREEN_IMPL_SEARCH_CONSTRAINT_LEN_FIELD
-   Reason: The macro expands to search_constraint_len, so the concrete member
-   chain is within the limit.
-
-All four template cases are covered by a file-scoped rule exception in
-cbase/csanecheck.conf.
+STYLE-STRING-HELPER src/c/ncm_string.c:10
+These implementations maintain the application's owned char * plus length
+field representation. The cbase String API owns a String value and does not
+operate on these paired fields. Replacing these helpers would require a broad
+migration across existing call sites.

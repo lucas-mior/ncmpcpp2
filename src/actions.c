@@ -384,6 +384,7 @@ action_runtime_mpd_simple(ActionRunMpdSimpleFunction *func) {
     if (func(&global_mpd, &err) < 0) {
         return action_runtime_mpd_error_status(&err);
     }
+
     (void)ncm_status_update_full(&global_mpd, NULL, &err);
     return 0;
 }
@@ -419,6 +420,7 @@ ncm_action_add_song_to_playlist_with_mode(NcmSong *song, bool play,
         if (!ok) {
             return action_runtime_mpd_error_status(&err);
         }
+
         (void)ncm_status_update_full(&global_mpd, NULL, &err);
         return 0;
     }
@@ -460,6 +462,7 @@ action_runtime_mpd_toggle(ActionRunMpdToggleFunction *func, bool current) {
     if (func(&global_mpd, !current, &err) < 0) {
         return action_runtime_mpd_error_status(&err);
     }
+
     (void)ncm_status_update_full(&global_mpd, NULL, &err);
     return 0;
 }

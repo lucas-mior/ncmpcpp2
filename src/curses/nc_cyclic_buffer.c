@@ -63,6 +63,7 @@ nc_cyclic_text_append(String *output, char *string, int32 string_len,
     if (string_len <= 0) {
         return;
     }
+
     if (start_byte < 0) {
         start_byte = 0;
     }
@@ -226,6 +227,7 @@ nc_cyclic_window_write_text(NcWindow *window, char *string, int32 string_len,
     if (string_len <= 0) {
         return;
     }
+
     if (start_byte < 0) {
         start_byte = 0;
     }

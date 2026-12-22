@@ -37,6 +37,7 @@ ncm_lastfm_result_destroy(NcmLastfmResult *result) {
     if (result == NULL) {
         return;
     }
+
     lastfm_result_clear_unchecked(result);
     return;
 }
@@ -46,6 +47,7 @@ ncm_lastfm_result_clear(NcmLastfmResult *result) {
     if (result == NULL) {
         return;
     }
+
     lastfm_result_clear_unchecked(result);
     return;
 }
@@ -75,6 +77,7 @@ ncm_lastfm_service_destroy(NcmLastfmService *service) {
     if (service == NULL) {
         return;
     }
+
     lastfm_service_destroy_unchecked(service);
     return;
 }

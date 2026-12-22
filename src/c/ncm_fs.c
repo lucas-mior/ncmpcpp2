@@ -69,6 +69,7 @@ ncm_fs_stat(char *path, int32 path_len, NcmFsStat *stat, NcmError *err) {
             free2(path_copy, path_len + 1);
             return ncm_error_ok(err);
         }
+
         status = ncm_fs_set_errno_error(err, code, "stat", path, path_len);
         free2(path_copy, path_len + 1);
         return status;
@@ -113,6 +114,7 @@ ncm_fs_unlink(char *path, int32 path_len, NcmError *err) {
             free2(path_copy, path_len + 1);
             return ncm_error_ok(err);
         }
+
         status = ncm_fs_set_errno_error(err, code, "unlink", path, path_len);
         free2(path_copy, path_len + 1);
         return status;
@@ -191,6 +193,7 @@ ncm_fs_directory_open(NcmFsDirectory *directory, char *path, int32 path_len,
     if (directory == NULL) {
         return ncm_error_set_status(err, -EINVAL, SL("missing directory"));
     }
+
     directory->dir = NULL;
     directory->path = NULL;
     directory->path_len = 0;
@@ -222,6 +225,7 @@ ncm_fs_directory_read(NcmFsDirectory *directory, NcmFsEntry *entry,
         return ncm_error_set_status(err, -EINVAL,
                                     SL("missing directory entry"));
     }
+
     ncm_fs_entry_destroy(entry);
 
     if ((directory == NULL) || (directory->dir == NULL)) {
