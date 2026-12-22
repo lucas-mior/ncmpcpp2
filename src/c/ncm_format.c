@@ -119,6 +119,7 @@ ncm_format_parse_named_color(NcmFormatExpr *expr, char *data, int32 len) {
         expr->color = nc_color_end();
         return 0;
     }
+
     for (int32 j = 0; j < len; j += 1) {
         if (data[j] == '_') {
             underscore = j;
@@ -131,6 +132,7 @@ ncm_format_parse_named_color(NcmFormatExpr *expr, char *data, int32 len) {
                                             &foreground)) < 0) {
             return status;
         }
+
         expr->color = nc_color_make(foreground, -2, false, false);
         return 0;
     }
