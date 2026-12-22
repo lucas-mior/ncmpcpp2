@@ -241,6 +241,7 @@ ncm_format_ast_destroy(NcmFormatAst *ast) {
     if (ast == NULL) {
         return;
     }
+
     ncm_format_expr_list_destroy_unchecked(&ast->root);
     return;
 }
