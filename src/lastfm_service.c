@@ -57,6 +57,7 @@ ncm_lastfm_result_set(NcmLastfmResult *result, bool success,
         || ((text == NULL) && (text_len > 0))) {
         return -EINVAL;
     }
+
     lastfm_result_set_unchecked(result, success, text, text_len);
     return 0;
 }
@@ -86,6 +87,7 @@ ncm_lastfm_artist_info_init(NcmLastfmService *service,
         || (lang_len < 0) || ((lang == NULL) && (lang_len > 0))) {
         return -EINVAL;
     }
+
     lastfm_service_destroy_unchecked(service);
     *service = (NcmLastfmService){0};
     service->type = NCM_LASTFM_SERVICE_ARTIST_INFO;
@@ -100,13 +102,16 @@ ncm_lastfm_service_is_equal(NcmLastfmService *left, NcmLastfmService *right) {
     if ((left == NULL) || (right == NULL)) {
         return false;
     }
+
     if (left->type != right->type) {
         return false;
     }
+
     if (!STREQUAL(left->artist, left->artist_len,
                   right->artist, right->artist_len)) {
         return false;
     }
+
     return STREQUAL(left->lang, left->lang_len, right->lang, right->lang_len);
 }
 
@@ -115,6 +120,7 @@ ncm_lastfm_service_name(NcmLastfmService *service) {
     if (service && (service->type == NCM_LASTFM_SERVICE_ARTIST_INFO)) {
         return "Artist info";
     }
+
     return "Last.fm";
 }
 
@@ -123,6 +129,7 @@ ncm_lastfm_service_type(NcmLastfmService *service) {
     if (service == NULL) {
         return NCM_LASTFM_SERVICE_NONE;
     }
+
     return service->type;
 }
 
@@ -159,6 +166,7 @@ lastfm_find(char *data, int32 data_len, char *needle, int32 needle_len,
         if (BEGINS_WITH(data + i, data_len - i, needle, needle_len)) {
             return i;
         }
+
     }
     return -1;
 }
@@ -174,11 +182,13 @@ lastfm_extract_between(String *out, char *data, int32 data_len,
     if (a < 0) {
         return -NCM_ERROR_NOT_FOUND;
     }
+
     a += start_len;
     b = lastfm_find(data, data_len, end, end_len, a);
     if (b < 0) {
         return -NCM_ERROR_NOT_FOUND;
     }
+
     STR_APPEND(out, data + a, b - a);
     return 0;
 }
@@ -298,6 +308,7 @@ ncm_lastfm_service_fetch(NcmLastfmService *service, NcmLastfmResult *result) {
     if ((service == NULL) || (result == NULL)) {
         return -EINVAL;
     }
+
     lastfm_result_clear_unchecked(result);
     if (service->type != NCM_LASTFM_SERVICE_ARTIST_INFO) {
         lastfm_result_set_unchecked(result, false, SL(LASTFM_INVALID_RESPONSE));

@@ -11,6 +11,7 @@ ncm_helpers_with_errors(bool success) {
     if (success) {
         return "";
     }
+
     return " (with errors)";
 }
 
@@ -32,6 +33,7 @@ menu_item_len(NcMenu *menu, enum NcMenuItemSource source) {
     default:
         return 0;
     }
+
 }
 
 static bool
@@ -129,6 +131,7 @@ ncm_menu_find_selected_range(NcMenu *menu, enum NcMenuItemSource source,
             }
             return 1;
         }
+
     }
     return 0;
 }
@@ -151,10 +154,12 @@ ncm_menu_find_full_selected_range(NcMenu *menu, enum NcMenuItemSource source,
         }
         return 0;
     }
+
     for (int32 i = range_first; i < range_last; i += 1) {
         if (!menu_source_position_is_selected(menu, source, i)) {
             return -NCM_ERROR_UNAVAILABLE;
         }
+
     }
     if (first) {
         *first = range_first;

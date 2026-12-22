@@ -12,6 +12,7 @@ nc_cyclic_normalize_start(int32 *start_pos, int32 total_characters) {
         *start_pos = 0;
         return 0;
     }
+
     if ((*start_pos < 0) || (*start_pos >= total_characters)) {
         *start_pos = 0;
     }

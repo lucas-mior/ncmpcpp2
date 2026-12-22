@@ -93,12 +93,15 @@ nc_color_is_equal(NcColor left, NcColor right) {
     if (left.foreground != right.foreground) {
         return false;
     }
+
     if (left.background != right.background) {
         return false;
     }
+
     if (left.is_default != right.is_default) {
         return false;
     }
+
     if (left.is_end != right.is_end) {
         return false;
     }
@@ -287,6 +290,7 @@ nc_key_name(NcKey key, char *buffer, int32 buffer_len) {
     if (result >= 0) {
         return result;
     }
+
     if ((key >= NC_KEY_CTRL_A) && (key <= NC_KEY_CTRL_Z)) {
         result = fmt_sprintf(buffer, buffer_len,
                              "Ctrl-%c", (char)('A' + key - NC_KEY_CTRL_A));
@@ -338,6 +342,7 @@ nc_color_pair_number(NcColor color) {
     if (nc_color_is_end(color)) {
         return 0;
     }
+
     if (!nc_color_is_default(color)) {
         if (!nc_color_has_current_background(color)) {
             result = (color.background + 1) % nc_color_len();
@@ -427,6 +432,7 @@ nc_prompt_read_key(FILE *file) {
                 rl_done = 1;
                 return EOF;
             }
+
         }
 
         nc_window_go_to_xy(window, x, nc_readline_state.start_y);
@@ -458,6 +464,7 @@ nc_prompt_read_key(FILE *file) {
                 rl_done = 1;
                 return EOF;
             }
+
         }
         if (ARRAY_LEN(window->fd_callbacks) > 0) {
             nc_window_go_to_xy(window, x, nc_readline_state.start_y);
@@ -995,6 +1002,7 @@ nc_window_define_mouse_event(NcWindow *window, int32 type) {
     default:
         return NC_KEY_NONE;
     }
+
     if (type & 4) {
         window->mouse_event.bstate |= BUTTON_SHIFT;
     }
@@ -1007,6 +1015,7 @@ nc_window_define_mouse_event(NcWindow *window, int32 type) {
     if ((window->mouse_event.x < 0) || (window->mouse_event.x >= COLS)) {
         return NC_KEY_NONE;
     }
+
     if ((window->mouse_event.y < 0) || (window->mouse_event.y >= LINES)) {
         return NC_KEY_NONE;
     }
@@ -1023,6 +1032,7 @@ nc_window_parse_number(NcWindow *window, int32 *result) {
         if (!is_digit(x)) {
             return x;
         }
+
         *result = *result*10 + x - '0';
     }
 }
@@ -1047,6 +1057,7 @@ nc_xterm_modifier_key(int32 ch) {
     default:
         return NC_KEY_NONE;
     }
+
 }
 
 static bool
@@ -1068,6 +1079,7 @@ nc_window_csi_cursor_modifier(NcWindow *window) {
     if (modifier == NC_KEY_NONE) {
         return NC_KEY_NONE;
     }
+
     key = wgetch(window->window);
     switch (key) {
     case 'A':
@@ -1085,6 +1097,7 @@ nc_window_csi_cursor_modifier(NcWindow *window) {
     default:
         return NC_KEY_NONE;
     }
+
 }
 
 static NcKey
@@ -1131,6 +1144,7 @@ nc_window_get_input_char(NcWindow *window, int32 key) {
         default:
             return NC_KEY_NONE;
         }
+
     case '[':
         key = wgetch(window->window);
         switch (key) {
@@ -1164,6 +1178,7 @@ nc_window_get_input_char(NcWindow *window, int32 key) {
             window->mouse_event.y = (raw_y - 33) & 0xff;
             return nc_window_define_mouse_event(window, key);
         }
+
         case 'P':
             return NC_KEY_DELETE;
         case 'Z':
@@ -1184,6 +1199,7 @@ nc_window_get_input_char(NcWindow *window, int32 key) {
             default:
                 return NC_KEY_NONE;
             }
+
         case '1':
         case '2':
         case '3':
@@ -1219,10 +1235,12 @@ nc_window_get_input_char(NcWindow *window, int32 key) {
                                                              &modifier)) {
                         return NC_KEY_NONE;
                     }
+
                     break;
                 default:
                     return NC_KEY_NONE;
                 }
+
                 switch (key) {
                 case 2:
                     return modifier | NC_KEY_INSERT;
@@ -1241,6 +1259,7 @@ nc_window_get_input_char(NcWindow *window, int32 key) {
                 default:
                     return NC_KEY_NONE;
                 }
+
             }
             switch (delim) {
             case '~':
@@ -1274,6 +1293,7 @@ nc_window_get_input_char(NcWindow *window, int32 key) {
                 default:
                     return NC_KEY_NONE;
                 }
+
             case ';':
                 switch (key) {
                 case 1:
@@ -1285,23 +1305,28 @@ nc_window_get_input_char(NcWindow *window, int32 key) {
                     if (delim != ';') {
                         return NC_KEY_NONE;
                     }
+
                     window->mouse_event.y = 0;
                     delim = nc_window_parse_number(window,
                                                    &window->mouse_event.y);
                     if (delim != 'M') {
                         return NC_KEY_NONE;
                     }
+
                     window->mouse_event.x -= 1;
                     window->mouse_event.y -= 1;
                     return nc_window_define_mouse_event(window, key);
                 }
+
             default:
                 return NC_KEY_NONE;
             }
+
         }
         default:
             return NC_KEY_NONE;
         }
+
     case ERR:
         return NC_KEY_ESCAPE;
     default:
@@ -1311,8 +1336,10 @@ nc_window_get_input_char(NcWindow *window, int32 key) {
         if ((key_prim = nc_window_get_input_char(window, key)) != NC_KEY_NONE) {
             return NC_KEY_ALT | key_prim;
         }
+
         return NC_KEY_NONE;
     }
+
     }
 }
 
@@ -1397,6 +1424,7 @@ nc_window_prompt(NcWindow *window, NcPrompt *prompt, char **result) {
     if (result == NULL) {
         return NC_PROMPT_ABORTED;
     }
+
     *result = NULL;
     if (window == NULL) {
         return NC_PROMPT_ABORTED;

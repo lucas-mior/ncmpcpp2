@@ -13,6 +13,7 @@ menu_array(NcMenu *menu, enum NcMenuItemSource source) {
     if (source == NC_MENU_ITEMS_FILTERED) {
         return menu->filtered_items;
     }
+
     return menu->all_items;
 }
 
@@ -21,6 +22,7 @@ menu_flags_array(NcMenu *menu, enum NcMenuItemSource source) {
     if (source == NC_MENU_ITEMS_FILTERED) {
         return menu->filtered_item_flags;
     }
+
     return menu->all_item_flags;
 }
 
@@ -72,9 +74,11 @@ menu_is_highlightable(NcMenu *menu, int32 pos,
     if ((pos < 0) || (pos >= menu->item_len)) {
         return false;
     }
+
     if (is_highlightable == NULL) {
         return true;
     }
+
     return is_highlightable(pos, user);
 }
 
@@ -87,6 +91,7 @@ menu_item_index(NcMenu *menu, enum NcMenuItemSource source, void *item) {
         if (items[i] == item) {
             return i;
         }
+
     }
     return -1;
 }
@@ -103,9 +108,11 @@ menu_is_separator(NcMenu *menu, void *item) {
     if (menu_flags_for_item(menu, item) & NC_MENU_ITEM_SEPARATOR) {
         return true;
     }
+
     if (menu->display_callbacks.is_separator == NULL) {
         return false;
     }
+
     return menu->display_callbacks.is_separator(item,
                                                 menu->display_callbacks.user);
 }
@@ -115,9 +122,11 @@ menu_is_inactive(NcMenu *menu, void *item) {
     if (menu_flags_for_item(menu, item) & NC_MENU_ITEM_INACTIVE) {
         return true;
     }
+
     if (menu->display_callbacks.is_inactive == NULL) {
         return false;
     }
+
     return menu->display_callbacks.is_inactive(item,
                                                menu->display_callbacks.user);
 }
@@ -130,12 +139,15 @@ menu_position_is_selectable(NcMenu *menu, int32 pos) {
     if (!(flags & NC_MENU_ITEM_SELECTABLE)) {
         return false;
     }
+
     if (menu_is_separator(menu, item)) {
         return false;
     }
+
     if (menu_is_inactive(menu, item)) {
         return false;
     }
+
     return true;
 }
 
@@ -144,9 +156,11 @@ menu_is_selected(NcMenu *menu, void *item) {
     if (menu_flags_for_item(menu, item) & NC_MENU_ITEM_SELECTED) {
         return true;
     }
+
     if (menu->display_callbacks.is_selected == NULL) {
         return false;
     }
+
     return menu->display_callbacks.is_selected(item,
                                                menu->display_callbacks.user);
 }
@@ -537,6 +551,7 @@ nc_menu_goto_selectable(NcMenu *menu, int32 y) {
                                menu_is_position_highlightable, menu)) {
         return -NCM_ERROR_NOT_FOUND;
     }
+
     menu->highlight = pos;
     return 0;
 }
@@ -968,6 +983,7 @@ nc_menu_position_is_selectable(NcMenu *menu, int32 pos) {
     if ((pos < 0) || (pos >= nc_menu_item_len(menu))) {
         return false;
     }
+
     return menu_position_is_selectable(menu, pos);
 }
 
@@ -976,6 +992,7 @@ nc_menu_position_is_separator(NcMenu *menu, int32 pos) {
     if ((pos < 0) || (pos >= nc_menu_item_len(menu))) {
         return false;
     }
+
     return menu_is_separator(menu, nc_menu_active_item_at(menu, pos));
 }
 
@@ -984,6 +1001,7 @@ nc_menu_position_is_inactive(NcMenu *menu, int32 pos) {
     if ((pos < 0) || (pos >= nc_menu_item_len(menu))) {
         return false;
     }
+
     return menu_is_inactive(menu, nc_menu_active_item_at(menu, pos));
 }
 
@@ -992,6 +1010,7 @@ nc_menu_position_is_selected(NcMenu *menu, int32 pos) {
     if ((pos < 0) || (pos >= nc_menu_item_len(menu))) {
         return false;
     }
+
     return menu_position_is_selected(menu, pos);
 }
 
@@ -1000,6 +1019,7 @@ nc_menu_set_position_selected(NcMenu *menu, int32 pos, bool selected) {
     if ((pos < 0) || (pos >= nc_menu_item_len(menu))) {
         return -ERANGE;
     }
+
     if (!menu_position_is_selectable(menu, pos)) {
         return -NCM_ERROR_UNAVAILABLE;
     }
@@ -1024,6 +1044,7 @@ nc_menu_has_selected(NcMenu *menu) {
         if (menu_position_is_selected(menu, i)) {
             return true;
         }
+
     }
     return false;
 }
@@ -1067,9 +1088,11 @@ nc_menu_activate_current(NcMenu *menu) {
     if (menu->action_callbacks.activate == NULL) {
         return -NCM_ERROR_UNAVAILABLE;
     }
+
     if ((pos < 0) || (pos >= nc_menu_item_len(menu))) {
         return -ERANGE;
     }
+
     if (!menu_position_is_selectable(menu, pos)) {
         return -NCM_ERROR_UNAVAILABLE;
     }
@@ -1099,6 +1122,7 @@ nc_menu_set_item_flags_at(NcMenu *menu, enum NcMenuItemSource source,
     if ((pos < 0) || (pos >= menu_array_len(menu, source))) {
         return -ERANGE;
     }
+
     item = menu_array(menu, source)[pos];
     menu_set_flags_for_item(menu, item, flags);
     return 0;
@@ -1125,6 +1149,7 @@ nc_menu_current_item(NcMenu *menu) {
     if (nc_menu_item_len(menu) <= 0) {
         return NULL;
     }
+
     return nc_menu_active_item_at(menu, nc_menu_highlight(menu));
 }
 

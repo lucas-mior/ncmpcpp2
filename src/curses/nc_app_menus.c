@@ -25,6 +25,7 @@ nc_search_row_copy(NcSearchRow *dest, NcSearchRow *source) {
     if ((dest == NULL) || (source == NULL)) {
         return -EINVAL;
     }
+
     tmp.is_song = source->is_song;
     ncm_song_copy(&tmp.song, &source->song);
     nc_buffer_copy(&tmp.buffer, &source->buffer);
@@ -52,6 +53,7 @@ nc_media_lib_tag_row_copy(NcMediaLibraryTagRow *dest,
     if ((dest == NULL) || (source == NULL)) {
         return -EINVAL;
     }
+
     stupid_string_set(&tmp.tag, &tmp.tag_len, source->tag, source->tag_len);
     tmp.mtime = source->mtime;
 
@@ -80,6 +82,7 @@ nc_media_lib_album_row_copy(NcMediaLibraryAlbumRow *dest,
     if ((dest == NULL) || (source == NULL)) {
         return -EINVAL;
     }
+
     ASSERT((source->tag != NULL) || (source->tag_len == 0));
     ASSERT((source->album != NULL) || (source->album_len == 0));
     ASSERT((source->date != NULL) || (source->date_len == 0));
@@ -122,6 +125,7 @@ nc_editor_action_row_copy(NcEditorActionRow *dest, NcEditorActionRow *source) {
     if ((dest == NULL) || (source == NULL)) {
         return -EINVAL;
     }
+
     stupid_string_set(&tmp.label, &tmp.label_len,
                       source->label, source->label_len);
     tmp.run = source->run;
@@ -149,6 +153,7 @@ nc_editor_sort_row_copy(NcEditorSortRow *dest, NcEditorSortRow *source) {
     if ((dest == NULL) || (source == NULL)) {
         return -EINVAL;
     }
+
     nc_editor_action_row_copy(&tmp.action, &source->action);
     tmp.getter = source->getter;
 

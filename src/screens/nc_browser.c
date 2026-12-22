@@ -207,21 +207,20 @@ browser_load_mpd_items(BrowserScreen *screen, NcmMpdItemArray *items) {
 
 static bool
 browser_supported_extensions_contains(StrFlexList *extensions,
-                                  char *extension, int32 extension_len) {
+                                     char *extension, int32 extension_len) {
     for (int32 i = 0; i < strflex_list_len(extensions); i += 1) {
         StrFlex *item = strflex_list_at(extensions, i);
 
         if (STREQUAL(item->data, item->len, extension, extension_len)) {
-        return true;
+            return true;
         }
-
     }
     return false;
 }
 
 static bool
 browser_local_path_has_supported_extension(BrowserScreen *screen,
-                                       char *path, int32 path_len) {
+                                          char *path, int32 path_len) {
     int32 extension;
 
     if ((extension = ncm_path_extension_start(path, path_len)) <= 0) {
@@ -229,13 +228,13 @@ browser_local_path_has_supported_extension(BrowserScreen *screen,
     }
 
     return browser_supported_extensions_contains(&screen->supported_extensions,
-                                             path + extension - 1,
-                                             path_len - extension + 1);
+                                                 path + extension - 1,
+                                                 path_len - extension + 1);
 }
 
 static int32
 browser_stat_local_path(char *path, int32 path_len, NcmFsStat *out,
-                    NcmError *err) {
+                        NcmError *err) {
     struct stat statbuf;
     char message[256];
     int32 message_len;
@@ -1951,8 +1950,7 @@ browser_screen_rename_current_directory(BrowserScreen *screen,
     new_path_view = ncm_string_view(new_path, new_path_len);
     status = browser_real_path(screen, old_path, &old_real_path, err);
     if (status == 0) {
-        status = browser_real_path(screen, new_path_view, &new_real_path,
-                                   err);
+        status = browser_real_path(screen, new_path_view, &new_real_path, err);
     }
     if (status == 0) {
         status = ncm_fs_rename(old_real_path.data, old_real_path.len,
