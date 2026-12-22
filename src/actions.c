@@ -999,6 +999,7 @@ action_runtime_add_random_items(void) {
         if (source_name_len >= SIZEOF(tag_name)) {
             return -NCM_ERROR_UNAVAILABLE;
         }
+
         memcpy64(tag_name, source_name, source_name_len);
         tag_name[source_name_len] = '\0';
         ncm_string_lowercase_ascii(tag_name, source_name_len);
