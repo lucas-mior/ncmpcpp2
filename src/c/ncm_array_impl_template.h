@@ -172,6 +172,7 @@ NCM_ARRAY_FUNC(_reserve)(NCM_ARRAY_TYPE *array, int32 extra) {
     if (array->items && (needed <= array->cap)) {
         return array->cap;
     }
+
     if (needed >= MAXOF(array->cap)) {
         error("Array only supports fewer than 2GB items.\n");
         fatal(EXIT_FAILURE);
