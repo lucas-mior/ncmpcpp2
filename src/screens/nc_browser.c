@@ -473,7 +473,6 @@ browser_mouse_button_pressed(NcScreen *screen, MEVENT event) {
     }
 
     if (!nc_window_has_coords(window, &x, &y)) {
-
         return;
     }
 
