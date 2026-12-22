@@ -67,6 +67,7 @@ parse_color_component(char *data, int32 data_len,
     if (data_len <= 0) {
         return -NCM_ERROR_PARSE;
     }
+
     for (int32 i = 0; i < data_len; i += 1) {
         int32 digit;
 
@@ -101,6 +102,7 @@ ncm_format_digit(uint32 *delimiter, char digit_char, NcmError *err) {
         return ncm_error_set_status(err, -EOVERFLOW,
                                     SL("tag delimiter too large"));
     }
+
     *delimiter = *delimiter*10 + digit;
     return 0;
 }
