@@ -72,6 +72,7 @@ lyrics_window_timeout_callback(NcScreen *screen) {
     int64 remaining_ms;
 
     if (lyrics->mode != LYRICS_MODE_SYNCHRONIZED) {
+
         return LYRICS_DEFAULT_TIMEOUT_MS;
     }
     if (ncm_status_state_player() != NCM_STATUS_PLAYER_PLAY) {
@@ -404,6 +405,7 @@ lyrics_screen_update_sync_line_force(LyricsScreen *screen, bool force) {
     int32 active_line;
 
     if (screen->mode != LYRICS_MODE_SYNCHRONIZED) {
+
         if (screen->active_lrc_line == LYRICS_NO_ACTIVE_LINE) {
             return false;
         }
@@ -929,6 +931,7 @@ lyrics_job_complete(int32 status, NcmError *err, void *user) {
     }
 
     if (screen->foreground_job == job) {
+
         screen->foreground_job = NULL;
     }
     if (!lyrics_job_is_current(job)) {
@@ -939,6 +942,7 @@ lyrics_job_complete(int32 status, NcmError *err, void *user) {
     ncm_lyrics_result_set(&screen->result, job->result.success,
                           job->result.text, job->result.text_len);
     if (job->result.success) {
+
         NcmError save_error = {0};
 
         lyrics_screen_clear_lyrics_state(screen, LYRICS_MODE_PLAIN);
@@ -1421,6 +1425,7 @@ lyrics_screen_refetch_current(LyricsScreen *screen, NcmError *err) {
         return;
     }
     if (ncm_fs_unlink(filename.data, filename.len, err) < 0) {
+
         String output = {0};
         char *message = "unknown error";
 
@@ -1456,6 +1461,7 @@ lyrics_screen_toggle_fetcher(LyricsScreen *screen,
     int32 idx;
 
     if ((registry == NULL) || (registry->fetchers.len <= 0)) {
+
         screen->fetcher = NULL;
         return NULL;
     }
@@ -1610,6 +1616,7 @@ lyrics_buffer_highlight_sync_line(NcBuffer *buffer, int32 start, int32 end) {
     NcColor color = nc_color_make(COLOR_WHITE, COLOR_BLACK, false, false);
 
     if (buffer == NULL) {
+
         return;
     }
 
