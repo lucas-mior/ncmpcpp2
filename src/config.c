@@ -795,6 +795,7 @@ configure(int32 argc, char **argv) {
         }
         return 0;
     }
+
     if (status < 0) {
         config_print_error("Error while processing configuration", &err);
         ncm_config_options_destroy(&options);
