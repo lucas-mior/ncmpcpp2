@@ -92,6 +92,7 @@ ncm_directory_has_path_view(NcmDirectory *directory, StrView *view) {
     if (directory->path == NULL) {
         return false;
     }
+
     if (view) {
         view->data = directory->path;
         view->len = directory->path_len;
