@@ -222,6 +222,7 @@ NCM_ARRAY_FUNC(_append_copy)(NCM_ARRAY_TYPE *array, NCM_ARRAY_ITEM_TYPE *item) {
     if ((err = NCM_ARRAY_FUNC(_reserve)(array, 1)) < 0) {
         return err;
     }
+
     index = array->len;
     dest = &array->items[index];
     array->len += 1;
