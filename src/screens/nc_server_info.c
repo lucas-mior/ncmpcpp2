@@ -47,6 +47,7 @@ nc_server_info_title(NcScreen *screen) {
     if (server_info->hooks.title == NULL) {
         return NULL;
     }
+
     return server_info->hooks.title(server_info->hooks.user);
 }
 
@@ -58,11 +59,13 @@ nc_server_info_update(NcScreen *screen) {
     if (server_info->hooks.render == NULL) {
         return;
     }
+
     next_buffer = (NcBuffer){0};
     if (server_info->hooks.render(server_info->hooks.user, &next_buffer) <= 0) {
         nc_buffer_destroy(&next_buffer);
         return;
     }
+
     nc_buffer_destroy(&server_info->buffer);
     nc_buffer_move(&server_info->buffer, &next_buffer);
     if (!nc_buffer_is_empty(&server_info->buffer)) {

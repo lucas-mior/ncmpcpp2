@@ -32,6 +32,7 @@ sort_dialog_can_run_current_callback(NcScreen *screen) {
     if (!dialog->ready) {
         return false;
     }
+
     row = nc_editor_sort_menu_current(&dialog->rows);
     ASSERT(row != NULL);
     return row->action.run;
@@ -101,6 +102,7 @@ sort_dialog_title_callback(NcScreen *screen) {
     if (dialog->previous_screen) {
         return nc_screen_title(dialog->previous_screen);
     }
+
     return "Sort playlist";
 }
 
@@ -342,6 +344,7 @@ sort_playlist_dialog_destroy(SortPlaylistDialog *dialog) {
     if (dialog == NULL) {
         return;
     }
+
     app_controller_unregister_screen(&dialog->screen);
     ncm_song_array_destroy(&dialog->songs);
     nc_editor_sort_menu_destroy(&dialog->rows);
@@ -358,6 +361,7 @@ sort_playlist_dialog_menu(SortPlaylistDialog *dialog) {
     if (dialog == NULL) {
         return NULL;
     }
+
     return &dialog->rows;
 }
 
@@ -439,6 +443,7 @@ sort_playlist_dialog_move_current_up(SortPlaylistDialog *dialog) {
     if (dialog == NULL) {
         return -EINVAL;
     }
+
     menu = nc_editor_sort_menu_base(&dialog->rows);
     pos = nc_menu_highlight(menu);
     if ((pos <= 0) || !sort_dialog_position_is_sort_key(menu, pos)) {
@@ -447,6 +452,7 @@ sort_playlist_dialog_move_current_up(SortPlaylistDialog *dialog) {
     if (!sort_dialog_position_is_sort_key(menu, pos - 1)) {
         return -NCM_ERROR_UNAVAILABLE;
     }
+
     nc_menu_swap_item_slots(menu, NC_MENU_ITEMS_ALL, pos, pos - 1);
     nc_menu_highlight_position(menu, pos - 1, nc_menu_item_len(menu));
     return 0;
@@ -460,6 +466,7 @@ sort_playlist_dialog_move_current_down(SortPlaylistDialog *dialog) {
     if (dialog == NULL) {
         return -EINVAL;
     }
+
     menu = nc_editor_sort_menu_base(&dialog->rows);
     pos = nc_menu_highlight(menu);
     if (!sort_dialog_position_is_sort_key(menu, pos)) {
@@ -468,6 +475,7 @@ sort_playlist_dialog_move_current_down(SortPlaylistDialog *dialog) {
     if (!sort_dialog_position_is_sort_key(menu, pos + 1)) {
         return -NCM_ERROR_UNAVAILABLE;
     }
+
     nc_menu_swap_item_slots(menu, NC_MENU_ITEMS_ALL, pos, pos + 1);
     nc_menu_highlight_position(menu, pos + 1, nc_menu_item_len(menu));
     return 0;

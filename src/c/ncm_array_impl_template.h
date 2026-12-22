@@ -58,6 +58,7 @@ NCM_ARRAY_FUNC(_clear)(NCM_ARRAY_TYPE *array) {
     if (array == NULL) {
         return;
     }
+
     for (int32 i = 0; i < array->len; i += 1) {
         NCM_ARRAY_ITEM_DESTROY(&array->items[i]);
     }
@@ -70,6 +71,7 @@ NCM_ARRAY_FUNC(_destroy)(NCM_ARRAY_TYPE *array) {
     if (array == NULL) {
         return;
     }
+
     NCM_ARRAY_FUNC(_clear)(array);
     free2(array->items, array->cap*SIZEOF(*array->items));
     *array = (NCM_ARRAY_TYPE){0};
@@ -124,6 +126,7 @@ NCM_ARRAY_FUNC(_move)(NCM_ARRAY_TYPE *dest, NCM_ARRAY_TYPE *source) {
         *dest = (NCM_ARRAY_TYPE){0};
         return;
     }
+
     *dest = *source;
     *source = (NCM_ARRAY_TYPE){0};
     return;

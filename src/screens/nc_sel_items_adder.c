@@ -112,6 +112,7 @@ adder_can_run_current_callback(NcScreen *screen) {
     if (!adder->ready) {
         return false;
     }
+
     row = nc_menu_current_item(selected_items_add_screen_active_menu(adder));
     return row && row->run;
 }
@@ -203,6 +204,7 @@ adder_title_callback(NcScreen *screen) {
     if (adder->previous_screen) {
         return nc_screen_title(adder->previous_screen);
     }
+
     return "Add selected items";
 }
 
@@ -300,6 +302,7 @@ adder_row_matches(NcEditorActionRow *row, NcmRegex *regex) {
     if (row->label == NULL) {
         return false;
     }
+
     return ncm_regex_matches(regex, row->label, row->label_len);
 }
 
@@ -312,6 +315,7 @@ adder_filter_callback(NcMenu *menu, void *item, void *user) {
     if (!screen->search_enabled) {
         return true;
     }
+
     return adder_row_matches(item, &screen->search_regex);
 }
 
@@ -431,6 +435,7 @@ adder_add_to_current_playlist(SelectedItemsAdderScreen *screen,
                 }
             }
         }
+
     }
 
     STR_APPEND(&message, "Selected items added");
@@ -474,6 +479,7 @@ adder_action_position_current_song(void *user) {
     if ((position < 0) || (position == INT32_MAX)) {
         return;
     }
+
     adder_add_to_current_playlist(screen, position + 1);
     return;
 }
@@ -531,6 +537,7 @@ adder_action_position_current_album(void *user) {
             ncm_song_destroy(&current);
             return;
         }
+
         position += 1;
     }
 
@@ -550,6 +557,7 @@ adder_action_position_highlighted(void *user) {
         ncm_song_destroy(&song);
         return;
     }
+
     song_position = ncm_song_position(&song);
     ncm_song_destroy(&song);
 
@@ -712,6 +720,7 @@ selected_items_add_screen_destroy(SelectedItemsAdderScreen *screen) {
     if (screen == NULL) {
         return;
     }
+
     app_controller_unregister_screen(selected_items_add_screen_base(screen));
     playlist_menu = nc_editor_action_menu_base(&screen->playlist_selector);
     for (int32 i = 0; i < nc_menu_all_item_len(playlist_menu); i += 1) {
@@ -748,6 +757,7 @@ selected_items_add_screen_active_menu(SelectedItemsAdderScreen *screen) {
     if (screen->active_menu == SELECTED_ITEMS_ADD_MENU_POSITIONS) {
         return nc_editor_action_menu_base(&screen->position_selector);
     }
+
     return nc_editor_action_menu_base(&screen->playlist_selector);
 }
 
@@ -759,6 +769,7 @@ selected_items_add_screen_active_window(SelectedItemsAdderScreen *screen) {
     if (screen->active_menu == SELECTED_ITEMS_ADD_MENU_POSITIONS) {
         return &screen->position_window;
     }
+
     return &screen->playlist_window;
 }
 
@@ -1014,10 +1025,12 @@ selected_items_add_screen_run_current(SelectedItemsAdderScreen *screen) {
     if (screen == NULL) {
         return -EINVAL;
     }
+
     row = nc_menu_current_item(selected_items_add_screen_active_menu(screen));
     if ((row == NULL) || (row->run == NULL)) {
         return -NCM_ERROR_UNAVAILABLE;
     }
+
     row->run(row->user);
     return 0;
 }
@@ -1079,6 +1092,7 @@ selected_items_add_screen_search(SelectedItemsAdderScreen *screen,
     if (found) {
         return 1;
     }
+
     return 0;
 }
 
