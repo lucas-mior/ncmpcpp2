@@ -169,12 +169,12 @@ browser_locate_last_directory(BrowserScreen *screen) {
         NcmMpdItem *item = nc_menu_active_item_at(menu, i);
 
         if (ncm_mpd_item_kind(item) != NCM_MPD_ITEM_DIRECTORY) {
-            continue;
+        continue;
         }
         ncm_directory_has_path_view(ncm_mpd_item_directory(item), &path);
         if (browser_string_views_matches(path, target)) {
-            nc_menu_highlight_position(menu, i, screen->main_height);
-            return;
+        nc_menu_highlight_position(menu, i, screen->main_height);
+        return;
         }
 
     }
@@ -191,7 +191,7 @@ browser_load_mpd_items(BrowserScreen *screen, NcmMpdItemArray *items) {
     browser_add_parent_directory_item(screen);
     for (int32 i = 0; i < items->len; i += 1) {
         nc_browser_entry_menu_add(browser_screen_entries(screen),
-                                  &items->items[i]);
+                              &items->items[i]);
     }
     browser_screen_sort(screen);
 
@@ -207,12 +207,12 @@ browser_load_mpd_items(BrowserScreen *screen, NcmMpdItemArray *items) {
 
 static bool
 browser_supported_extensions_contains(StrFlexList *extensions,
-                                      char *extension, int32 extension_len) {
+                                  char *extension, int32 extension_len) {
     for (int32 i = 0; i < strflex_list_len(extensions); i += 1) {
         StrFlex *item = strflex_list_at(extensions, i);
 
         if (STREQUAL(item->data, item->len, extension, extension_len)) {
-            return true;
+        return true;
         }
 
     }
@@ -221,7 +221,7 @@ browser_supported_extensions_contains(StrFlexList *extensions,
 
 static bool
 browser_local_path_has_supported_extension(BrowserScreen *screen,
-                                           char *path, int32 path_len) {
+                                       char *path, int32 path_len) {
     int32 extension;
 
     if ((extension = ncm_path_extension_start(path, path_len)) <= 0) {
@@ -229,13 +229,13 @@ browser_local_path_has_supported_extension(BrowserScreen *screen,
     }
 
     return browser_supported_extensions_contains(&screen->supported_extensions,
-                                                 path + extension - 1,
-                                                 path_len - extension + 1);
+                                             path + extension - 1,
+                                             path_len - extension + 1);
 }
 
 static int32
 browser_stat_local_path(char *path, int32 path_len, NcmFsStat *out,
-                        NcmError *err) {
+                    NcmError *err) {
     struct stat statbuf;
     char message[256];
     int32 message_len;
@@ -251,6 +251,7 @@ browser_stat_local_path(char *path, int32 path_len, NcmFsStat *out,
         if (code == ENOENT) {
             return ncm_error_ok(err);
         }
+
         message_len = SNPRINTF(message, "stat '%.*s': %s",
                                         path_len, path, strerror(code));
         return ncm_error_set_status(err, -code, message, message_len);
@@ -289,6 +290,7 @@ browser_reload_from_local(BrowserScreen *screen, NcmError *err) {
                                            err)) < 0) {
             return status;
         }
+
     } else {
         StrView current = browser_screen_current_directory(screen);
 
@@ -484,10 +486,10 @@ browser_mouse_button_pressed(NcScreen *screen, MEVENT event) {
     }
 
     if (event.bstate & (BUTTON1_PRESSED | BUTTON3_PRESSED)) {
-
         if (nc_menu_goto_selectable(menu, y) < 0) {
             return;
         }
+
         if (event.bstate & BUTTON1_PRESSED) {
             nc_menu_activate_current(menu);
         }
@@ -495,7 +497,6 @@ browser_mouse_button_pressed(NcScreen *screen, MEVENT event) {
     }
 
     if (event.bstate & BUTTON5_PRESSED) {
-
         if (browser->mouse_list_scroll_whole_page) {
             nc_menu_scroll_selectable(menu, browser->main_height,
                                       NC_SCROLL_PAGE_DOWN);
@@ -521,6 +522,7 @@ browser_tag_item_song(void *item) {
         || (ncm_mpd_item_kind(mpd_item) != NCM_MPD_ITEM_SONG)) {
         return NULL;
     }
+
     return ncm_mpd_item_song(mpd_item);
 }
 
@@ -630,19 +632,16 @@ browser_draw_item(NcMenu *menu, NcWindow *window,
         break;
     }
 
-    {
-
-        for (int32 i = 0;; i += 1) {
-            while ((property_index < property_len)
-                   && (properties[property_index].position == i)) {
-                nc_buffer_apply_property(window, &properties[property_index]);
-                property_index += 1;
-            }
-            if (i >= data_len) {
-                break;
-            }
-            nc_window_print_char(window, data[i]);
+    for (int32 i = 0;; i += 1) {
+        while ((property_index < property_len)
+               && (properties[property_index].position == i)) {
+            nc_buffer_apply_property(window, &properties[property_index]);
+            property_index += 1;
         }
+        if (i >= data_len) {
+            break;
+        }
+        nc_window_print_char(window, data[i]);
     }
     nc_buffer_destroy(&buffer);
     return;
@@ -734,6 +733,7 @@ browser_item_matches(BrowserScreen *screen, NcmMpdItem *item,
     default:
         return false;
     }
+
     return ncm_regex_matches(regex,
                              screen->item_text_buffer.data,
                              screen->item_text_buffer.len);
@@ -925,7 +925,6 @@ browser_compare_views(StrView left, StrView right) {
 static int32
 browser_compare_times(time_t left, time_t right) {
     if (left > right) {
-
         return -1;
     }
 
@@ -1199,7 +1198,6 @@ browser_screen_update_title_text(BrowserScreen *screen) {
 
     directory = browser_screen_current_directory(screen);
     if (directory.len <= 0) {
-
         directory = ncm_string_view("/", 1);
     }
 
@@ -1249,7 +1247,6 @@ browser_screen_update_column_title(BrowserScreen *screen) {
 
     width = screen->width;
     if (width <= 0) {
-
         nc_window_set_title(&screen->window, NULL, 0);
         return;
     }
@@ -1267,7 +1264,6 @@ browser_screen_update_column_title(BrowserScreen *screen) {
 void
 browser_screen_draw_header(BrowserScreen *screen) {
     if (screen == NULL) {
-
         return;
     }
 
@@ -1287,6 +1283,7 @@ browser_screen_set_display_mode(BrowserScreen *screen, enum DisplayMode mode) {
         && (mode != NCM_DISPLAY_MODE_COLUMNS)) {
         return;
     }
+
     if (screen->active_display_mode == mode) {
         return;
     }
@@ -1407,6 +1404,7 @@ browser_screen_change_browse_mode(BrowserScreen *screen,
             str_free(&directory);
             return status;
         }
+
     } else {
         str_set(&directory, SL("/"));
     }
@@ -1553,6 +1551,7 @@ browser_collect_item_songs(BrowserScreen *screen,
         ncm_song_array_destroy(&source);
         return status;
     }
+
     case NCM_MPD_ITEM_SONG:
         ncm_song_array_append_copy(songs, ncm_mpd_item_song(item));
         return 0;
@@ -1561,6 +1560,7 @@ browser_collect_item_songs(BrowserScreen *screen,
     default:
         return 0;
     }
+
 }
 
 int32
@@ -1597,6 +1597,7 @@ browser_screen_selected_songs(BrowserScreen *screen, NcmSongArray *songs) {
             < 0) {
             return status;
         }
+
     }
     return 0;
 }
@@ -1673,27 +1674,25 @@ browser_delete_path_recursive(char *path, int32 path_len, NcmError *err) {
         return status;
     }
 
-    {
-
-        copy = malloc2(path_len + 1);
-        memcpy64(copy, path, path_len);
-        copy[path_len] = '\0';
-        if (rmdir(copy) < 0) {
-            int32 message_len;
-            code = errno;
-            if (code == ENOENT) {
-                free2(copy, path_len + 1);
-                return ncm_error_ok(err);
-            }
-            message_len = SNPRINTF(message, "rmdir '%.*s': %s",
-                                            path_len, path, strerror(code));
-            status = ncm_error_set_status(err, -code, message, message_len);
+    copy = malloc2(path_len + 1);
+    memcpy64(copy, path, path_len);
+    copy[path_len] = '\0';
+    if (rmdir(copy) < 0) {
+        int32 message_len;
+        code = errno;
+        if (code == ENOENT) {
             free2(copy, path_len + 1);
-            return status;
+            return ncm_error_ok(err);
         }
 
+        message_len = SNPRINTF(message, "rmdir '%.*s': %s",
+                               path_len, path, strerror(code));
+        status = ncm_error_set_status(err, -code, message, message_len);
         free2(copy, path_len + 1);
+        return status;
     }
+
+    free2(copy, path_len + 1);
     return ncm_error_ok(err);
 }
 
@@ -1819,6 +1818,7 @@ browser_screen_delete_items(BrowserScreen *screen, MpdClient *client,
                                                       err)) < 0) {
             return status;
         }
+
     }
 
     browser_screen_request_update(screen);
@@ -1943,26 +1943,24 @@ browser_screen_rename_current_directory(BrowserScreen *screen,
                                                       err)) < 0) {
         return status;
     }
+
     if (STREQUAL(old_path.data, old_path.len, new_path, new_path_len)) {
         return ncm_error_ok(err);
     }
 
     new_path_view = ncm_string_view(new_path, new_path_len);
-    {
-
-        status = browser_real_path(screen, old_path, &old_real_path, err);
-        if (status == 0) {
-            status = browser_real_path(screen, new_path_view, &new_real_path,
-                                       err);
-        }
-        if (status == 0) {
-            status = ncm_fs_rename(old_real_path.data, old_real_path.len,
-                                   new_real_path.data, new_real_path.len,
+    status = browser_real_path(screen, old_path, &old_real_path, err);
+    if (status == 0) {
+        status = browser_real_path(screen, new_path_view, &new_real_path,
                                    err);
-        }
-        str_free(&new_real_path);
-        str_free(&old_real_path);
     }
+    if (status == 0) {
+        status = ncm_fs_rename(old_real_path.data, old_real_path.len,
+                               new_real_path.data, new_real_path.len,
+                               err);
+    }
+    str_free(&new_real_path);
+    str_free(&old_real_path);
     if (status < 0) {
         return status;
     }
@@ -2017,6 +2015,7 @@ browser_screen_rename_current_playlist(BrowserScreen *screen,
                                                      err)) < 0) {
         return status;
     }
+
     if (STREQUAL(old_path.data, old_path.len, new_path, new_path_len)) {
         return ncm_error_ok(err);
     }
@@ -2091,17 +2090,15 @@ browser_screen_locate_song(BrowserScreen *screen,
         return status;
     }
 
-    {
-        for (int32 i = 0; i < nc_menu_item_len(menu); i += 1) {
-            NcmMpdItem *item = nc_menu_active_item_at(menu, i);
+    for (int32 i = 0; i < nc_menu_item_len(menu); i += 1) {
+        NcmMpdItem *item = nc_menu_active_item_at(menu, i);
 
-            if ((ncm_mpd_item_kind(item) != NCM_MPD_ITEM_SONG)
-                || !ncm_song_is_equal(ncm_mpd_item_song(item), song)) {
-                continue;
-            }
-            nc_menu_highlight_position(menu, i, screen->main_height);
-            break;
+        if ((ncm_mpd_item_kind(item) != NCM_MPD_ITEM_SONG)
+            || !ncm_song_is_equal(ncm_mpd_item_song(item), song)) {
+            continue;
         }
+        nc_menu_highlight_position(menu, i, screen->main_height);
+        break;
     }
     return ncm_error_ok(err);
 }
@@ -2229,6 +2226,7 @@ browser_screen_search(BrowserScreen *screen, char *pattern, int32 pattern_len,
         ncm_regex_destroy(&regex);
         return status;
     }
+
     stupid_string_set(&screen->search_constraint,
                       &screen->search_constraint_len,
                       pattern, pattern_len);

@@ -51,6 +51,7 @@ ncm_mpd_client_require_connected(MpdClient *client, NcmError *err) {
     if (client == NULL) {
         return ncm_error_set_status(err, -EINVAL, SL("missing MPD client"));
     }
+
     if (!ncm_mpd_connection_is_connected(&client->connection)) {
         return ncm_error_set_status(err, -NCM_ERROR_INVALID_STATE,
                                     SL("No active MPD connection"));
@@ -92,6 +93,7 @@ ncm_mpd_client_prechecks_connected(MpdClient *client, NcmError *err) {
     if ((status = ncm_mpd_client_noidle_connected(client, &flags, err)) < 0) {
         return status;
     }
+
     if ((flags != 0) && (client->noidle_callback != NULL)) {
         client->noidle_callback(flags, client->noidle_user);
     }
@@ -117,6 +119,7 @@ ncm_mpd_client_prechecks_no_commands(MpdClient *client, NcmError *err) {
     if ((status = ncm_mpd_client_require_connected(client, err)) < 0) {
         return status;
     }
+
     if (client->cmd_list_active) {
         return ncm_error_set_status(err, -NCM_ERROR_INVALID_STATE,
                                     SL("MPD command list is already active"));
@@ -277,6 +280,7 @@ ncm_mpd_client_set_hostname(MpdClient *client, char *host, int32 host_len,
     if (client == NULL) {
         return ncm_error_set_status(err, -EINVAL, SL("missing MPD client"));
     }
+
     if (host == NULL) {
         host = "";
         host_len = 0;
@@ -321,6 +325,7 @@ ncm_mpd_client_set_password(MpdClient *client,
     if (client == NULL) {
         return ncm_error_set_status(err, -EINVAL, SL("missing MPD client"));
     }
+
     if (password_len < 0) {
         password_len = opt_strlen32(password);
     }
@@ -374,6 +379,7 @@ ncm_mpd_client_connect(MpdClient *client, NcmError *err) {
             ncm_mpd_client_disconnect_ready(client);
             return status;
         }
+
     }
 
     return ncm_error_ok(err);
@@ -785,6 +791,7 @@ ncm_mpd_client_add_song_value(MpdClient *client, NcmSong *song,
     if (song == NULL) {
         return ncm_error_set_status(err, -EINVAL, SL("missing MPD song"));
     }
+
     if (!ncm_song_has_uri_view(song, 0, &uri)) {
         return ncm_error_set_status(err, -EINVAL, SL("MPD song has no URI"));
     }
@@ -804,9 +811,11 @@ ncm_mpd_client_add_song_array(MpdClient *client,
     if (songs == NULL) {
         return ncm_error_set_status(err, -EINVAL, SL("missing MPD songs"));
     }
+
     if (songs->len <= 0) {
         return ncm_error_set_status(err, -EINVAL, SL("empty MPD songs"));
     }
+
     if ((status = ncm_mpd_client_prechecks(client, err)) < 0) {
         return status;
     }
@@ -816,6 +825,7 @@ ncm_mpd_client_add_song_array(MpdClient *client,
         if ((status = ncm_mpd_client_start_cmd_list_ready(client, err)) < 0) {
             return status;
         }
+
         started = true;
     }
 
@@ -880,6 +890,7 @@ ncm_mpd_client_commit_cmd_list(MpdClient *client, NcmError *err) {
     if (client == NULL) {
         return ncm_error_set_status(err, -EINVAL, SL("missing MPD client"));
     }
+
     if (!client->cmd_list_active) {
         return ncm_error_set_status(err, -NCM_ERROR_INVALID_STATE,
                                     SL("No active MPD command list"));
@@ -946,6 +957,7 @@ ncm_mpd_client_add_song_to_playlist(MpdClient *client,
     if (song == NULL) {
         return ncm_error_set_status(err, -EINVAL, SL("missing MPD song"));
     }
+
     if (!ncm_song_has_uri_view(song, 0, &uri)) {
         return ncm_error_set_status(err, -EINVAL, SL("MPD song has no URI"));
     }
@@ -1120,6 +1132,7 @@ ncm_mpd_client_get_directory_entries(MpdClient *client, char *path,
     if (items == NULL) {
         return ncm_error_set_status(err, -EINVAL, SL("missing MPD item array"));
     }
+
     if ((status = ncm_mpd_client_prechecks_no_commands(client, err)) < 0) {
         return status;
     }
@@ -1193,6 +1206,7 @@ ncm_mpd_client_add_random_tag(MpdClient *client, enum TagType tag,
     if (number < 0) {
         return ncm_error_set_status(err, -EINVAL, SL("negative random count"));
     }
+
     if ((status = ncm_mpd_client_prechecks_no_commands(client, err)) < 0) {
         return status;
     }
@@ -1268,6 +1282,7 @@ ncm_mpd_client_add_random_songs(MpdClient *client, int32 number,
     if (number < 0) {
         return ncm_error_set_status(err, -EINVAL, SL("negative random count"));
     }
+
     if (exclude_pattern_len < 0) {
         exclude_pattern_len = opt_strlen32(exclude_pattern);
     }

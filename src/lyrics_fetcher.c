@@ -178,6 +178,7 @@ ncm_lyrics_result_destroy(LyricsResult *result) {
     if (result == NULL) {
         return;
     }
+
     lyrics_result_clear(result);
     return;
 }
@@ -187,6 +188,7 @@ ncm_lyrics_result_clear(LyricsResult *result) {
     if (result == NULL) {
         return;
     }
+
     lyrics_result_clear(result);
     return;
 }
@@ -197,6 +199,7 @@ ncm_lyrics_result_set(LyricsResult *result, bool success,
     if (result == NULL) {
         return -EINVAL;
     }
+
     lyrics_result_set(result, success, text, text_len);
     return 0;
 }
@@ -206,6 +209,7 @@ ncm_lyrics_fetcher_def_destroy(LyricsFetcherDef *fetcher) {
     if (fetcher == NULL) {
         return;
     }
+
     lyrics_fetcher_def_destroy(fetcher);
     return;
 }
@@ -272,6 +276,7 @@ lyrics_fetcher_def_set_name(LyricsFetcherDef *fetcher,
         fetcher->name_len = profile->name_len;
         return 0;
     }
+
 }
 
 int32
@@ -280,6 +285,7 @@ ncm_lyrics_fetcher_def_set_name(LyricsFetcherDef *fetcher,
     if ((fetcher == NULL) || (name == NULL) || (name_len <= 0)) {
         return -EINVAL;
     }
+
     return lyrics_fetcher_def_set_name(fetcher, name, name_len);
 }
 
@@ -288,6 +294,7 @@ ncm_lyrics_fetcher_name(LyricsFetcherDef *fetcher) {
     if ((fetcher == NULL) || (fetcher->name == NULL)) {
         return "";
     }
+
     return fetcher->name;
 }
 
@@ -296,6 +303,7 @@ ncm_lyrics_fetcher_name_len(LyricsFetcherDef *fetcher) {
     if (fetcher == NULL) {
         return 0;
     }
+
     return fetcher->name_len;
 }
 
@@ -304,6 +312,7 @@ ncm_lyrics_fetcher_registry_destroy(LyricsFetcherRegistry *registry) {
     if (registry == NULL) {
         return;
     }
+
     ncm_lyrics_fetcher_array_destroy(&registry->fetchers);
     return;
 }
@@ -313,6 +322,7 @@ ncm_lyrics_fetcher_registry_clear(LyricsFetcherRegistry *registry) {
     if (registry == NULL) {
         return;
     }
+
     ncm_lyrics_fetcher_array_clear(&registry->fetchers);
     return;
 }
@@ -322,6 +332,7 @@ ncm_lyrics_fetcher_registry_append(LyricsFetcherRegistry *registry) {
     if (registry == NULL) {
         return NULL;
     }
+
     return ncm_lyrics_fetcher_array_append(&registry->fetchers);
 }
 
@@ -341,6 +352,7 @@ ncm_lyrics_fetcher_registry_append_name(LyricsFetcherRegistry *registry,
         lyrics_fetcher_def_destroy(fetcher);
         return status;
     }
+
     return 0;
 }
 
@@ -350,6 +362,7 @@ lyrics_url_is_collected(StringArray *urls, char *url, int32 url_len) {
         if (STREQUAL(urls->items[i].data, urls->items[i].len, url, url_len)) {
             return true;
         }
+
     }
     return false;
 }
@@ -374,6 +387,7 @@ lyrics_hex_digit(uint8 value) {
     if (value < 10) {
         return (char)('0' + value);
     }
+
     return (char)('A' + value - 10);
 }
 
@@ -437,9 +451,11 @@ ncm_lyrics_fetcher_build_url(LyricsFetcherDef *fetcher, String *url,
         || (artist_len <= 0) || (title == NULL) || (title_len <= 0)) {
         return -EINVAL;
     }
+
     if (!fetcher->enabled) {
         return -NCM_ERROR_INVALID_STATE;
     }
+
     if ((fetcher->type <= LYRICS_FETCHER_UNKNOWN)
         || (fetcher->type >= LYRICS_FETCHER_LAST)) {
         return -EINVAL;
@@ -550,6 +566,7 @@ lyrics_ascii_lower(char ch) {
     if ((ch >= 'A') && (ch <= 'Z')) {
         return (char)(ch - 'A' + 'a');
     }
+
     return ch;
 }
 
@@ -635,6 +652,7 @@ lyrics_append_slug_profile(String *buffer, enum LyricsSlugProfile profile,
         if (rune_len <= 0) {
             return -NCM_ERROR_PARSE;
         }
+
         if (lyrics_slug_rune_should_be_skipped(rune)) {
             i += rune_len - 1;
             continue;
@@ -957,6 +975,7 @@ lyrics_append_slug_profile(String *buffer, enum LyricsSlugProfile profile,
     if (!wrote) {
         return -NCM_ERROR_NOT_FOUND;
     }
+
     return 0;
 }
 
@@ -973,13 +992,16 @@ lyrics_starts_with_ignore_case(char *string, int32 string_len,
     if ((string == NULL) || (string_len < 0)) {
         return false;
     }
+
     if (string_len < prefix_len) {
         return false;
     }
+
     for (int32 i = 0; i < prefix_len; i += 1) {
         if (lyrics_ascii_lower(string[i]) != lyrics_ascii_lower(prefix[i])) {
             return false;
         }
+
     }
     return true;
 }
@@ -990,11 +1012,13 @@ lyrics_find_ignore_case(char *data, int32 data_len,
     if ((data == NULL) || (data_len < 0) || (start < 0)) {
         return -1;
     }
+
     for (int32 i = start; i + needle_len <= data_len; i += 1) {
         if (lyrics_starts_with_ignore_case(data + i, data_len - i,
                                            needle, needle_len)) {
             return i;
         }
+
     }
     return -1;
 }
@@ -1004,12 +1028,15 @@ lyrics_hex_value(char ch) {
     if ((ch >= '0') && (ch <= '9')) {
         return ch - '0';
     }
+
     if ((ch >= 'a') && (ch <= 'f')) {
         return ch - 'a' + 10;
     }
+
     if ((ch >= 'A') && (ch <= 'F')) {
         return ch - 'A' + 10;
     }
+
     return -1;
 }
 
@@ -1046,6 +1073,7 @@ lyrics_find_tag_end(char *data, int32 data_len, int32 start) {
         } else if (data[i] == '>') {
             return i;
         }
+
     }
     return -1;
 }
@@ -1167,6 +1195,7 @@ lyrics_extract_divs(String *out, char *data, int32 data_len,
     if (found) {
         return 0;
     }
+
     return status;
 }
 
@@ -1180,6 +1209,7 @@ lyrics_url_path_start(char *url, int32 url_len) {
     if ((url == NULL) || (url_len <= 0)) {
         return -1;
     }
+
     if ((scheme = lyrics_find_ignore_case(url, url_len,
                                           scheme_marker, scheme_marker_len,
                                           0)) < 0) {
@@ -1194,6 +1224,7 @@ lyrics_url_path_start(char *url, int32 url_len) {
     if ((path_start >= url_len) || (url[path_start] != '/')) {
         return -1;
     }
+
     return path_start;
 }
 
@@ -1205,6 +1236,7 @@ lyrics_url_path_end(char *url, int32 url_len, int32 path_start) {
         || (path_start < 0) || (path_start > url_len)) {
         return -1;
     }
+
     while ((path_end < url_len) && (url[path_end] != '?')
            && (url[path_end] != '#')) {
         path_end += 1;
@@ -1219,6 +1251,7 @@ lyrics_url_path_starts_with(char *url, int32 url_len, int32 path_start,
     if (path_end < 0) {
         return false;
     }
+
     return lyrics_starts_with_ignore_case(url + path_start,
                                           path_end - path_start,
                                           prefix, prefix_len);
@@ -1234,9 +1267,11 @@ lyrics_url_path_ends_with(char *url, int32 url_len, int32 path_start,
     if (path_end < 0) {
         return false;
     }
+
     if (path_end - path_start < suffix_len) {
         return false;
     }
+
     suffix_start = path_end - suffix_len;
     return lyrics_starts_with_ignore_case(url + suffix_start, suffix_len,
                                           suffix, suffix_len);
@@ -1252,6 +1287,7 @@ lyrics_url_path_has_segments(char *url, int32 url_len, int32 path_start,
     if (path_end < 0) {
         return false;
     }
+
     for (int32 i = path_start; i < path_end; i += 1) {
         if (url[i] == '/') {
             if (in_segment) {
@@ -1409,6 +1445,7 @@ lyrics_parse_hex4(char *data, int32 data_len, int32 start, uint32 *value) {
         if ((digit = lyrics_hex_value(data[start + i])) < 0) {
             return -NCM_ERROR_PARSE;
         }
+
         result = (result << 4) | (uint32)digit;
     }
     *value = result;
@@ -1429,6 +1466,7 @@ lyrics_decode_quoted(String *out, char *data, int32 data_len,
             *end = i + 1;
             return 0;
         }
+
         if (data[i] != '\\') {
             str_append_byte(out, data[i]);
             i += 1;
@@ -1439,6 +1477,7 @@ lyrics_decode_quoted(String *out, char *data, int32 data_len,
         if (i >= data_len) {
             return -NCM_ERROR_PARSE;
         }
+
         escaped = data[i];
         i += 1;
         switch (escaped) {
@@ -1466,6 +1505,7 @@ lyrics_decode_quoted(String *out, char *data, int32 data_len,
             if (lyrics_parse_hex4(data, data_len, i, &first) < 0) {
                 return -NCM_ERROR_PARSE;
             }
+
             i += 4;
             rune = first;
             if ((first >= 0xd800) && (first <= 0xdbff)
@@ -1522,6 +1562,7 @@ lyrics_json_value_start(char *data, int32 data_len,
     if (match == NULL) {
         return -NCM_ERROR_NOT_FOUND;
     }
+
     key_pos = (int32)(match - data);
 
     pos = key_pos + key_len + 2;
@@ -1533,6 +1574,7 @@ lyrics_json_value_start(char *data, int32 data_len,
     if ((pos >= data_len) || (data[pos] != ':')) {
         return -NCM_ERROR_PARSE;
     }
+
     pos += 1;
     while ((pos < data_len)
            && ((data[pos] == ' ') || (data[pos] == '\t')
@@ -1542,6 +1584,7 @@ lyrics_json_value_start(char *data, int32 data_len,
     if ((pos >= data_len) || (data[pos] != '"')) {
         return -NCM_ERROR_PARSE;
     }
+
     *value_start = pos + 1;
     return 0;
 }
@@ -1577,6 +1620,7 @@ lyrics_status_error(int32 status, int32 *message_len) {
         *message_len = STRLIT_LEN(LYRICS_MSG_TIMED_OUT);
         return LYRICS_MSG_TIMED_OUT;
     }
+
     *message_len = STRLIT_LEN(LYRICS_MSG_DOWNLOAD_FAILED);
     return LYRICS_MSG_DOWNLOAD_FAILED;
 }
@@ -2348,6 +2392,7 @@ lyrics_unwrap_search_url(String *candidate, char *url, int32 url_len) {
             STR_APPEND(candidate, url, url_len);
             return true;
         }
+
         return false;
     }
 
@@ -2355,6 +2400,7 @@ lyrics_unwrap_search_url(String *candidate, char *url, int32 url_len) {
     if (match == NULL) {
         return false;
     }
+
     for (int32 query = (int32)(match - url) + 1; query < url_len; ) {
         char *key;
         char *value;
@@ -2373,6 +2419,7 @@ lyrics_unwrap_search_url(String *candidate, char *url, int32 url_len) {
         if (lyrics_url_is_http(candidate->data, candidate->len)) {
             return true;
         }
+
         str_clear(candidate);
     }
     return false;
@@ -2422,6 +2469,7 @@ lyrics_find_href_value(char *data, int32 data_len, int32 pos,
         if (match == NULL) {
             return -NCM_ERROR_PARSE;
         }
+
         *value_end = (int32)(match - data);
         return 0;
     }
@@ -2457,6 +2505,7 @@ lyrics_search_domain_matches(LyricsFetcherDef *fetcher,
     if (host_start < 0) {
         return false;
     }
+
     host_start += scheme_marker_len;
     host_end = host_start;
     while ((host_end < url_len) && (url[host_end] != '/')
@@ -2482,6 +2531,7 @@ lyrics_url_query_has_key(char *url, int32 url_len,
     if ((match = memchr64(url, '?', url_len)) == NULL) {
         return false;
     }
+
     for (int32 query = (int32)(match - url) + 1; query < url_len; ) {
         char *key;
         char *value;
@@ -2497,6 +2547,7 @@ lyrics_url_query_has_key(char *url, int32 url_len,
                                               wanted_key, wanted_key_len)) {
             return true;
         }
+
     }
     return false;
 }
@@ -2578,6 +2629,7 @@ lyrics_url_path_has_ascii_letter_except_html(char *url, int32 url_len) {
     if (path_start < 0) {
         return false;
     }
+
     path_end = lyrics_url_path_end(url, url_len, path_start);
     for (int32 i = path_start; i < path_end; i += 1) {
         if (lyrics_starts_with_ignore_case(url + i, path_end - i,
@@ -2589,6 +2641,7 @@ lyrics_url_path_has_ascii_letter_except_html(char *url, int32 url_len) {
             || ((url[i] >= 'A') && (url[i] <= 'Z'))) {
             return true;
         }
+
     }
     return false;
 }
@@ -2619,6 +2672,7 @@ lyrics_search_candidate_score(LyricsFetcherDef *fetcher,
                                      LYRICS_PROVIDER_NUMERIC_PAGE_IDS)) {
             return 1;
         }
+
         return 0;
     }
 
@@ -2854,6 +2908,7 @@ ncm_lyrics_fetcher_fetch(LyricsFetcherDef *fetcher, LyricsResult *result,
         lyrics_result_set(result, false, SL(LYRICS_MSG_INVALID_FETCHER));
         return -EINVAL;
     }
+
     if (fetcher->type == LYRICS_FETCHER_INTERNET) {
         lyrics_set_internet_result(fetcher, result,
                                    artist, artist_len, title, title_len);
