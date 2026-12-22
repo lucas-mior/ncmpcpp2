@@ -26,7 +26,6 @@ browser_switch_to(NcScreen *screen) {
 
     nc_screen_switcher_finish_switch(screen);
     if (nc_menu_item_len(browser_screen_menu(browser)) <= 0) {
-
         browser_screen_request_update(browser);
     }
     browser->redraw_header = true;

@@ -72,9 +72,9 @@ lyrics_window_timeout_callback(NcScreen *screen) {
     int64 remaining_ms;
 
     if (lyrics->mode != LYRICS_MODE_SYNCHRONIZED) {
-
         return LYRICS_DEFAULT_TIMEOUT_MS;
     }
+
     if (ncm_status_state_player() != NCM_STATUS_PLAYER_PLAY) {
         return LYRICS_DEFAULT_TIMEOUT_MS;
     }
@@ -84,6 +84,7 @@ lyrics_window_timeout_callback(NcScreen *screen) {
     if (next_line < 0) {
         return LYRICS_DEFAULT_TIMEOUT_MS;
     }
+
     remaining_ms = (int64)lyrics->lrc.entries[next_line].time_ms
                    - elapsed_ms;
     remaining_ms = CLAMP(remaining_ms, LYRICS_SYNC_TIMEOUT_MIN_MS,
@@ -208,6 +209,7 @@ lyrics_current_song_capability(NcScreen *base, NcmSong *song) {
     if ((current == NULL) || (song == NULL)) {
         return -NCM_ERROR_NOT_FOUND;
     }
+
     return ncm_song_copy(song, current);
 }
 
@@ -277,6 +279,7 @@ nc_lyrics_screen_take_refresh_request(NcLyricsScreen *screen) {
     if (result) {
         return 1;
     }
+
     return 0;
 }
 
@@ -405,10 +408,10 @@ lyrics_screen_update_sync_line_force(LyricsScreen *screen, bool force) {
     int32 active_line;
 
     if (screen->mode != LYRICS_MODE_SYNCHRONIZED) {
-
         if (screen->active_lrc_line == LYRICS_NO_ACTIVE_LINE) {
             return false;
         }
+
         screen->active_lrc_line = LYRICS_NO_ACTIVE_LINE;
         lyrics_buffer_clear_sync_highlight(&screen->display);
         return true;
@@ -600,11 +603,13 @@ lyrics_preferred_filename_from_song(String *filename, NcmSong *song,
         str_free(&lrc_filename);
         return status;
     }
+
     if (ncm_fs_path_is_existing(lrc_filename.data, lrc_filename.len)) {
         str_copy(filename, &lrc_filename);
         str_free(&lrc_filename);
         return 0;
     }
+
     str_free(&lrc_filename);
 
     return lyrics_filename_from_song(filename, song, music_dir, music_dir_len,
@@ -741,6 +746,7 @@ lyrics_screen_save_file(LyricsScreen *screen,
     if ((filename == NULL) || (filename_len <= 0)) {
         return ncm_error_set_status(err, -EINVAL, SL("missing lyrics file"));
     }
+
     if ((lyrics_len < 0) || ((lyrics == NULL) && (lyrics_len > 0))) {
         return ncm_error_set_status(err, -EINVAL, SL("missing lyrics buffer"));
     }
@@ -749,6 +755,7 @@ lyrics_screen_save_file(LyricsScreen *screen,
     if (status < 0) {
         return ncm_error_set_status(err, status, SL("failed to save lyrics"));
     }
+
     if (status != lyrics_len) {
         return ncm_error_set_status(err, -EIO, SL("failed to save lyrics"));
     }
@@ -836,10 +843,12 @@ lyrics_job_fetch_one(LyricsJob *job, LyricsFetcherDef *fetcher,
         lyrics_job_append_fetch_error(job, &job->result);
         return status;
     }
+
     if (!job->result.success) {
         lyrics_job_append_fetch_error(job, &job->result);
         return 0;
     }
+
     return 1;
 }
 
@@ -856,6 +865,7 @@ lyrics_job_run(void *user, NcmError *err) {
         return ncm_error_set_status(err, -NCM_ERROR_NOT_FOUND,
                                     SL("missing song metadata"));
     }
+
     if (artist.len <= 0) {
         for (int32 i = 0; i < title.len; i += 1) {
             if ((title.data[i] == '-') || (title.data[i] == '_')) {
@@ -888,10 +898,12 @@ lyrics_job_run(void *user, NcmError *err) {
         ncm_error_set_status(err, status, SL("lyrics fetch failed"));
         return status;
     }
+
     if ((status == 0) || !job->result.success) {
         return ncm_error_set_status(err, -NCM_ERROR_NOT_FOUND,
                                     SL("lyrics not found"));
     }
+
     return ncm_error_ok(err);
 }
 
@@ -902,9 +914,11 @@ lyrics_job_is_current(LyricsJob *job) {
     if (!screen->has_song) {
         return false;
     }
+
     if (!ncm_song_is_equal(&screen->song, &job->song)) {
         return false;
     }
+
     return STREQUAL(screen->filename.data, screen->filename.len,
                     job->filename.data, job->filename.len);
 }
@@ -931,7 +945,6 @@ lyrics_job_complete(int32 status, NcmError *err, void *user) {
     }
 
     if (screen->foreground_job == job) {
-
         screen->foreground_job = NULL;
     }
     if (!lyrics_job_is_current(job)) {
@@ -942,7 +955,6 @@ lyrics_job_complete(int32 status, NcmError *err, void *user) {
     ncm_lyrics_result_set(&screen->result, job->result.success,
                           job->result.text, job->result.text_len);
     if (job->result.success) {
-
         NcmError save_error = {0};
 
         lyrics_screen_clear_lyrics_state(screen, LYRICS_MODE_PLAIN);
@@ -1083,6 +1095,7 @@ lyrics_screen_fetch(LyricsScreen *screen, NcmSong *song,
         return ncm_error_set_status(err, status,
                                     SL("failed to build lyrics filename"));
     }
+
     if ((status = lyrics_filename_from_song(&txt_filename, song,
                                             Config.mpd_music_dir,
                                             Config.mpd_music_dir_len,
@@ -1095,6 +1108,7 @@ lyrics_screen_fetch(LyricsScreen *screen, NcmSong *song,
         return ncm_error_set_status(err, status,
                                     SL("failed to build lyrics filename"));
     }
+
     lrc_found = ncm_fs_path_is_existing(lrc_filename.data, lrc_filename.len);
     txt_found = ncm_fs_path_is_existing(txt_filename.data, txt_filename.len);
     if ((lrc_filename.len > 0) && (txt_filename.len > 0)) {
@@ -1176,6 +1190,7 @@ lyrics_screen_fetch(LyricsScreen *screen, NcmSong *song,
         ncm_error_clear(err);
         return 0;
     }
+
     status = lyrics_screen_load_file(screen, txt_filename.data,
                                      txt_filename.len, err);
     if (status >= 0) {
@@ -1213,6 +1228,7 @@ lyrics_start_next_background(LyricsScreen *screen, NcmError *err) {
         ncm_error_clear(err);
         return 0;
     }
+
     if (ncm_job_queue_completed_len(&screen->jobs) > 0) {
         ncm_error_clear(err);
         return 0;
@@ -1325,6 +1341,7 @@ lyrics_screen_fetch_in_background(LyricsScreen *screen, NcmSong *song,
     if ((screen == NULL) || (song == NULL) || ncm_song_is_empty(song)) {
         return ncm_error_set_status(err, -EINVAL, SL("missing song"));
     }
+
     if (screen->queued_songs_len >= screen->queued_songs_cap) {
         new_cap = screen->queued_songs_cap;
         if (new_cap <= 0) {
@@ -1348,6 +1365,7 @@ lyrics_screen_fetch_in_background(LyricsScreen *screen, NcmSong *song,
     if ((status = lyrics_start_next_background(screen, err)) < 0) {
         return status;
     }
+
     ncm_error_clear(err);
     return 0;
 }
@@ -1424,8 +1442,8 @@ lyrics_screen_refetch_current(LyricsScreen *screen, NcmError *err) {
         str_free(&filename);
         return;
     }
-    if (ncm_fs_unlink(filename.data, filename.len, err) < 0) {
 
+    if (ncm_fs_unlink(filename.data, filename.len, err) < 0) {
         String output = {0};
         char *message = "unknown error";
 
@@ -1461,10 +1479,10 @@ lyrics_screen_toggle_fetcher(LyricsScreen *screen,
     int32 idx;
 
     if ((registry == NULL) || (registry->fetchers.len <= 0)) {
-
         screen->fetcher = NULL;
         return NULL;
     }
+
     if (screen->fetcher == NULL) {
         screen->fetcher = &registry->fetchers.items[0];
         return screen->fetcher;
@@ -1491,9 +1509,11 @@ lyrics_screen_try_take_consumer_message(LyricsScreen *screen, String *message) {
     if ((screen == NULL) || (message == NULL)) {
         return -EINVAL;
     }
+
     if (screen->consumer_message.len <= 0) {
         return 0;
     }
+
     str_copy(message, &screen->consumer_message);
     str_clear(&screen->consumer_message);
     return 1;
@@ -1504,6 +1524,7 @@ lyrics_screen_song(LyricsScreen *screen) {
     if (!screen->has_song) {
         return NULL;
     }
+
     return &screen->song;
 }
 
@@ -1567,6 +1588,7 @@ lyrics_buffer_find(NcBuffer *buffer,
     if (match_count > 0) {
         return 1;
     }
+
     return 0;
 }
 
@@ -1616,7 +1638,6 @@ lyrics_buffer_highlight_sync_line(NcBuffer *buffer, int32 start, int32 end) {
     NcColor color = nc_color_make(COLOR_WHITE, COLOR_BLACK, false, false);
 
     if (buffer == NULL) {
-
         return;
     }
 
@@ -1624,6 +1645,7 @@ lyrics_buffer_highlight_sync_line(NcBuffer *buffer, int32 start, int32 end) {
     if ((start < 0) || (end <= start) || (start >= buffer->len)) {
         return;
     }
+
     if (end > buffer->len) {
         end = buffer->len;
     }
