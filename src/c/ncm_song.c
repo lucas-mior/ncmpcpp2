@@ -663,6 +663,7 @@ ncm_song_getter_buffer_unchecked(NcmSong *song, enum SongGetter getter,
         if (idx > 0) {
             return buffer;
         }
+
         if (song->duration > 0) {
             len = ncm_song_show_time_unchecked(song->duration,
                                                number_buffer,
