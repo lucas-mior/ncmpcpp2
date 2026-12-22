@@ -210,6 +210,7 @@ ncm_action_toggle_visualization_type(void) {
     if (!app_screen_visualizer_is_current()) {
         return -NCM_ERROR_UNAVAILABLE;
     }
+
     visualizer_screen_toggle_type(app_screen_visualizer());
     return 0;
 #else
