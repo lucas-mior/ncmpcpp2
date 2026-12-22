@@ -930,6 +930,7 @@ action_runtime_set_volume(void) {
                             SL("Volume must be between 0 and 100"));
         return 0;
     }
+
     volume = (int32)parsed;
     str_free(&input);
 
