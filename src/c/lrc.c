@@ -385,6 +385,7 @@ lrc_parse(LrcDocument *document, char *data, int32 data_len, NcmError *err) {
         return ncm_error_set_code(err, NCM_ERROR_PARSE,
                                   SL("no synchronized LRC lines"));
     }
+
     if (ARRAY_LEN(parsed.entries) > 1) {
         qsort64(parsed.entries, ARRAY_LEN(parsed.entries),
                 SIZEOF(*parsed.entries), lrc_entry_compare);
