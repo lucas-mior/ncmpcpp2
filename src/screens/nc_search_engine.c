@@ -342,6 +342,7 @@ search_run_current(NcScreen *base_screen) {
             str_free(&value);
             return 0;
         }
+
         str_free(&value);
         if (prompt_status == SEARCH_ENGINE_PROMPT_ABORTED) {
             search_engine_screen_status_message(screen, SL("Action aborted"));
@@ -718,6 +719,7 @@ search_engine_screen_set_mouse_config(SearchEngineScreen *screen,
     if (screen == NULL) {
         return;
     }
+
     if (lines_scrolled <= 0) {
         lines_scrolled = 1;
     }
@@ -1166,6 +1168,7 @@ search_engine_screen_start_searching(SearchEngineScreen *screen,
         return ncm_error_set_status(err, -NCM_ERROR_UNAVAILABLE,
                                     SL("search constraints are locked"));
     }
+
     if (!screen->prepared) {
         search_engine_screen_prepare_static_rows(screen);
     }

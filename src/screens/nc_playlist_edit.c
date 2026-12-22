@@ -294,6 +294,7 @@ playlist_edit_has_current_playlist_path(PlaylistEditScreen *screen,
         == NULL) {
         return false;
     }
+
     *path = playlist->path;
     *path_len = playlist->path_len;
     return true;
@@ -1077,6 +1078,7 @@ playlist_edit_screen_set_geometry(PlaylistEditScreen *screen,
     if (screen == NULL) {
         return;
     }
+
     screen->start_x = start_x;
     screen->width = width;
     screen->main_start_y = main_start_y;
@@ -1091,6 +1093,7 @@ playlist_edit_screen_set_column_ratio(PlaylistEditScreen *screen,
     if (screen == NULL) {
         return;
     }
+
     if (left < 1) {
         left = 1;
     }
@@ -1110,6 +1113,7 @@ playlist_edit_screen_can_move_to_previous_column(PlaylistEditScreen *screen) {
     if (screen == NULL) {
         return false;
     }
+
     playlists = nc_playlist_entry_menu_base(&screen->playlists);
     return (screen->active_column == PLAYLIST_EDIT_COLUMN_CONTENT)
            && (nc_menu_all_item_len(playlists) > 0);
@@ -1122,6 +1126,7 @@ playlist_edit_screen_can_move_to_next_column(PlaylistEditScreen *screen) {
     if (screen == NULL) {
         return false;
     }
+
     content = nc_song_menu_base(&screen->content);
     return (screen->active_column == PLAYLIST_EDIT_COLUMN_PLAYLISTS)
            && (nc_menu_all_item_len(content) > 0);
@@ -1155,6 +1160,7 @@ playlist_edit_store_current_playlist_path(PlaylistEditScreen *screen,
     if (!playlist_edit_has_current_playlist_path(screen, &path, &path_len)) {
         return false;
     }
+
     str_set(buffer, path, path_len);
     return true;
 }
@@ -1167,6 +1173,7 @@ playlist_edit_restore_playlist_path(PlaylistEditScreen *screen,
     if (buffer->len <= 0) {
         return;
     }
+
     menu = nc_playlist_entry_menu_base(&screen->playlists);
     for (int32 i = 0; i < nc_menu_item_len(menu); i += 1) {
         NcmPlaylist *playlist = nc_menu_active_item_at(menu, i);
@@ -1190,6 +1197,7 @@ playlist_edit_screen_load_playlists(PlaylistEditScreen *screen,
     if ((screen == NULL) || (playlists == NULL)) {
         return -EINVAL;
     }
+
     had_preserved = playlist_edit_store_current_playlist_path(screen,
                                                               &preserved);
     menu = nc_playlist_entry_menu_base(&screen->playlists);
@@ -1279,6 +1287,7 @@ playlist_edit_store_current_song(PlaylistEditScreen *screen, NcmSong *song) {
     if ((current = nc_song_menu_current(&screen->content)) == NULL) {
         return false;
     }
+
     ncm_song_copy(song, current);
     return true;
 }
@@ -1486,6 +1495,7 @@ playlist_edit_highlight_content_position(PlaylistEditScreen *screen,
     if ((pos < 0) || (pos >= nc_menu_item_len(menu))) {
         return -EINVAL;
     }
+
     nc_menu_highlight_position(menu, pos,
                                nc_window_height(&screen->content_window));
     screen->active_column = PLAYLIST_EDIT_COLUMN_CONTENT;
@@ -1536,6 +1546,7 @@ playlist_edit_locate_song_in_playlist_range(PlaylistEditScreen *screen,
             }
             return song_index;
         }
+
         nc_menu_highlight_position(menu, i,
                                    nc_window_height(&screen->playlists_window));
         screen->active_column = PLAYLIST_EDIT_COLUMN_PLAYLISTS;
@@ -1574,6 +1585,7 @@ playlist_edit_screen_locate_song(PlaylistEditScreen *screen,
     if ((screen == NULL) || (song == NULL)) {
         return ncm_error_set_status(err, -EINVAL, SL("missing song"));
     }
+
     playlists = nc_playlist_entry_menu_base(&screen->playlists);
     if ((nc_menu_all_item_len(playlists) <= 0)
         || screen->playlists_update_requested) {
@@ -1669,6 +1681,7 @@ playlist_edit_screen_current_playlist(PlaylistEditScreen *screen,
         == NULL) {
         return 0;
     }
+
     ncm_playlist_copy(playlist, current);
     return 1;
 }
@@ -1689,6 +1702,7 @@ playlist_edit_screen_current_content_song(PlaylistEditScreen *screen,
     if ((current = nc_song_menu_current(&screen->content)) == NULL) {
         return 0;
     }
+
     ncm_song_copy(song, current);
     return 1;
 }
@@ -1700,6 +1714,7 @@ playlist_edit_screen_selected_playlist_len(PlaylistEditScreen *screen) {
     if (screen == NULL) {
         return 0;
     }
+
     menu = nc_playlist_entry_menu_base(&screen->playlists);
     return nc_menu_selected_len(menu);
 }
@@ -1714,6 +1729,7 @@ append_content_item_from_source(PlaylistEditScreen *screen,
     if (song == NULL) {
         return -ENOENT;
     }
+
     ncm_song_array_append_copy(songs, song);
     return 0;
 }
@@ -1746,6 +1762,7 @@ playlist_edit_screen_selected_songs(PlaylistEditScreen *screen,
         if (!nc_menu_has_selected(menu)) {
             return append_content_item(screen, nc_menu_highlight(menu), songs);
         }
+
         for (int32 i = 0; i < nc_menu_item_len(menu); i += 1) {
             if (!nc_menu_position_is_selected(menu, i)) {
                 continue;
@@ -1839,6 +1856,7 @@ playlist_edit_screen_apply_active_filter(PlaylistEditScreen *screen,
                                     regex_flags, err)) < 0) {
         return status;
     }
+
     stupid_string_set(constraint, constraint_len, pattern, pattern_len);
     *enabled = true;
     nc_menu_apply_filter(menu);
@@ -1876,6 +1894,7 @@ playlist_edit_screen_search_active(PlaylistEditScreen *screen,
         return ncm_error_set_status(err, -EINVAL,
                                     SL("missing playlist editor"));
     }
+
     if (screen->active_column == PLAYLIST_EDIT_COLUMN_CONTENT) {
         regex = &screen->content_search_regex;
         constraint = &screen->content_search_constraint;
@@ -1896,6 +1915,7 @@ playlist_edit_screen_search_active(PlaylistEditScreen *screen,
                                     regex_flags, err)) < 0) {
         return status;
     }
+
     stupid_string_set(constraint, constraint_len, pattern, pattern_len);
     *enabled = true;
     menu = playlist_edit_screen_active_menu(screen);
@@ -1914,6 +1934,7 @@ playlist_edit_screen_request_playlists_update(PlaylistEditScreen *screen) {
     if (screen == NULL) {
         return;
     }
+
     screen->playlists_update_requested = true;
     nc_screen_request_update(&screen->screen);
     return;
@@ -1924,6 +1945,7 @@ playlist_edit_screen_request_content_update(PlaylistEditScreen *screen) {
     if (screen == NULL) {
         return;
     }
+
     screen->content_update_requested = true;
     playlist_edit_reset_content_timer(screen);
     nc_screen_request_update(&screen->screen);

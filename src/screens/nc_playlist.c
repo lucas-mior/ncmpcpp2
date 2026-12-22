@@ -75,6 +75,7 @@ void
 nc_playlist_screen_scroll(NcPlaylistScreen *screen, enum NcScroll where) {
     if (screen->menu == NULL) {
         return;
+
     }
     nc_menu_scroll_selectable(screen->menu, screen->main_height, where);
     return;
@@ -84,6 +85,7 @@ int32
 nc_playlist_screen_goto_y(NcPlaylistScreen *screen, int32 y) {
     if (screen->menu == NULL) {
         return -EINVAL;
+
     }
     return nc_menu_goto_selectable(screen->menu, y);
 }
@@ -92,6 +94,7 @@ int32
 nc_playlist_screen_activate_current(NcPlaylistScreen *screen) {
     if (screen->menu == NULL) {
         return -EINVAL;
+
     }
     return nc_menu_activate_current(screen->menu);
 }
@@ -459,6 +462,7 @@ void
 playlist_screen_destroy(PlaylistScreen *screen) {
     if (screen == NULL) {
         return;
+
     }
     playlist_screen_unregister(screen);
     nc_playlist_screen_set_menu(&screen->screen, NULL);
@@ -488,6 +492,7 @@ playlist_screen_unregister(PlaylistScreen *screen) {
              app_controller_unregister_screen(playlist_screen_base(screen)))
         < 0) {
         return status;
+
     }
     screen->registered = false;
     return 0;
@@ -497,6 +502,7 @@ NcPlaylistScreen *
 playlist_screen_playlist(PlaylistScreen *screen) {
     if (screen == NULL) {
         return NULL;
+
     }
     return &screen->screen;
 }
@@ -505,6 +511,7 @@ NcSongMenu *
 playlist_screen_song_menu(PlaylistScreen *screen) {
     if (screen == NULL) {
         return NULL;
+
     }
     return &screen->songs;
 }
@@ -513,6 +520,7 @@ NcMenu *
 playlist_screen_menu(PlaylistScreen *screen) {
     if (screen == NULL) {
         return NULL;
+
     }
     return nc_song_menu_base(&screen->songs);
 }
@@ -521,6 +529,7 @@ NcWindow *
 playlist_screen_window(PlaylistScreen *screen) {
     if (screen == NULL) {
         return NULL;
+
     }
     return &screen->window;
 }
@@ -560,6 +569,7 @@ playlist_screen_set_geometry(PlaylistScreen *screen, int32 start_x, int32 width,
                              int32 main_start_y, int32 main_height) {
     if (screen == NULL) {
         return;
+
     }
     nc_playlist_screen_set_geometry(&screen->screen, start_x, width,
                                     main_start_y, main_height);
@@ -574,6 +584,7 @@ playlist_screen_set_mouse_config(PlaylistScreen *screen, int32 lines_scrolled,
                                  bool scroll_whole_page) {
     if (screen == NULL) {
         return;
+
     }
     nc_playlist_screen_set_mouse_config(&screen->screen, lines_scrolled,
                                         scroll_whole_page);
@@ -602,6 +613,7 @@ bool
 playlist_screen_is_highlighting(PlaylistScreen *screen) {
     if (screen == NULL) {
         return false;
+
     }
     return nc_menu_highlight_is_enabled(playlist_screen_menu(screen));
 }
@@ -610,6 +622,7 @@ void
 playlist_screen_request_highlighting(PlaylistScreen *screen) {
     if (screen == NULL) {
         return;
+
     }
     screen->highlighting_requested = true;
     playlist_screen_set_highlighting(screen, true);
@@ -626,6 +639,7 @@ void
 playlist_screen_clear(PlaylistScreen *screen) {
     if (screen == NULL) {
         return;
+
     }
     nc_menu_clear_items(playlist_storage_menu(screen));
     playlist_screen_reload_total_length(screen);
@@ -735,6 +749,7 @@ int32
 playlist_screen_song_len(PlaylistScreen *screen) {
     if (screen == NULL) {
         return 0;
+
     }
     return nc_menu_all_item_len(playlist_storage_menu(screen));
 }
@@ -758,6 +773,7 @@ playlist_screen_current_song(PlaylistScreen *screen, NcmSong *song) {
     current = nc_song_menu_current(playlist_screen_song_menu(screen));
     if (current == NULL) {
         return -ENOENT;
+
     }
     ncm_song_copy(song, current);
     return 0;
@@ -876,6 +892,7 @@ playlist_screen_now_playing_song(PlaylistScreen *screen,
         if (ncm_song_position(item) == queue_position) {
             ncm_song_copy(song, item);
             return 0;
+
         }
     }
 
@@ -887,6 +904,7 @@ playlist_screen_now_playing_song(PlaylistScreen *screen,
         if (ncm_song_position(item) == queue_position) {
             ncm_song_copy(song, item);
             return 0;
+
         }
     }
     return -ENOENT;
@@ -909,6 +927,7 @@ playlist_screen_locate_position(PlaylistScreen *screen, int32 position) {
         if (ncm_song_position(song) == position) {
             nc_menu_highlight_position(menu, i, height);
             return 1;
+
         }
     }
     return 0;
@@ -918,10 +937,12 @@ int32
 playlist_screen_selected_songs(PlaylistScreen *screen, NcmSongArray *songs) {
     if (songs == NULL) {
         return -EINVAL;
+
     }
     ncm_song_array_clear(songs);
     if (screen == NULL) {
         return -EINVAL;
+
     }
     return nc_screen_collect_selected_menu_songs(playlist_storage_menu(screen),
                                                  songs,
@@ -1012,6 +1033,7 @@ bool
 playlist_screen_has_sortable_range(PlaylistScreen *screen) {
     if (screen == NULL) {
         return false;
+
     }
     return playlist_screen_find_sort_range(screen, NULL, NULL, NULL, NULL) == 0;
 }
@@ -1103,6 +1125,7 @@ playlist_screen_apply_filter(PlaylistScreen *screen,
                                     Config.regular_expressions,
                                     err)) < 0) {
         return status;
+
     }
     stupid_string_set(&screen->filter_constraint,
                       &screen->filter_constraint_len,
@@ -1163,6 +1186,7 @@ playlist_screen_search(PlaylistScreen *screen, char *pattern, int32 pattern_len,
         ncm_regex_destroy(&regex);
         return status;
     }
+
     stupid_string_set(&screen->search_constraint,
                       &screen->search_constraint_len,
                       pattern, pattern_len);
@@ -1180,6 +1204,7 @@ playlist_screen_search(PlaylistScreen *screen, char *pattern, int32 pattern_len,
     }
     if (status == -NCM_ERROR_NOT_FOUND) {
         return 0;
+
     }
     return status;
 }
@@ -1218,6 +1243,7 @@ playlist_screen_reload_total_length(PlaylistScreen *screen) {
     if (screen == NULL) {
         return;
     }
+
     screen->reload_total_length = true;
     return;
 }
@@ -1227,6 +1253,7 @@ playlist_screen_reload_remaining(PlaylistScreen *screen) {
     if (screen == NULL) {
         return;
     }
+
     screen->reload_remaining = true;
     return;
 }

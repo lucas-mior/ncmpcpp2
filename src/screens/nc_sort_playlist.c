@@ -124,6 +124,7 @@ sort_dialog_mouse_callback(NcScreen *screen, MEVENT event) {
     if (!nc_window_has_coords(&dialog->window, &x, &y)) {
         return;
     }
+
     if (event.bstate & (BUTTON1_PRESSED | BUTTON3_PRESSED)) {
         NcMenu *menu = nc_editor_sort_menu_base(&dialog->rows);
 

@@ -1013,6 +1013,7 @@ tag_edit_build_parser_preview(TagEditScreen *screen,
                 str_free(&stem);
                 return status;
             }
+
             extension_start = -1;
             if ((song->name != NULL) && (song->name_len > 0)) {
                 for (int32 j = song->name_len - 1; j > 0; j -= 1) {
@@ -1042,6 +1043,7 @@ tag_edit_build_parser_preview(TagEditScreen *screen,
                 str_free(&stem);
                 return 0;
             }
+
             if (apply) {
                 mutable_song_set_new_name(song, new_name.data, new_name.len);
             } else {
@@ -1345,6 +1347,7 @@ tag_edit_run_current(NcScreen *screen) {
             tag_edit_screen_close_parser(editor);
             return 0;
         }
+
         if (choice >= (int32)TAG_EDIT_PARSER_ACTION_RECENT_START) {
             String *row;
 
@@ -1882,6 +1885,7 @@ tag_edit_mouse_callback(NcScreen *screen, MEVENT event) {
             if (!tag_edit_mouse_move_to_parser_focus(editor, focus)) {
                 return;
             }
+
             if (event.bstate & (BUTTON1_PRESSED | BUTTON3_PRESSED)) {
                 if ((y >= 0) && (y < nc_menu_item_len(menu))
                     && (nc_menu_goto_selectable(menu, y) >= 0)

@@ -408,6 +408,7 @@ adder_add_to_current_playlist(SelectedItemsAdderScreen *screen,
                                         position, &added, &success)) {
             return;
         }
+
         if (added) {
             break;
         }
@@ -519,6 +520,7 @@ adder_action_position_current_album(void *user) {
         ncm_song_destroy(&current);
         return;
     }
+
     adder_song_album_view(&current, &album);
     position += 1;
 
