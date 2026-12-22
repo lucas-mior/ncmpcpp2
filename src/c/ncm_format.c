@@ -705,6 +705,7 @@ ncm_format_render_expr(NcmFormatExpr *expr, NcmSong *song,
             str_free(&tag);
             return NCM_FORMAT_RESULT_MISSING;
         }
+
         if (*no_output <= 0) {
             ncm_format_emit_text(cb, output, tag.data, tag.len,
                                  &expr->song_tag);
