@@ -781,6 +781,7 @@ ncm_song_tags_buffer(NcmSong *song, enum SongGetter getter,
     if ((getter == 0) || (getter >= SONG_GETTER_COUNT)) {
         return result;
     }
+
     if ((separator == NULL) || (separator_len < 0)) {
         separator = "";
         separator_len = 0;
