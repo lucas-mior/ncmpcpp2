@@ -204,6 +204,7 @@ NCM_ARRAY_FUNC(_append)(NCM_ARRAY_TYPE *array) {
     if (NCM_ARRAY_FUNC(_reserve)(array, 1) < 0) {
         return NULL;
     }
+
     item = &array->items[array->len];
     array->len += 1;
 
