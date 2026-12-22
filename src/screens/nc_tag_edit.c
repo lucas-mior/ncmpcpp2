@@ -605,6 +605,7 @@ tag_edit_current_tag_type_action(TagEditScreen *screen,
             && (screen->active_focus == TAG_EDIT_FOCUS_TAG_TYPES)) {
             return TAG_EDIT_TAG_TYPE_ACTION_NUMBER_TRACKS;
         }
+
         return TAG_EDIT_TAG_TYPE_ACTION_FIELD;
     }
     if (tag_edit_choice_is_filename(choice)) {
@@ -1119,6 +1120,7 @@ tag_edit_run_current(NcScreen *screen) {
                                               Config.mpd_music_dir) > 0) {
                 return 0;
             }
+
             return -NCM_ERROR_UNAVAILABLE;
         case TAG_EDIT_TAG_TYPE_ACTION_NONE:
         case TAG_EDIT_TAG_TYPE_ACTION_COUNT:
@@ -1357,9 +1359,9 @@ tag_edit_run_current(NcScreen *screen) {
                 return 0;
             }
 
-
         }
         return -NCM_ERROR_UNAVAILABLE;
+
     }
     case TAG_EDIT_FOCUS_PARSER_LEGEND:
     case TAG_EDIT_FOCUS_PARSER_PREVIEW:
@@ -1798,6 +1800,7 @@ tag_edit_mouse_move_to_column(TagEditScreen *screen,
             && (column == TAG_EDIT_COLUMN_TAGS))) {
         return true;
     }
+
     while (screen->active_column < column) {
         if (!tag_edit_screen_next_column_available(screen)) {
             return false;
@@ -3028,6 +3031,7 @@ tag_edit_screen_rename_directory_available(TagEditScreen *screen,
         || STREQUAL(pair->first.data, pair->first.len, "..")) {
         return false;
     }
+
     return true;
 }
 
@@ -3312,6 +3316,7 @@ tag_edit_screen_previous_column(TagEditScreen *screen) {
                                     "are you sure?"))) {
             return;
         }
+
         tag_edit_set_focus(screen, TAG_EDIT_FOCUS_DIRECTORIES);
     } else if (tag_edit_focus_is_parser_helper(screen->active_focus)) {
         tag_edit_set_focus(screen, TAG_EDIT_FOCUS_PARSER_ACTIONS);

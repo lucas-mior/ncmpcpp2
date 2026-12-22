@@ -305,6 +305,7 @@ mutable_song_has_tag_view(MutableSong *song, enum TagType type, int32 idx,
     if (view == NULL) {
         return false;
     }
+
     *view = (StrView){0};
     if (song == NULL) {
         return false;
@@ -369,6 +370,7 @@ mutable_song_tags_buffer(MutableSong *song, enum TagType type,
     if ((type == 0) || ((uint32)type >= TAG_COUNT)) {
         return result;
     }
+
     if ((separator == NULL) || (separator_len < 0)) {
         separator = "";
         separator_len = 0;
@@ -426,6 +428,7 @@ mutable_song_load_originals_from_song(MutableSong *dest, NcmSong *source) {
     if (!ncm_song_has_uri_view(source, 0, &view)) {
         return -NCM_ERROR_NOT_FOUND;
     }
+
     stupid_string_set(&dest->uri, &dest->uri_len, view.data, view.len);
     if (ncm_song_has_directory_view(source, 0, &view)) {
         stupid_string_set(&dest->directory, &dest->directory_len,
@@ -489,6 +492,7 @@ mutable_song_has_new_name_view(MutableSong *song, StrView *view) {
     if (view == NULL) {
         return false;
     }
+
     *view = (StrView){0};
     if (song == NULL) {
         return false;

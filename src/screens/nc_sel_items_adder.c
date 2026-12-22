@@ -423,6 +423,7 @@ adder_add_to_current_playlist(SelectedItemsAdderScreen *screen,
                                                 &success)) {
                     return;
                 }
+
             }
         } else {
             insert_position = position + 1;
@@ -433,6 +434,7 @@ adder_add_to_current_playlist(SelectedItemsAdderScreen *screen,
                                                 &added, &success)) {
                     return;
                 }
+
             }
         }
 

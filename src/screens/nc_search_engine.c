@@ -21,6 +21,7 @@ search_engine_tag_item_song(void *item) {
     if ((row == NULL) || !row->is_song) {
         return NULL;
     }
+
     return &row->song;
 }
 
@@ -176,6 +177,7 @@ search_print_error(SearchEngineScreen *screen, NcmError *err) {
     if (screen->hooks.status_message == NULL) {
         return;
     }
+
     len = err->message_len;
     if (len > 0) {
         screen->hooks.status_message(screen->hooks.user, err->message, len);
@@ -203,6 +205,7 @@ search_mouse_button_pressed(NcScreen *screen, MEVENT event) {
         if (nc_menu_goto_selectable(menu, y) < 0) {
             return;
         }
+
         row = nc_search_row_menu_current(&search->rows);
         ASSERT(row != NULL);
         if (!row->is_song) {
@@ -282,6 +285,7 @@ search_build_constraint_row(SearchEngineScreen *screen, uint32 idx,
         || (Config.empty_tag_marker_len <= 0)) {
         return;
     }
+
     nc_buffer_add_text_style(buffer, buffer->len,
                              &Config.empty_tag_color, 0);
     nc_buffer_append_data(buffer,
@@ -377,6 +381,7 @@ search_run_current(NcScreen *base_screen) {
                                                            &err)) < 0) {
             return status;
         }
+
         return 0;
     }
     if (pos == SEARCH_ENGINE_RESET_BUTTON_ROW) {
@@ -452,6 +457,7 @@ search_row_matches(SearchEngineScreen *screen,
                                       &screen->row_text) < 0) {
             return false;
         }
+
         view = ncm_string_view(screen->row_text.data, screen->row_text.len);
     } else {
         search_engine_screen_format_song_text(screen, &row->song,
@@ -470,6 +476,7 @@ search_row_matches_filter(NcMenu *menu, void *item, void *user) {
     if (!row->is_song) {
         return true;
     }
+
     return search_row_matches(screen, row, &screen->filter_regex);
 }
 
@@ -487,6 +494,7 @@ search_screen_width(SearchEngineScreen *screen) {
     if (screen->width <= 0) {
         return 0;
     }
+
     return screen->width;
 }
 
@@ -495,6 +503,7 @@ search_buffer_width(NcBuffer *buffer) {
     if (buffer->len <= 0) {
         return 0;
     }
+
     return utf8_width(buffer->data, buffer->len);
 }
 
@@ -676,6 +685,7 @@ search_engine_screen_destroy(SearchEngineScreen *screen) {
     if (screen == NULL) {
         return;
     }
+
     ncm_regex_destroy(&screen->filter_regex);
     stupid_string_free(&screen->filter_constraint,
                        &screen->filter_constraint_len);
@@ -721,6 +731,7 @@ search_engine_screen_has_locked_constraints(SearchEngineScreen *screen) {
     if (screen == NULL) {
         return false;
     }
+
     return screen->constraints_locked;
 }
 
@@ -885,6 +896,7 @@ search_engine_screen_reset(SearchEngineScreen *screen) {
     if (screen == NULL) {
         return;
     }
+
     for (uint32 i = 0; i < SEARCH_ENGINE_CONSTRAINT_COUNT; i += 1) {
         stupid_string_free(&screen->constraints[i],
                            &screen->constraint_lens[i]);
@@ -906,6 +918,7 @@ search_engine_screen_add_buffer_with_flags(SearchEngineScreen *screen,
     if ((screen == NULL) || (buffer == NULL)) {
         return -EINVAL;
     }
+
     row = (NcSearchRow){0};
     row.is_song = false;
     nc_buffer_copy(&row.buffer, buffer);
@@ -921,6 +934,7 @@ search_engine_screen_set_search_mode(SearchEngineScreen *screen,
         || (mode >= SEARCH_ENGINE_SEARCH_MODE_COUNT)) {
         return -EINVAL;
     }
+
     screen->search_mode = mode;
     if (screen->prepared) {
         NcBuffer buffer = {0};
@@ -938,6 +952,7 @@ search_engine_screen_set_search_source(SearchEngineScreen *screen,
     if (screen == NULL) {
         return;
     }
+
     screen->search_in_database = search_in_database;
     if (screen->prepared) {
         search_engine_screen_update_search_source_row(screen);
@@ -951,6 +966,7 @@ search_engine_screen_set_hooks(SearchEngineScreen *screen,
     if (screen == NULL) {
         return;
     }
+
     screen->hooks = hooks;
     return;
 }
@@ -962,6 +978,7 @@ search_engine_screen_status_message(SearchEngineScreen *screen,
         || (screen->hooks.status_message == NULL)) {
         return;
     }
+
     screen->hooks.status_message(screen->hooks.user, message, message_len);
     return;
 }
@@ -980,6 +997,7 @@ search_engine_screen_can_run_current(SearchEngineScreen *screen) {
     if (nc_menu_item_len(menu) <= 0) {
         return false;
     }
+
     pos = nc_menu_highlight(menu);
     if (nc_menu_position_is_separator(menu, pos)
         || nc_menu_position_is_inactive(menu, pos)) {
@@ -1006,6 +1024,7 @@ search_pattern_regex_flags(SearchEngineScreen *screen) {
     if (screen->search_mode == SEARCH_ENGINE_SEARCH_MODE_REGEX) {
         return Config.regular_expressions;
     }
+
     return NCM_REGEX_LITERAL_CASE_INSENSITIVE;
 }
 
@@ -1404,11 +1423,13 @@ search_engine_screen_can_search(SearchEngineScreen *screen) {
     if (screen == NULL) {
         return false;
     }
+
     menu = search_engine_screen_menu(screen);
     count = nc_menu_item_len(menu);
     if (count <= 0) {
         return false;
     }
+
     row = nc_menu_active_item_at(menu, count - 1);
     return row->is_song;
 }
@@ -1424,6 +1445,7 @@ search_engine_screen_current_song(SearchEngineScreen *screen, NcmSong *song) {
         || !row->is_song) {
         return 0;
     }
+
     ncm_song_copy(song, &row->song);
     return 1;
 }
@@ -1436,6 +1458,7 @@ search_engine_screen_selected_songs(SearchEngineScreen *screen,
     if ((screen == NULL) || (songs == NULL)) {
         return -EINVAL;
     }
+
     menu = search_engine_screen_menu(screen);
     return nc_screen_collect_selected_menu_songs(menu, songs,
                                                  search_engine_tag_item_song);
@@ -1463,6 +1486,7 @@ search_engine_screen_apply_filter(SearchEngineScreen *screen,
                                     err)) < 0) {
         return status;
     }
+
     stupid_string_set(&screen->filter_constraint,
                       &screen->filter_constraint_len,
                       pattern, pattern_len);
@@ -1480,6 +1504,7 @@ search_engine_screen_clear_filter(SearchEngineScreen *screen) {
     if (screen == NULL) {
         return;
     }
+
     ncm_regex_destroy(&screen->filter_regex);
     screen->filter_regex = (NcmRegex){0};
     stupid_string_free(&screen->filter_constraint,
@@ -1538,6 +1563,7 @@ search_engine_screen_search(SearchEngineScreen *screen,
     if (found) {
         return 1;
     }
+
     return 0;
 }
 

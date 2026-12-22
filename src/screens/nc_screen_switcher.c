@@ -35,6 +35,7 @@ nc_screen_switcher_switch_to(NcScreen *screen, bool has_to_be_resized) {
     if (screen == NULL) {
         return -EINVAL;
     }
+
     nc_screen_set_has_to_be_resized(screen, has_to_be_resized);
     status = app_controller_switch_to_screen(screen);
     if ((status == 0) && app_controller_last_switch_has_changed_screen()) {

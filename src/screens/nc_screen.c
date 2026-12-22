@@ -188,6 +188,7 @@ nc_screen_has_capability(NcScreen *screen,
     if (screen == NULL) {
         return false;
     }
+
     return screen->ops->capabilities & capability;
 }
 
@@ -232,6 +233,7 @@ nc_screen_can_run_current(NcScreen *screen) {
     if (screen == NULL) {
         return false;
     }
+
     return screen->ops->can_run_current(screen);
 }
 
@@ -243,6 +245,7 @@ nc_screen_run_current(NcScreen *screen) {
     if (!screen->ops->can_run_current(screen)) {
         return -NCM_ERROR_UNAVAILABLE;
     }
+
     return screen->ops->run_current(screen);
 }
 
@@ -264,6 +267,7 @@ nc_screen_window_timeout(NcScreen *screen) {
     if (screen->ops->window_timeout_callback) {
         return screen->ops->window_timeout_callback(screen);
     }
+
     return screen->ops->window_timeout;
 }
 
@@ -288,6 +292,7 @@ nc_screen_is_lockable(NcScreen *screen) {
     if (screen->ops->is_lockable_callback) {
         return screen->ops->is_lockable_callback(screen);
     }
+
     return screen->ops->lockable;
 }
 
@@ -296,6 +301,7 @@ nc_screen_is_mergable(NcScreen *screen) {
     if (screen->ops->is_mergable_callback) {
         return screen->ops->is_mergable_callback(screen);
     }
+
     return screen->ops->mergable;
 }
 
@@ -329,6 +335,7 @@ nc_screen_current_menu(NcScreen *screen) {
         || (screen->ops->current_menu == NULL)) {
         return NULL;
     }
+
     return screen->ops->current_menu(screen);
 }
 
@@ -338,6 +345,7 @@ nc_screen_current_menu_height(NcScreen *screen) {
         || (screen->ops->current_menu_height == NULL)) {
         return ui_state_main_height();
     }
+
     return screen->ops->current_menu_height(screen);
 }
 
@@ -350,6 +358,7 @@ nc_screen_can_filter(NcScreen *screen) {
     if (screen->ops->can_filter) {
         return screen->ops->can_filter(screen);
     }
+
     return true;
 }
 
@@ -359,6 +368,7 @@ nc_screen_current_filter(NcScreen *screen) {
         || (screen->ops->current_filter == NULL)) {
         return ncm_string_view(NULL, 0);
     }
+
     return screen->ops->current_filter(screen);
 }
 
@@ -368,6 +378,7 @@ nc_screen_apply_filter(NcScreen *screen, char *pattern, int32 pattern_len,
     if (!nc_screen_can_filter(screen)) {
         return -NCM_ERROR_UNAVAILABLE;
     }
+
     return screen->ops->apply_filter(screen, pattern, pattern_len,
                                      regex_flags, err);
 }
@@ -381,6 +392,7 @@ nc_screen_can_search(NcScreen *screen) {
     if (screen->ops->can_search) {
         return screen->ops->can_search(screen);
     }
+
     return true;
 }
 
@@ -389,6 +401,7 @@ nc_screen_can_find(NcScreen *screen) {
     if (!nc_screen_can_search(screen)) {
         return false;
     }
+
     return nc_screen_has_capability(screen, NC_SCREEN_CAPABILITY_FIND);
 }
 
@@ -398,6 +411,7 @@ nc_screen_current_search_constraint(NcScreen *screen) {
         || (screen->ops->current_search_constraint == NULL)) {
         return ncm_string_view(NULL, 0);
     }
+
     return screen->ops->current_search_constraint(screen);
 }
 
@@ -407,6 +421,7 @@ nc_screen_clear_search_constraint(NcScreen *screen) {
         || (screen->ops->clear_search_constraint == NULL)) {
         return;
     }
+
     screen->ops->clear_search_constraint(screen);
     return;
 }
@@ -418,6 +433,7 @@ nc_screen_search(NcScreen *screen, enum SearchDirection direction,
     if (!nc_screen_can_search(screen)) {
         return -NCM_ERROR_UNAVAILABLE;
     }
+
     return screen->ops->search(screen, direction, pattern, pattern_len,
                                regex_flags, wrap, skip_current, err);
 }
@@ -430,6 +446,7 @@ nc_screen_optional_song_status(int32 status) {
     if (status == 0) {
         return -NCM_ERROR_NOT_FOUND;
     }
+
     return status;
 }
 
@@ -447,10 +464,12 @@ nc_screen_menu_song_tag_at(NcMenu *menu, int32 pos,
     if ((menu == NULL) || (song_callback == NULL)) {
         return -NCM_ERROR_UNAVAILABLE;
     }
+
     song = song_callback(nc_menu_active_item_at(menu, pos));
     if ((song == NULL) || (tag == NULL)) {
         return -NCM_ERROR_UNAVAILABLE;
     }
+
     *tag = ncm_song_tags_buffer(song, getter,
                                 Config.tags_separator,
                                 Config.tags_separator_len,
@@ -505,14 +524,17 @@ nc_screen_menu_mutable_song_tag_at(NcMenu *menu, int32 pos,
     if ((menu == NULL) || (tag == NULL)) {
         return -NCM_ERROR_UNAVAILABLE;
     }
+
     type = ncm_song_getter_to_tag_type(getter);
     if ((type == 0) || ((uint32)type >= TAG_COUNT)) {
         return -NCM_ERROR_UNAVAILABLE;
     }
+
     song = nc_menu_active_item_at(menu, pos);
     if (song == NULL) {
         return -NCM_ERROR_UNAVAILABLE;
     }
+
     *tag = mutable_song_tags_buffer(song, type,
                                     Config.tags_separator,
                                     Config.tags_separator_len,
@@ -526,6 +548,7 @@ nc_screen_current_song(NcScreen *screen, NcmSong *song) {
         || (screen->ops->current_song == NULL)) {
         return -NCM_ERROR_UNAVAILABLE;
     }
+
     return screen->ops->current_song(screen, song);
 }
 
@@ -535,6 +558,7 @@ nc_screen_selected_songs(NcScreen *screen, NcmSongArray *songs) {
         || (screen->ops->selected_songs == NULL)) {
         return -NCM_ERROR_UNAVAILABLE;
     }
+
     return screen->ops->selected_songs(screen, songs);
 }
 
@@ -544,6 +568,7 @@ nc_screen_previous_column_available(NcScreen *screen) {
         || (screen->ops->previous_column_available == NULL)) {
         return false;
     }
+
     return screen->ops->previous_column_available(screen);
 }
 
@@ -553,6 +578,7 @@ nc_screen_next_column_available(NcScreen *screen) {
         || (screen->ops->next_column_available == NULL)) {
         return false;
     }
+
     return screen->ops->next_column_available(screen);
 }
 
@@ -562,6 +588,7 @@ nc_screen_previous_column(NcScreen *screen) {
         || (screen->ops->previous_column == NULL)) {
         return -NCM_ERROR_UNAVAILABLE;
     }
+
     return screen->ops->previous_column(screen);
 }
 
@@ -571,6 +598,7 @@ nc_screen_next_column(NcScreen *screen) {
         || (screen->ops->next_column == NULL)) {
         return -NCM_ERROR_UNAVAILABLE;
     }
+
     return screen->ops->next_column(screen);
 }
 
@@ -580,6 +608,7 @@ nc_screen_tag_menu(NcScreen *screen) {
         || (screen->ops->tag_menu == NULL)) {
         return NULL;
     }
+
     return screen->ops->tag_menu(screen);
 }
 
@@ -590,6 +619,7 @@ nc_screen_song_tag_at(NcScreen *screen, int32 pos, enum SongGetter getter,
         || (screen->ops->song_tag_at == NULL)) {
         return -NCM_ERROR_UNAVAILABLE;
     }
+
     return screen->ops->song_tag_at(screen, pos, getter, tag);
 }
 
@@ -599,6 +629,7 @@ nc_screen_toggle_display_mode(NcScreen *screen) {
         || (screen->ops->toggle_display_mode == NULL)) {
         return -NCM_ERROR_UNAVAILABLE;
     }
+
     return screen->ops->toggle_display_mode(screen);
 }
 
@@ -607,6 +638,7 @@ nc_screen_next_display_mode(enum DisplayMode mode) {
     if (mode == NCM_DISPLAY_MODE_CLASSIC) {
         return NCM_DISPLAY_MODE_COLUMNS;
     }
+
     return NCM_DISPLAY_MODE_CLASSIC;
 }
 
@@ -666,6 +698,7 @@ nc_screen_registry_index_of(NcScreenRegistry *registry, NcScreen *screen) {
         if (registry->screens[i] == screen) {
             return i;
         }
+
     }
     return -1;
 }
@@ -735,6 +768,7 @@ nc_screen_registry_find(NcScreenRegistry *registry, enum NcScreenType type) {
         if (registry->screens[i]->type == type) {
             return registry->screens[i];
         }
+
     }
     return NULL;
 }
@@ -759,6 +793,7 @@ nc_screen_registry_is_registered(NcScreenRegistry *registry, NcScreen *screen) {
     if (screen == NULL) {
         return false;
     }
+
     return nc_screen_registry_is_registered_unchecked(registry, screen);
 }
 
@@ -877,6 +912,7 @@ nc_screen_registry_lock_current(NcScreenRegistry *registry) {
     if (!nc_screen_is_lockable(registry->current_screen)) {
         return -EPERM;
     }
+
     registry->locked_screen = registry->current_screen;
     return 0;
 }
@@ -949,6 +985,7 @@ nc_screen_registry_each_visible(NcScreenRegistry *registry,
     if (callback == NULL) {
         return;
     }
+
     nc_screen_registry_each_visible_unchecked(registry, callback, user);
     return;
 }
