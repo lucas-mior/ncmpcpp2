@@ -157,29 +157,29 @@ nc_cyclic_text_write(String *output,
 static void
 nc_cyclic_buffer_apply_properties(NcWindow *window,
                                   NcBufferProperty *properties,
-                                  int32 property_len, int32 *property_index,
+                                  int32 property_len, int32 *property_idx,
                                   int32 position, bool include_position) {
-    while (*property_index < property_len) {
+    while (*property_idx < property_len) {
         bool should_apply;
 
         if (include_position) {
-            should_apply = properties[*property_index].position <= position;
+            should_apply = properties[*property_idx].position <= position;
         } else {
-            should_apply = properties[*property_index].position < position;
+            should_apply = properties[*property_idx].position < position;
         }
         if (!should_apply) {
             break;
         }
 
-        nc_buffer_apply_property(window, &properties[*property_index]);
-        *property_index += 1;
+        nc_buffer_apply_property(window, &properties[*property_idx]);
+        *property_idx += 1;
     }
     return;
 }
 
 static void
 nc_cyclic_buffer_write_segment(NcBuffer *buffer, NcWindow *window,
-                               int32 start_byte, int32 *property_index,
+                               int32 start_byte, int32 *property_idx,
                                int32 *written_width, int32 width) {
     NcBufferProperty *properties = nc_buffer_properties(buffer);
     char *string = nc_buffer_data(buffer);
@@ -201,7 +201,7 @@ nc_cyclic_buffer_write_segment(NcBuffer *buffer, NcWindow *window,
 
         nc_cyclic_buffer_apply_properties(window,
                                           properties, property_len,
-                                          property_index, byte, true);
+                                          property_idx, byte, true);
         next_byte = nc_cyclic_next_position(string, string_len, byte,
                                             &char_width);
         if ((*written_width + char_width) > width) {
@@ -213,7 +213,7 @@ nc_cyclic_buffer_write_segment(NcBuffer *buffer, NcWindow *window,
     }
 
     nc_cyclic_buffer_apply_properties(window,
-                                      properties, property_len, property_index,
+                                      properties, property_len, property_idx,
                                       string_len, true);
     return;
 }
@@ -263,7 +263,7 @@ nc_cyclic_buffer_write(NcBuffer *buffer, NcWindow *window,
     int32 separator_characters;
     int32 start;
     int32 start_byte;
-    int32 property_index;
+    int32 property_idx;
     int32 written_width;
 
     ASSERT(buffer != NULL);
@@ -288,19 +288,19 @@ nc_cyclic_buffer_write(NcBuffer *buffer, NcWindow *window,
         int32 property_len = ARRAY_LEN(buffer->properties);
         int32 byte = 0;
 
-        property_index = 0;
+        property_idx = 0;
         while (byte < string_len) {
             int32 next_byte;
 
             nc_cyclic_buffer_apply_properties(window, properties, property_len,
-                                              &property_index, byte, true);
+                                              &property_idx, byte, true);
             next_byte = utf8_next_position(string, string_len, byte);
             nc_window_print_data(window, string + byte, next_byte - byte);
             byte = next_byte;
         }
 
         nc_cyclic_buffer_apply_properties(window, properties, property_len,
-                                          &property_index, string_len, true);
+                                          &property_idx, string_len, true);
         return;
     }
 
@@ -310,13 +310,13 @@ nc_cyclic_buffer_write(NcBuffer *buffer, NcWindow *window,
                                       string_characters + separator_characters);
 
     start_byte = utf8_byte_position(string, string_len, start);
-    property_index = 0;
+    property_idx = 0;
     written_width = 0;
     nc_cyclic_buffer_apply_properties(window, nc_buffer_properties(buffer),
                                       ARRAY_LEN(buffer->properties),
-                                      &property_index, start_byte, false);
+                                      &property_idx, start_byte, false);
     nc_cyclic_buffer_write_segment(buffer, window, start_byte,
-                                   &property_index, &written_width, width);
+                                   &property_idx, &written_width, width);
 
     if (start > string_characters) {
         int32 separator_start = start - string_characters;
@@ -330,8 +330,8 @@ nc_cyclic_buffer_write(NcBuffer *buffer, NcWindow *window,
                                     &written_width, width);
     }
 
-    property_index = 0;
-    nc_cyclic_buffer_write_segment(buffer, window, 0, &property_index,
+    property_idx = 0;
+    nc_cyclic_buffer_write_segment(buffer, window, 0, &property_idx,
                                    &written_width, width);
 
     nc_cyclic_increment_start(start_pos,
