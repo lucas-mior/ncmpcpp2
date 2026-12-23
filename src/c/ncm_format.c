@@ -449,9 +449,8 @@ ncm_format_parse_bracket(NcmFormatExprList *out, char *data,
                 expr = ncm_format_expr_list_append(out);
                 if ((flags & NCM_FORMAT_FLAG_COLOR)
                     && is_digit(data[dollar_i])) {
-                    int32 color_idx;
+                    int32 color_idx = ncm_color_idx_from_char(data[dollar_i]);
 
-                    color_idx = ncm_color_idx_from_char(data[dollar_i]);
                     switch (color_idx) {
                     case 0:
                         expr->color = nc_color_default();
