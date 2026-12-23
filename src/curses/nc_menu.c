@@ -83,7 +83,7 @@ menu_is_highlightable(NcMenu *menu, int32 pos,
 }
 
 static int32
-menu_item_index(NcMenu *menu, enum NcMenuItemSource source, void *item) {
+menu_item_idx(NcMenu *menu, enum NcMenuItemSource source, void *item) {
     void **items = menu_array(menu, source);
     int32 count = menu_array_len(menu, source);
 
@@ -98,7 +98,7 @@ menu_item_index(NcMenu *menu, enum NcMenuItemSource source, void *item) {
 
 static uint32
 menu_flags_for_item(NcMenu *menu, void *item) {
-    int32 pos = menu_item_index(menu, NC_MENU_ITEMS_ALL, item);
+    int32 pos = menu_item_idx(menu, NC_MENU_ITEMS_ALL, item);
     ASSERT_GE(pos, 0);
     return menu->all_item_flags[pos];
 }
@@ -172,12 +172,12 @@ menu_position_is_selected(NcMenu *menu, int32 pos) {
 
 static void
 menu_set_flags_for_item(NcMenu *menu, void *item, uint32 flags) {
-    int32 pos = menu_item_index(menu, NC_MENU_ITEMS_ALL, item);
+    int32 pos = menu_item_idx(menu, NC_MENU_ITEMS_ALL, item);
 
     ASSERT_GE(pos, 0);
     menu->all_item_flags[pos] = flags;
 
-    if ((pos = menu_item_index(menu, NC_MENU_ITEMS_FILTERED, item)) >= 0) {
+    if ((pos = menu_item_idx(menu, NC_MENU_ITEMS_FILTERED, item)) >= 0) {
         menu->filtered_item_flags[pos] = flags;
     }
     return;
@@ -690,13 +690,13 @@ menu_print_buffer(NcWindow *window, NcBuffer *buffer) {
     char *data = nc_buffer_data(buffer);
     int32 len = buffer->len;
     int32 property_len = ARRAY_LEN(buffer->properties);
-    int32 property_index = 0;
+    int32 property_idx = 0;
 
     for (int32 i = 0; i <= len; i += 1) {
-        while ((property_index < property_len)
-               && (properties[property_index].position == i)) {
-            nc_buffer_apply_property(window, &properties[property_index]);
-            property_index += 1;
+        while ((property_idx < property_len)
+               && (properties[property_idx].position == i)) {
+            nc_buffer_apply_property(window, &properties[property_idx]);
+            property_idx += 1;
         }
         if (i >= len) {
             break;
@@ -904,7 +904,7 @@ nc_menu_replace_item(NcMenu *menu, enum NcMenuItemSource source,
 
     old_item = menu_array(menu, source)[pos];
     new_item = menu_copy_item(menu, item);
-    all_pos = menu_item_index(menu, NC_MENU_ITEMS_ALL, old_item);
+    all_pos = menu_item_idx(menu, NC_MENU_ITEMS_ALL, old_item);
     ASSERT_GE(all_pos, 0);
     menu->all_items[all_pos] = new_item;
     for (int32 i = 0; i < menu_array_len(menu, NC_MENU_ITEMS_FILTERED);
