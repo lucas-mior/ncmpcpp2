@@ -12,7 +12,7 @@ typedef struct NcScrollpadWriteState {
     NcWindow *window;
 
     int32 i;
-    int32 property_index;
+    int32 property_idx;
     int32 property_len;
 } NcScrollpadWriteState;
 
@@ -102,11 +102,11 @@ nc_scrollpad_scroll(NcScrollpad *scrollpad, NcWindow *window,
 
 static void
 nc_scrollpad_load_properties(NcScrollpadWriteState *state) {
-    while ((state->property_index < state->property_len)
-           && (state->properties[state->property_index].position == state->i)) {
+    while ((state->property_idx < state->property_len)
+           && (state->properties[state->property_idx].position == state->i)) {
         nc_buffer_apply_property(state->window,
-                                 &state->properties[state->property_index]);
-        state->property_index += 1;
+                                 &state->properties[state->property_idx]);
+        state->property_idx += 1;
     }
     return;
 }
@@ -141,12 +141,12 @@ nc_scrollpad_write_buffer(NcScrollpadWriteState *state,
     int32 x;
     int32 y;
     int32 old_i;
-    int32 old_property_index;
+    int32 old_property_idx;
     int32 height;
     int32 len;
 
     state->i = 0;
-    state->property_index = 0;
+    state->property_idx = 0;
     len = state->buffer->len;
     height = 1;
     y = nc_window_get_y(state->window);
@@ -168,14 +168,14 @@ nc_scrollpad_write_buffer(NcScrollpadWriteState *state,
         }
 
         old_i = state->i;
-        old_property_index = state->property_index;
+        old_property_idx = state->property_idx;
         x = nc_window_get_x(state->window);
         y = nc_window_get_y(state->window);
 
         nc_scrollpad_write_word(state, false);
 
         state->i = old_i;
-        state->property_index = old_property_index;
+        state->property_idx = old_property_idx;
 
         new_y = nc_window_get_y(state->window);
         if (new_y != y) {
@@ -206,10 +206,10 @@ nc_scrollpad_write_buffer(NcScrollpadWriteState *state,
         }
     }
 
-    while (state->property_index < state->property_len) {
+    while (state->property_idx < state->property_len) {
         nc_buffer_apply_property(state->window,
-                                 &state->properties[state->property_index]);
-        state->property_index += 1;
+                                 &state->properties[state->property_idx]);
+        state->property_idx += 1;
     }
 
     return height;
@@ -223,7 +223,7 @@ nc_scrollpad_flush(NcScrollpad *scrollpad, NcWindow *window, NcBuffer *buffer) {
     state.properties = nc_buffer_properties(buffer);
     state.window = window;
     state.i = 0;
-    state.property_index = 0;
+    state.property_idx = 0;
     state.property_len = ARRAY_LEN(buffer->properties);
 
     scrollpad->real_height = nc_scrollpad_write_buffer(&state, true);
@@ -237,7 +237,7 @@ nc_scrollpad_flush(NcScrollpad *scrollpad, NcWindow *window, NcBuffer *buffer) {
     }
 
     state.i = 0;
-    state.property_index = 0;
+    state.property_idx = 0;
     state.property_len = ARRAY_LEN(buffer->properties);
     state.properties = nc_buffer_properties(buffer);
     nc_scrollpad_write_buffer(&state, false);
