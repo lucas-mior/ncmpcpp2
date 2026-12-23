@@ -1524,9 +1524,8 @@ playlist_edit_locate_song_in_playlist_range(PlaylistEditScreen *screen,
         int32 status;
 
         song_idx = ncm_mpd_client_get_playlist_content_no_info(client,
-                                                                 playlist->path,
-                                                                 &songs,
-                                                                 err);
+                                                               playlist->path,
+                                                               &songs, err);
         if (song_idx >= 0) {
             song_idx = -ENOENT;
             for (int32 j = 0; j < songs.len; j += 1) {
