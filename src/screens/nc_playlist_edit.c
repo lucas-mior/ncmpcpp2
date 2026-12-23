@@ -759,13 +759,13 @@ content_draw_callback(NcMenu *menu, NcWindow *window, void *item,
         char *data = nc_buffer_data(&buffer);
         int32 len = buffer.len;
         int32 property_len = ARRAY_LEN(buffer.properties);
-        int32 property_index = 0;
+        int32 property_idx = 0;
 
         for (int32 i = 0;; i += 1) {
-            while ((property_index < property_len)
-                   && (properties[property_index].position == i)) {
-                nc_buffer_apply_property(window, &properties[property_index]);
-                property_index += 1;
+            while ((property_idx < property_len)
+                   && (properties[property_idx].position == i)) {
+                nc_buffer_apply_property(window, &properties[property_idx]);
+                property_idx += 1;
             }
             if (i >= len) {
                 break;
@@ -1520,31 +1520,31 @@ playlist_edit_locate_song_in_playlist_range(PlaylistEditScreen *screen,
     for (int32 i = first; i < last; i += 1) {
         NcmSongArray songs = {0};
         NcmPlaylist *playlist = nc_menu_active_item_at(menu, i);
-        int32 song_index;
+        int32 song_idx;
         int32 status;
 
-        song_index = ncm_mpd_client_get_playlist_content_no_info(client,
+        song_idx = ncm_mpd_client_get_playlist_content_no_info(client,
                                                                  playlist->path,
                                                                  &songs,
                                                                  err);
-        if (song_index >= 0) {
-            song_index = -ENOENT;
+        if (song_idx >= 0) {
+            song_idx = -ENOENT;
             for (int32 j = 0; j < songs.len; j += 1) {
                 if (ncm_song_is_equal(&songs.items[j], song)) {
-                    song_index = j;
+                    song_idx = j;
                     break;
                 }
             }
-            if (song_index == -ENOENT) {
+            if (song_idx == -ENOENT) {
                 ncm_error_clear(err);
             }
         }
         ncm_song_array_destroy(&songs);
-        if (song_index < 0) {
-            if (song_index == -ENOENT) {
+        if (song_idx < 0) {
+            if (song_idx == -ENOENT) {
                 continue;
             }
-            return song_index;
+            return song_idx;
         }
 
         nc_menu_highlight_position(menu, i,
@@ -1559,7 +1559,7 @@ playlist_edit_locate_song_in_playlist_range(PlaylistEditScreen *screen,
         }
         if ((status =
                  playlist_edit_highlight_content_position(screen,
-                                                          song_index)) < 0) {
+                                                          song_idx)) < 0) {
             return ncm_error_set_status(err, status,
                                         SL("song is not in playlist view"));
         }
