@@ -920,8 +920,8 @@ binding_parse_directive(BindingAction *action, BindingDirective *directive,
         } else {
             action->kind = BINDING_ACTION_RUN_EXTERNAL_CONSOLE_COMMAND;
         }
-        action->argument.data = xstrndup(argument.data, argument.len,
-                                         &action->argument.cap);
+        action->argument.data = xstrndup(argument.data, argument.len);
+        action->argument.cap = argument.len + 1;
         action->argument.len = argument.len;
         return 0;
     default:
@@ -1035,8 +1035,8 @@ bindings_finalize_definition(BindingsConfiguration *bindings,
                 bindings->commands_cap = new_cap;
             }
 
-            copy.name = xstrndup(command.name, command.name_len,
-                                 &copy.name_cap);
+            copy.name = xstrndup(command.name, command.name_len);
+            copy.name_cap = command.name_len + 1;
             copy.name_len = command.name_len;
             copy.immediate = command.immediate;
             binding_copy(&copy.binding, &command.binding);
@@ -1158,7 +1158,8 @@ bindings_config_read(BindingsConfiguration *bindings,
                 break;
             }
             free2(cmd_name, cmd_name_cap);
-            cmd_name = xstrndup(enclosed.data, enclosed.len, &cmd_name_cap);
+            cmd_name = xstrndup(enclosed.data, enclosed.len);
+            cmd_name_cap = enclosed.len + 1;
             cmd_name_len = enclosed.len;
             if (ncm_extract_enclosed(current_line + start, len - start,
                                      '[', ']', &enclosed) < 0) {
@@ -1211,7 +1212,8 @@ bindings_config_read(BindingsConfiguration *bindings,
                 break;
             }
             free2(key_name, key_name_cap);
-            key_name = xstrndup(enclosed.data, enclosed.len, &key_name_cap);
+            key_name = xstrndup(enclosed.data, enclosed.len);
+            key_name_cap = enclosed.len + 1;
             key_name_len = enclosed.len;
             in_progress = IN_PROGRESS_KEY;
         } else if (is_space(current_line[0])) {

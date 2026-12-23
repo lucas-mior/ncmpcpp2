@@ -579,6 +579,7 @@ browser_draw_item(NcMenu *menu, NcWindow *window,
                   void *item, int32 pos, void *user) {
     BrowserScreen *screen = user;
     NcBuffer buffer = {0};
+    int32 property_idx = 0;
     int32 available_width;
     int32 list_width;
     bool highlighted;
@@ -631,15 +632,15 @@ browser_draw_item(NcMenu *menu, NcWindow *window,
     }
 
     for (int32 i = 0;; i += 1) {
-        while ((property_idx < property_len)
-               && (properties[property_idx].position == i)) {
-            nc_buffer_apply_property(window, &properties[property_idx]);
+        while ((property_idx < ARRAY_LEN(buffer.properties))
+               && (buffer.properties[property_idx].position == i)) {
+            nc_buffer_apply_property(window, &buffer.properties[property_idx]);
             property_idx += 1;
         }
-        if (i >= data_len) {
+        if (i >= buffer.len) {
             break;
         }
-        nc_window_print_char(window, data[i]);
+        nc_window_print_char(window, buffer.data[i]);
     }
     nc_buffer_destroy(&buffer);
     return;
@@ -1622,6 +1623,7 @@ browser_real_path(BrowserScreen *screen, StrView path,
 
 static int32
 browser_delete_path_recursive(char *path, int32 path_len, NcmError *err) {
+    char *copy;
     NcmFsDirectory directory = {0};
     NcmFsEntry entry = {0};
     NcmFsStat stat = {0};
@@ -1672,12 +1674,11 @@ browser_delete_path_recursive(char *path, int32 path_len, NcmError *err) {
         return status;
     }
 
-    copy = malloc2(path_len + 1);
-    memcpy64(copy, path, path_len);
-    copy[path_len] = '\0';
+    copy = xstrndup(path, path_len);
     if (rmdir(copy) < 0) {
+        char message[256];
         int32 message_len;
-        code = errno;
+        int32 code = errno;
         if (code == ENOENT) {
             free2(copy, path_len + 1);
             return ncm_error_ok(err);
@@ -1925,6 +1926,8 @@ browser_screen_rename_current_directory(BrowserScreen *screen,
                                         char *new_path, int32 new_path_len,
                                         MpdClient *client,
                                         NcmError *err) {
+    String old_real_path = {0};
+    String new_real_path = {0};
     StrView old_path;
     StrView new_path_view;
     int32 status;
@@ -2030,6 +2033,7 @@ int32
 browser_screen_locate_song(BrowserScreen *screen,
                            NcmSong *song, MpdClient *client,
                            NcmError *err) {
+    NcMenu *menu;
     StrView directory;
     bool local_browser;
     int32 status;
@@ -2087,6 +2091,7 @@ browser_screen_locate_song(BrowserScreen *screen,
         return status;
     }
 
+    menu = browser_screen_menu(screen);
     for (int32 i = 0; i < nc_menu_item_len(menu); i += 1) {
         NcmMpdItem *item = nc_menu_active_item_at(menu, i);
 
