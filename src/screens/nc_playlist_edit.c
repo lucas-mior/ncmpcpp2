@@ -1557,9 +1557,8 @@ playlist_edit_locate_song_in_playlist_range(PlaylistEditScreen *screen,
                                                                    err)) < 0) {
             return status;
         }
-        if ((status =
-                 playlist_edit_highlight_content_position(screen,
-                                                          song_idx)) < 0) {
+        if ((status = playlist_edit_highlight_content_position(screen,
+                                                               song_idx)) < 0) {
             return ncm_error_set_status(err, status,
                                         SL("song is not in playlist view"));
         }
