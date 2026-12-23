@@ -433,7 +433,7 @@ tiny_editor_draw_row(NcMenu *menu, NcWindow *window, void *item,
     NcBuffer *buffer;
     NcBufferProperty *properties;
     int32 property_len;
-    int32 property_index;
+    int32 property_idx;
 
     (void)menu;
     (void)pos;
@@ -442,12 +442,12 @@ tiny_editor_draw_row(NcMenu *menu, NcWindow *window, void *item,
 
     properties = nc_buffer_properties(buffer);
     property_len = ARRAY_LEN(buffer->properties);
-    property_index = 0;
+    property_idx = 0;
     for (int32 i = 0;; i += 1) {
-        while ((property_index < property_len)
-               && (properties[property_index].position == i)) {
-            nc_buffer_apply_property(window, &properties[property_index]);
-            property_index += 1;
+        while ((property_idx < property_len)
+               && (properties[property_idx].position == i)) {
+            nc_buffer_apply_property(window, &properties[property_idx]);
+            property_idx += 1;
         }
         if (i >= buffer->len) {
             break;
