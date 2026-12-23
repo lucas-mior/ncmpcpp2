@@ -585,8 +585,7 @@ ncm_mpd_client_shuffle_range(MpdClient *client, int32 start, int32 end,
     NCM_CLIENT_TRY(ncm_mpd_client_prechecks_no_commands(client, err));
     NCM_CLIENT_TRY_MPD(client,
                        ncm_mpd_connection_shuffle_range(&client->connection,
-                                                        start,
-                                                        end),
+                                                        start, end),
                        err);
 
     return ncm_error_ok(err);
