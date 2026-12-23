@@ -7,7 +7,7 @@
 #include "c/ncm_c.h"
 
 static int32
-ncm_path_last_index_of(char *path, int32 path_len, char needle) {
+ncm_path_last_idx_of(char *path, int32 path_len, char needle) {
     char *found;
 
     if (path_len <= 0) {
@@ -84,7 +84,7 @@ ncm_path_basename_start(char *path, int32 path_len) {
         return 0;
     }
 
-    slash = ncm_path_last_index_of(path, path_len, '/');
+    slash = ncm_path_last_idx_of(path, path_len, '/');
     if (slash < 0) {
         result = 0;
     } else {
@@ -103,7 +103,7 @@ ncm_path_parent_directory_len(char *path, int32 path_len) {
         return 0;
     }
 
-    slash = ncm_path_last_index_of(path, path_len, '/');
+    slash = ncm_path_last_idx_of(path, path_len, '/');
     if (slash < 0) {
         result = 0;
     } else {
@@ -123,7 +123,7 @@ ncm_path_extension_start(char *path, int32 path_len) {
     }
 
     basename = ncm_path_basename_start(path, path_len);
-    dot = ncm_path_last_index_of(path, path_len, '.');
+    dot = ncm_path_last_idx_of(path, path_len, '.');
     if (dot <= basename) {
         return -1;
     }

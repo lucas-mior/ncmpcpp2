@@ -68,7 +68,7 @@ int32 ncm_tags_write(char *music_dir, char *uri, bool, char *directory,
 #include "cbase/xenums.c"
 
 int32 ncm_channels_to_string(int32 channels, char *, int32 buffer_cap);
-int32 ncm_color_index_from_char(char);
+int32 ncm_color_idx_from_char(char);
 int32 ncm_tag_type_name_len(enum TagType, char **);
 char *ncm_tag_type_name(enum TagType);
 enum TagType ncm_char_to_tag_type(char);

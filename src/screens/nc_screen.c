@@ -693,7 +693,7 @@ nc_screen_user(NcScreen *screen) {
 }
 
 static int32
-nc_screen_registry_index_of(NcScreenRegistry *registry, NcScreen *screen) {
+nc_screen_registry_idx_of(NcScreenRegistry *registry, NcScreen *screen) {
     ASSERT(screen != NULL);
     for (int32 i = 0; i < registry->screens_len; i += 1) {
         if (registry->screens[i] == screen) {
@@ -707,7 +707,7 @@ nc_screen_registry_index_of(NcScreenRegistry *registry, NcScreen *screen) {
 static bool
 nc_screen_registry_is_registered_unchecked(NcScreenRegistry *registry,
                                            NcScreen *screen) {
-    return nc_screen_registry_index_of(registry, screen) >= 0;
+    return nc_screen_registry_idx_of(registry, screen) >= 0;
 }
 
 int32
@@ -738,7 +738,7 @@ nc_screen_registry_unregister(NcScreenRegistry *registry, NcScreen *screen) {
     if ((registry == NULL) || (screen == NULL)) {
         return -EINVAL;
     }
-    if ((index = nc_screen_registry_index_of(registry, screen)) < 0) {
+    if ((index = nc_screen_registry_idx_of(registry, screen)) < 0) {
         return -ENOENT;
     }
 

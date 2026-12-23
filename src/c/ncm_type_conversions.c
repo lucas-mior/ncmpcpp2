@@ -39,7 +39,7 @@ ncm_channels_to_string(int32 channels, char *buffer, int32 buffer_cap) {
 }
 
 int32
-ncm_color_index_from_char(char c) {
+ncm_color_idx_from_char(char c) {
     switch (c) {
     case '0':
         return 0;
