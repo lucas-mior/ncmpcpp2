@@ -272,8 +272,9 @@ sort_dialog_add_sort_getter_row(SortPlaylistDialog *dialog,
 }
 
 #define SORT_DIALOG_ADD_TAG_ROW(suffix, display, tag_char)                     \
-    sort_dialog_add_sort_getter_row(                                           \
-        dialog, ncm_tag_type_to_song_getter(CAT(TAG_, suffix)));
+    sort_dialog_add_sort_getter_row(dialog,                                    \
+                                    ncm_tag_type_to_song_getter(CAT(TAG_,      \
+                                                                    suffix)));
 
 static void
 sort_dialog_populate_defaults(SortPlaylistDialog *dialog) {
