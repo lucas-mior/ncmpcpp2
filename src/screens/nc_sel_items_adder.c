@@ -1040,8 +1040,7 @@ selected_items_add_screen_run_current(SelectedItemsAdderScreen *screen) {
 }
 
 int32
-selected_items_add_screen_return_to_previous(
-    SelectedItemsAdderScreen *screen) {
+selected_items_add_screen_return_to_previous(SelectedItemsAdderScreen *screen) {
     if (screen == NULL) {
         return -EINVAL;
     }
