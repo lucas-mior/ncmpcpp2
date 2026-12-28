@@ -2763,9 +2763,8 @@ media_lib_screen_update(MediaLibraryScreen *screen, NcmError *err) {
         MediaLibraryTagArray tags = {0};
         StrFlexList strings = {0};
         NcmSongArray songs = {0};
-        enum TagType grouping_tag;
+        enum TagType grouping_tag = Config.media_lib_primary_tag;
 
-        grouping_tag = Config.media_lib_primary_tag;
         if (screen->sort_by_mtime) {
             if ((status = media_lib_screen_list_all_songs(screen, &songs,
                                                           err)) < 0) {
