@@ -1246,7 +1246,6 @@ search_engine_screen_start_searching(SearchEngineScreen *screen,
                     break;
                 }
             }
-            status = status;
         }
         if (status == 0) {
             status = ncm_mpd_client_commit_search_songs(client, &songs, err);
