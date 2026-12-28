@@ -281,6 +281,7 @@ browser_reload_from_local(BrowserScreen *screen, NcmError *err) {
     NcmFsEntry entry = {0};
     NcMenu *menu;
     int32 status;
+    int32 read_status;
 
     if (screen->current_directory.len <= 0) {
         str_set(&screen->current_directory, SL("~"));
@@ -322,7 +323,7 @@ browser_reload_from_local(BrowserScreen *screen, NcmError *err) {
     while (status == 0) {
         String path = {0};
         NcmFsStat stat = {0};
-        int32 read_status = ncm_fs_directory_read(&directory, &entry, err);
+        read_status = ncm_fs_directory_read(&directory, &entry, err);
         if (read_status < 0) {
             status = read_status;
             break;
@@ -403,14 +404,13 @@ static void
 browser_update(NcScreen *screen) {
     BrowserScreen *browser = (BrowserScreen *)screen;
     NcmError err = {0};
+    int32 status = 0;
 
     if (browser->update_requested) {
         ncm_error_clear(&err);
         if (browser_screen_is_local(browser)) {
             browser_reload_from_local(browser, &err);
         } else {
-            int32 status = 0;
-
             if (browser->current_directory.len <= 0) {
                 browser_screen_set_current_directory(browser, SL("/"));
             } else {
@@ -1458,6 +1458,7 @@ browser_collect_local_directory_songs(BrowserScreen *screen,
     NcmFsDirectory directory = {0};
     NcmFsEntry entry = {0};
     int32 status;
+    int32 read_status;
 
     if ((status = ncm_fs_directory_open(&directory, path, path_len, err)) < 0) {
         return status;
@@ -1467,7 +1468,7 @@ browser_collect_local_directory_songs(BrowserScreen *screen,
     while (true) {
         String entry_path = {0};
         NcmFsStat stat = {0};
-        int32 read_status = ncm_fs_directory_read(&directory, &entry, err);
+        read_status = ncm_fs_directory_read(&directory, &entry, err);
         if (read_status < 0) {
             status = read_status;
             break;
@@ -1628,6 +1629,7 @@ browser_delete_path_recursive(char *path, int32 path_len, NcmError *err) {
     NcmFsEntry entry = {0};
     NcmFsStat stat = {0};
     int32 status;
+    int32 read_status;
 
     if ((status = ncm_fs_stat(path, path_len, &stat, err)) < 0) {
         return status;
@@ -1648,7 +1650,7 @@ browser_delete_path_recursive(char *path, int32 path_len, NcmError *err) {
     ncm_fs_entry_init(&entry);
     while (true) {
         String child = {0};
-        int32 read_status = ncm_fs_directory_read(&directory, &entry, err);
+        read_status = ncm_fs_directory_read(&directory, &entry, err);
         if (read_status < 0) {
             status = read_status;
             break;

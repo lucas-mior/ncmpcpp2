@@ -1510,6 +1510,7 @@ playlist_edit_locate_song_in_playlist_range(PlaylistEditScreen *screen,
                                             int32 first, int32 last,
                                             NcmError *err) {
     NcMenu *menu = nc_playlist_entry_menu_base(&screen->playlists);
+    int32 status;
 
     if (first < 0) {
         first = 0;
@@ -1521,8 +1522,6 @@ playlist_edit_locate_song_in_playlist_range(PlaylistEditScreen *screen,
         NcmSongArray songs = {0};
         NcmPlaylist *playlist = nc_menu_active_item_at(menu, i);
         int32 song_idx;
-        int32 status;
-
         song_idx = ncm_mpd_client_get_playlist_content_no_info(client,
                                                                playlist->path,
                                                                &songs, err);

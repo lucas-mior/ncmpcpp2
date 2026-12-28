@@ -135,6 +135,7 @@ lrc_parse_line_entries(LrcDocument *document, char *line, int32 line_len,
     int32 times[NCM_LRC_MAX_LINE_TIMESTAMPS];
     int32 times_len;
     int32 cursor;
+    int32 status;
 
     times_len = 0;
     cursor = 0;
@@ -150,8 +151,6 @@ lrc_parse_line_entries(LrcDocument *document, char *line, int32 line_len,
         llong milliseconds;
         llong value;
         char *shortest_timestamp = "0:00";
-        int32 status;
-
         close = lrc_find_tag_close(line, line_len, cursor);
         if (close < 0) {
             break;

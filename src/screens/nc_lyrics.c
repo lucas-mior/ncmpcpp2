@@ -859,6 +859,7 @@ lyrics_job_run(void *user, NcmError *err) {
     String title = {0};
     int32 status;
     LyricsJob *job = user;
+    int32 fetch_status;
 
     if (!lyrics_song_artist_title(&job->song, &artist, &title)) {
         str_free(&title);
@@ -878,8 +879,6 @@ lyrics_job_run(void *user, NcmError *err) {
     if (job->fetcher) {
         status = lyrics_job_fetch_one(job, job->fetcher, &artist, &title);
     } else {
-        int32 fetch_status;
-
         status = 0;
         for (int32 i = 0; i < Config.lyrics_fetchers.fetchers.len; i += 1) {
             LyricsFetcherDef *current_fetcher;

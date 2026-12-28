@@ -308,6 +308,7 @@ ncm_format_parse_bracket(NcmFormatExprList *out, char *data,
                          NcmError *err) {
     String token = {0};
     int32 status = 0;
+    int32 color_status;
 
     for (int32 i = start; (status == 0) && (i < end); i += 1) {
         if (data[i] == '{') {
@@ -505,8 +506,6 @@ ncm_format_parse_bracket(NcmFormatExprList *out, char *data,
                     char *color_data;
                     int32 color_len;
                     int32 color_start;
-                    int32 color_status;
-
                     dollar_i += 1;
                     color_start = dollar_i;
                     while ((dollar_i < end) && (data[dollar_i] != ')')) {

@@ -5599,10 +5599,9 @@ action_runtime_custom_run(ActionRuntime *runtime, enum ActionType type) {
     (void)runtime;
     switch ((int32)type) {
     case ACTION_UPDATE_ENVIRONMENT:
+    int32 status;
         return ncmpcpp_update_environment(true, true, true);
-    case ACTION_ADD_ITEM_TO_PLAYLIST: {
-        int32 status;
-
+    case ACTION_ADD_ITEM_TO_PLAYLIST:
         if ((status = action_runtime_add_item_to_playlist(false)) < 0) {
             return status;
         }
@@ -5610,10 +5609,8 @@ action_runtime_custom_run(ActionRuntime *runtime, enum ActionType type) {
         app_controller_scroll_current_screen(NC_SCROLL_DOWN);
         nc_screen_finish_list_change(app_controller_current_screen());
         return 0;
-    }
-    case ACTION_PLAY_ITEM: {
-        int32 status;
 
+    case ACTION_PLAY_ITEM:
         if (action_runtime_current_screen_is(SCREEN_TYPE_PLAYLIST)) {
             NcPlaylistScreen *playlist;
 
@@ -5626,7 +5623,7 @@ action_runtime_custom_run(ActionRuntime *runtime, enum ActionType type) {
 
         nc_screen_finish_list_change(app_controller_current_screen());
         return 0;
-    }
+
     case ACTION_ADD:
         if (app_screens_current_type() == SCREEN_TYPE_SELECTED_ITEMS_ADD) {
             SelectedItemsAdderScreen *adder = app_screen_selected_items_add();
@@ -5699,8 +5696,6 @@ action_runtime_custom_run(ActionRuntime *runtime, enum ActionType type) {
     case ACTION_ADD_SELECTED_ITEMS: {
         NcmSongArray songs = {0};
         NcmError err;
-        int32 status;
-
         if ((action_runtime_selected_songs(&songs) < 0) || (songs.len <= 0)) {
             ncm_song_array_destroy(&songs);
             return -NCM_ERROR_UNAVAILABLE;

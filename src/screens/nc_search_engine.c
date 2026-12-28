@@ -1215,10 +1215,7 @@ search_engine_screen_start_searching(SearchEngineScreen *screen,
                                                                   err);
             }
 
-            for (uint32 i = 1;
-                 (i < SEARCH_ENGINE_CONSTRAINT_COUNT)
-                     && (status == 0);
-                 i += 1) {
+            for (uint32 i = 1; i < SEARCH_ENGINE_CONSTRAINT_COUNT; i += 1) {
                 SearchConstraintMetadata *metadata;
 
                 constraint = screen->constraints[i];
@@ -1243,6 +1240,9 @@ search_engine_screen_start_searching(SearchEngineScreen *screen,
                     status =
                         ncm_error_set_status(err, -EINVAL,
                                              SL("invalid search field"));
+                    break;
+                }
+                if (status < 0) {
                     break;
                 }
             }
