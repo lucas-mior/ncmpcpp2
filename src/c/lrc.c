@@ -151,6 +151,7 @@ lrc_parse_line_entries(LrcDocument *document, char *line, int32 line_len,
         llong milliseconds;
         llong value;
         char *shortest_timestamp = "0:00";
+
         close = lrc_find_tag_close(line, line_len, cursor);
         if (close < 0) {
             break;

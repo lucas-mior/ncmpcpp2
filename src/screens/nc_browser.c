@@ -323,6 +323,7 @@ browser_reload_from_local(BrowserScreen *screen, NcmError *err) {
     while (status == 0) {
         String path = {0};
         NcmFsStat stat = {0};
+
         read_status = ncm_fs_directory_read(&directory, &entry, err);
         if (read_status < 0) {
             status = read_status;
@@ -1468,6 +1469,7 @@ browser_collect_local_directory_songs(BrowserScreen *screen,
     while (true) {
         String entry_path = {0};
         NcmFsStat stat = {0};
+
         read_status = ncm_fs_directory_read(&directory, &entry, err);
         if (read_status < 0) {
             status = read_status;
@@ -1650,6 +1652,7 @@ browser_delete_path_recursive(char *path, int32 path_len, NcmError *err) {
     ncm_fs_entry_init(&entry);
     while (true) {
         String child = {0};
+
         read_status = ncm_fs_directory_read(&directory, &entry, err);
         if (read_status < 0) {
             status = read_status;

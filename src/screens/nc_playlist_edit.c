@@ -1522,6 +1522,7 @@ playlist_edit_locate_song_in_playlist_range(PlaylistEditScreen *screen,
         NcmSongArray songs = {0};
         NcmPlaylist *playlist = nc_menu_active_item_at(menu, i);
         int32 song_idx;
+
         song_idx = ncm_mpd_client_get_playlist_content_no_info(client,
                                                                playlist->path,
                                                                &songs, err);

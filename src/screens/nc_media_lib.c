@@ -2349,8 +2349,9 @@ int32
 media_lib_screen_selected_songs_checked(MediaLibraryScreen *screen,
                                         NcmSongArray *songs,
                                         NcmError *err) {
-    if ((screen == NULL) || (songs == NULL)) {
     int32 status;
+
+    if ((screen == NULL) || (songs == NULL)) {
         return ncm_error_set_status(err, -EINVAL,
                                     SL("missing media-library songs"));
     }
@@ -2362,6 +2363,7 @@ media_lib_screen_selected_songs_checked(MediaLibraryScreen *screen,
         for (int32 i = 0; i < nc_menu_item_len(menu); i += 1) {
             MediaLibrarySongQuery query = {.grouping_tag = TAG_COUNT};
             NcMediaLibraryTagRow *row;
+
             if (any_selected && !nc_menu_position_is_selected(menu, i)) {
                 continue;
             }
@@ -2386,6 +2388,7 @@ media_lib_screen_selected_songs_checked(MediaLibraryScreen *screen,
         for (int32 i = 0; i < nc_menu_item_len(menu); i += 1) {
             MediaLibrarySongQuery query = {.grouping_tag = TAG_COUNT};
             NcMediaLibraryAlbumRow *row;
+
             if (nc_menu_position_is_separator(menu, i)) {
                 continue;
             }
@@ -2748,8 +2751,9 @@ library_restore_highlight(NcMenu *menu, int32 highlight) {
 
 int32
 media_lib_screen_update(MediaLibraryScreen *screen, NcmError *err) {
-    if (screen == NULL) {
     int32 status;
+
+    if (screen == NULL) {
         return ncm_error_set_status(err, -EINVAL, SL("missing media library"));
     }
 
@@ -2760,6 +2764,7 @@ media_lib_screen_update(MediaLibraryScreen *screen, NcmError *err) {
         StrFlexList strings = {0};
         NcmSongArray songs = {0};
         enum TagType grouping_tag;
+
         grouping_tag = Config.media_lib_primary_tag;
         if (screen->sort_by_mtime) {
             if ((status = media_lib_screen_list_all_songs(screen, &songs,
@@ -2863,6 +2868,7 @@ media_lib_screen_update(MediaLibraryScreen *screen, NcmError *err) {
         NcmSongArray songs = {0};
         char *selected_tag = NULL;
         int32 selected_tag_len = 0;
+
         if (screen->mode == MEDIA_LIBRARY_MODE_THREE_COLUMNS) {
             if ((tag = media_lib_screen_current_tag(screen)) == NULL) {
                 ncm_song_array_destroy(&songs);
@@ -2968,6 +2974,7 @@ media_lib_screen_update(MediaLibraryScreen *screen, NcmError *err) {
         NcMediaLibraryAlbumRow *album;
         NcmSongArray source = {0};
         NcmSongArray songs = {0};
+
         if ((album = media_lib_screen_current_album(screen)) == NULL) {
             return 0;
         }

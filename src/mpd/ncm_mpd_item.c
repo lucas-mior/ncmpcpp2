@@ -401,6 +401,7 @@ ncm_mpd_item_from_entity_copy(NcmMpdItem *item, void *mpd_entity) {
         struct mpd_song *source =
             (struct mpd_song *)mpd_entity_get_song(entity);
         NcmSong *song;
+
         ncm_mpd_item_init(&replacement);
         replacement.kind = NCM_MPD_ITEM_SONG;
         replacement.song = (NcmSong){0};
@@ -419,6 +420,7 @@ ncm_mpd_item_from_entity_copy(NcmMpdItem *item, void *mpd_entity) {
         struct mpd_directory *source =
             (struct mpd_directory *)mpd_entity_get_directory(entity);
         char *path;
+
         ncm_mpd_item_init(&replacement);
         replacement.kind = NCM_MPD_ITEM_DIRECTORY;
         replacement.directory = (NcmDirectory){0};
@@ -444,6 +446,7 @@ ncm_mpd_item_from_entity_copy(NcmMpdItem *item, void *mpd_entity) {
         struct mpd_playlist *source =
             (struct mpd_playlist *)mpd_entity_get_playlist(entity);
         NcmPlaylist *playlist;
+
         ncm_mpd_item_init(&replacement);
         replacement.kind = NCM_MPD_ITEM_PLAYLIST;
         replacement.playlist = (NcmPlaylist){0};

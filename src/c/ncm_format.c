@@ -506,6 +506,7 @@ ncm_format_parse_bracket(NcmFormatExprList *out, char *data,
                     char *color_data;
                     int32 color_len;
                     int32 color_start;
+
                     dollar_i += 1;
                     color_start = dollar_i;
                     while ((dollar_i < end) && (data[dollar_i] != ')')) {

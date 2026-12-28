@@ -858,8 +858,8 @@ lyrics_job_run(void *user, NcmError *err) {
     String artist = {0};
     String title = {0};
     int32 status;
-    LyricsJob *job = user;
     int32 fetch_status;
+    LyricsJob *job = user;
 
     if (!lyrics_song_artist_title(&job->song, &artist, &title)) {
         str_free(&title);

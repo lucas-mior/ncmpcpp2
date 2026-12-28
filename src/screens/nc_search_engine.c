@@ -1225,20 +1225,17 @@ search_engine_screen_start_searching(SearchEngineScreen *screen,
                 metadata = search_constraint_metadata(i);
                 switch (metadata->kind) {
                 case SEARCH_CONSTRAINT_TAG:
-                    status =
-                        ncm_mpd_client_add_search_tag(client, metadata->tag,
-                                                      constraint, err);
+                    status = ncm_mpd_client_add_search_tag(client, metadata->tag,
+                                                           constraint, err);
                     break;
                 case SEARCH_CONSTRAINT_FILENAME:
-                    status =
-                        ncm_mpd_client_add_search_uri(client, constraint,
-                                                      err);
+                    status = ncm_mpd_client_add_search_uri(client, constraint,
+                                                           err);
                     break;
                 case SEARCH_CONSTRAINT_ANY:
                 default:
-                    status =
-                        ncm_error_set_status(err, -EINVAL,
-                                             SL("invalid search field"));
+                    status = ncm_error_set_status(err, -EINVAL,
+                                                   SL("invalid search field"));
                     break;
                 }
                 if (status < 0) {

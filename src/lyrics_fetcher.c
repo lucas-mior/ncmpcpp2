@@ -1640,10 +1640,10 @@ lyrics_fetch_page(LyricsFetcherDef *fetcher, LyricsResult *result,
     int32 extract_status;
     int32 message_len;
     int32 status;
-    bool plain_text;
     int32 first_status;
     int32 second_status;
     int32 fallback_status;
+    bool plain_text;
 
     *retry = false;
     if ((status = lyrics_curl_perform(&data, url->data, url->len,
@@ -1674,6 +1674,7 @@ lyrics_fetch_page(LyricsFetcherDef *fetcher, LyricsResult *result,
         int32 marker;
         int32 start;
         int32 end;
+
         first_status = lyrics_extract_divs(out, content_data, content_len,
                                            SL("class=\"original\""),
                                            true);
@@ -1790,6 +1791,7 @@ lyrics_fetch_page(LyricsFetcherDef *fetcher, LyricsResult *result,
         int32 lyrics_data;
         int32 value_start;
         int32 value_end;
+
         match = memmem64(content_data, content_len,
                          preloaded_marker, preloaded_marker_len);
         if (match == NULL) {
