@@ -1201,24 +1201,23 @@ search_engine_screen_start_searching(SearchEngineScreen *screen,
             || (screen->search_mode == SEARCH_ENGINE_SEARCH_MODE_EXACT))) {
         char *constraint;
         int32 constraint_len;
-        int32 constraint_status;
         bool exact_match;
 
         exact_match = screen->search_mode == SEARCH_ENGINE_SEARCH_MODE_EXACT;
         status = ncm_mpd_client_start_search(client, exact_match, err);
         if (status == 0) {
-            constraint_status = 0;
+            status = 0;
             constraint = screen->constraints[0];
             constraint_len = screen->constraint_lens[0];
             if (constraint_len > 0) {
-                constraint_status = ncm_mpd_client_add_search_any(client,
+                status = ncm_mpd_client_add_search_any(client,
                                                                   constraint,
                                                                   err);
             }
 
             for (uint32 i = 1;
                  (i < SEARCH_ENGINE_CONSTRAINT_COUNT)
-                     && (constraint_status == 0);
+                     && (status == 0);
                  i += 1) {
                 SearchConstraintMetadata *metadata;
 
@@ -1230,24 +1229,24 @@ search_engine_screen_start_searching(SearchEngineScreen *screen,
                 metadata = search_constraint_metadata(i);
                 switch (metadata->kind) {
                 case SEARCH_CONSTRAINT_TAG:
-                    constraint_status =
+                    status =
                         ncm_mpd_client_add_search_tag(client, metadata->tag,
                                                       constraint, err);
                     break;
                 case SEARCH_CONSTRAINT_FILENAME:
-                    constraint_status =
+                    status =
                         ncm_mpd_client_add_search_uri(client, constraint,
                                                       err);
                     break;
                 case SEARCH_CONSTRAINT_ANY:
                 default:
-                    constraint_status =
+                    status =
                         ncm_error_set_status(err, -EINVAL,
                                              SL("invalid search field"));
                     break;
                 }
             }
-            status = constraint_status;
+            status = status;
         }
         if (status == 0) {
             status = ncm_mpd_client_commit_search_songs(client, &songs, err);

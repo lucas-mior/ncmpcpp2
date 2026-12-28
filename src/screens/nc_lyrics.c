@@ -88,7 +88,8 @@ lyrics_window_timeout_callback(NcScreen *screen) {
     remaining_ms = (int64)lyrics->lrc.entries[next_line].time_ms
                    - elapsed_ms;
     remaining_ms = CLAMP(remaining_ms,
-                         LYRICS_SYNC_TIMEOUT_MIN_MS, LYRICS_SYNC_TIMEOUT_MAX_MS);
+                         LYRICS_SYNC_TIMEOUT_MIN_MS,
+                         LYRICS_SYNC_TIMEOUT_MAX_MS);
     return (int32)remaining_ms;
 }
 
