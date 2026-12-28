@@ -1655,12 +1655,7 @@ visualizer_draw_frequency(VisualizerScreen *screen,
                     h = height;
                 }
             }
-            if (h < 0.0) {
-                h = 0.0;
-            }
-            if (h > height) {
-                h = height;
-            }
+            h = CLAMP(h, 0.0, height);
 
             for (int32 j = 0; (double)j < h; j += 1) {
                 NcTextStyle *style;
