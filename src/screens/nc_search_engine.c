@@ -1211,8 +1211,7 @@ search_engine_screen_start_searching(SearchEngineScreen *screen,
             constraint_len = screen->constraint_lens[0];
             if (constraint_len > 0) {
                 status = ncm_mpd_client_add_search_any(client,
-                                                                  constraint,
-                                                                  err);
+                                                       constraint, err);
             }
 
             for (uint32 i = 1; i < SEARCH_ENGINE_CONSTRAINT_COUNT; i += 1) {
