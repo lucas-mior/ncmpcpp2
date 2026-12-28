@@ -191,8 +191,9 @@ main(int32 argc, char **argv) {
     }
 
     if (Config.has_startup_slave_screen_type) {
+        enum ScreenType slave_screen_type;
         status = ncmpcpp_lock_current_screen();
-        enum ScreenType slave_screen_type = Config.startup_slave_screen;
+        slave_screen_type = Config.startup_slave_screen;
 
         if ((status == 0)
             && (slave_screen_type != ncmpcpp_current_screen_type())) {
