@@ -245,6 +245,7 @@ visualizer_update_callback(NcScreen *screen) {
     VisualizerScreen *visualizer = (VisualizerScreen *)screen;
     VisualizerDataSourceHooks *hooks = &visualizer->data_source_hooks;
     int32 new_samples;
+    int32 status;
 
     if (visualizer->source_fd < 0) {
         return;
@@ -252,7 +253,6 @@ visualizer_update_callback(NcScreen *screen) {
 
     if (visualizer->reset_output && (visualizer->output_id >= 0)) {
         NcmError err;
-        int32 status;
 
         if ((hooks->disable_output == NULL) || (hooks->enable_output == NULL)) {
             return;
