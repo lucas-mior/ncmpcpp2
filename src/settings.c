@@ -479,6 +479,7 @@ settings_parse_list(char *value, int32 value_len, void *context,
                     SettingsListItemFn append_item, NcmError *err) {
     int32 pos;
     bool added;
+    int32 status;
 
     ASSERT(context != NULL);
     ASSERT(append_item != NULL);
@@ -488,7 +489,6 @@ settings_parse_list(char *value, int32 value_len, void *context,
     while (pos <= value_len) {
         char *item;
         int32 item_len;
-        int32 status;
         bool found;
 
         settings_next_list_item(value, value_len, &pos,
