@@ -260,12 +260,7 @@ nc_scrollpad_buffer_position_row(NcBuffer *buffer, int32 width,
 
     data = nc_buffer_data(buffer);
     len = buffer->len;
-    if (position < 0) {
-        position = 0;
-    }
-    if (position > len) {
-        position = len;
-    }
+    position = CLAMP(position, 0, len);
 
     row = 0;
     x = 0;

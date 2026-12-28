@@ -655,12 +655,7 @@ nc_menu_prepare_refresh(NcMenu *menu, int32 height,
         max_beginning = menu->item_len - height;
     }
 
-    if (menu->beginning < 0) {
-        menu->beginning = 0;
-    }
-    if (menu->beginning > max_beginning) {
-        menu->beginning = max_beginning;
-    }
+    menu->beginning = CLAMP(menu->beginning, 0, max_beginning);
 
     max_visible_highlight = menu->beginning + height - 1;
     if (menu->highlight > max_visible_highlight) {

@@ -3971,6 +3971,8 @@ tag_edit_screen_show_parser_dialog(TagEditScreen *screen) {
 void
 tag_edit_screen_show_parser_actions(TagEditScreen *screen,
                                     enum TagEditParserMode mode) {
+    int32 status = 0;
+
     if (mode == TAG_EDIT_PARSER_MODE_NONE) {
         return;
     }
@@ -3979,7 +3981,6 @@ tag_edit_screen_show_parser_actions(TagEditScreen *screen,
         String path = {0};
         char *content = NULL;
         int32 content_len = 0;
-        int32 status = 0;
 
         screen->recent_patterns_loaded = true;
         tag_edit_history_path(&path);

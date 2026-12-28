@@ -69,12 +69,7 @@ sort_dialog_apply_geometry(SortPlaylistDialog *dialog) {
 
     main_height = ui_state_main_height();
     height = main_height;
-    if (height > 17) {
-        height = 17;
-    }
-    if (height < 0) {
-        height = 0;
-    }
+    height = CLAMP(height, 0, 17);
     width = 30;
     start_x = (ui_state_screen_width() - width)/2;
     start_y = (main_height - height)/2 + ui_state_main_start_y();

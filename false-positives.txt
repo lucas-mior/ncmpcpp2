@@ -14,3 +14,67 @@ STYLE-IF-LEN-ZERO src/screens/nc_playlist_edit.c:489
 last_known_content_len uses -1 as a sentinel for "unknown", while 0 means that
 the playlist is known to be empty. Using <= 0 would treat an unknown length as
 empty and skip fetching the playlist content.
+
+STYLE-STATUS-SCOPE findings below use the original reported line numbers.
+The variable-scope rules in cbase/c-guidelines.md prefer declarations at
+the top of blocks and reduced scope in long functions, and explicitly require
+loop-only variables to be declared inside the loop. They do not require
+int32 status variables to be declared at function scope.
+
+STYLE-STATUS-SCOPE src/actions.c:5604
+STYLE-STATUS-SCOPE src/actions.c:5615
+STYLE-STATUS-SCOPE src/actions.c:5702
+Each status belongs to a separate switch case in a long function.
+
+STYLE-STATUS-SCOPE src/c/lrc.c:153
+The status is used only inside the timestamp-parsing loop.
+
+STYLE-STATUS-SCOPE src/c/ncm_format.c:508
+color_status is used only in the color-parsing branch inside the loop.
+
+STYLE-STATUS-SCOPE src/lyrics_fetcher.c:1674
+STYLE-STATUS-SCOPE src/lyrics_fetcher.c:1675
+STYLE-STATUS-SCOPE src/lyrics_fetcher.c:1793
+STYLE-STATUS-SCOPE src/lyrics_fetcher.c:2068
+These extraction statuses belong to individual fetcher switch cases in a long function.
+
+STYLE-STATUS-SCOPE src/main.c:193
+The status is initialized and used only in the startup slave-screen branch.
+
+STYLE-STATUS-SCOPE src/mpd/ncm_mpd_item.c:403
+STYLE-STATUS-SCOPE src/mpd/ncm_mpd_item.c:423
+STYLE-STATUS-SCOPE src/mpd/ncm_mpd_item.c:450
+Each status is used only in its entity-type switch case.
+
+STYLE-STATUS-SCOPE src/screens/nc_browser.c:325
+read_status is initialized and used only inside the directory-reading loop.
+
+STYLE-STATUS-SCOPE src/screens/nc_browser.c:412
+The status is initialized and used only in the remote-browser update branch.
+
+STYLE-STATUS-SCOPE src/screens/nc_browser.c:1470
+read_status is initialized and used only inside the directory-reading loop.
+
+STYLE-STATUS-SCOPE src/screens/nc_browser.c:1651
+read_status is initialized and used only inside the directory-reading loop.
+
+STYLE-STATUS-SCOPE src/screens/nc_lyrics.c:880
+fetch_status is used only in the branch that tries the configured fetchers.
+
+STYLE-STATUS-SCOPE src/screens/nc_media_lib.c:2364
+STYLE-STATUS-SCOPE src/screens/nc_media_lib.c:2390
+Each status is used only inside its selection loop.
+
+STYLE-STATUS-SCOPE src/screens/nc_media_lib.c:2765
+STYLE-STATUS-SCOPE src/screens/nc_media_lib.c:2870
+STYLE-STATUS-SCOPE src/screens/nc_media_lib.c:2977
+Each status belongs to a separate pending-update branch in a long function.
+
+STYLE-STATUS-SCOPE src/screens/nc_playlist_edit.c:1524
+The status is used only inside the playlist-search loop.
+
+STYLE-STATUS-SCOPE src/screens/nc_search_engine.c:1204
+constraint_status is used only in the database-search branch of a long function.
+
+STYLE-STATUS-SCOPE src/screens/nc_tag_edit.c:3982
+The status is initialized and used only in the recent-pattern loading branch.

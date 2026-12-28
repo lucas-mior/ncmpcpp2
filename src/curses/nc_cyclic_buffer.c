@@ -64,12 +64,7 @@ nc_cyclic_text_append(String *output, char *string, int32 string_len,
         return;
     }
 
-    if (start_byte < 0) {
-        start_byte = 0;
-    }
-    if (start_byte > string_len) {
-        start_byte = string_len;
-    }
+    start_byte = CLAMP(start_byte, 0, string_len);
 
     byte = start_byte;
     while ((byte < string_len) && (*written_width < width)) {
@@ -187,12 +182,7 @@ nc_cyclic_buffer_write_segment(NcBuffer *buffer, NcWindow *window,
     int32 property_len = ARRAY_LEN(buffer->properties);
     int32 byte;
 
-    if (start_byte < 0) {
-        start_byte = 0;
-    }
-    if (start_byte > string_len) {
-        start_byte = string_len;
-    }
+    start_byte = CLAMP(start_byte, 0, string_len);
 
     byte = start_byte;
     while ((byte < string_len) && (*written_width < width)) {
@@ -228,12 +218,7 @@ nc_cyclic_window_write_text(NcWindow *window, char *string, int32 string_len,
         return;
     }
 
-    if (start_byte < 0) {
-        start_byte = 0;
-    }
-    if (start_byte > string_len) {
-        start_byte = string_len;
-    }
+    start_byte = CLAMP(start_byte, 0, string_len);
 
     byte = start_byte;
     while ((byte < string_len) && (*written_width < width)) {
