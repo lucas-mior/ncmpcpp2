@@ -985,6 +985,8 @@ bindings_finalize_definition(BindingsConfiguration *bindings,
                              char *key_name, int32 key_name_len,
                              char *cmd_name, int32 cmd_name_len,
                              bool cmd_immediate, NcmError *err) {
+    int32 status;
+
     if (in_progress == 0) {
         return 0;
     }
@@ -1003,7 +1005,6 @@ bindings_finalize_definition(BindingsConfiguration *bindings,
 
     if (in_progress == 1) {
         NcmCommand command = {0};
-        int32 status;
 
         command.name = cmd_name;
         command.name_len = cmd_name_len;
