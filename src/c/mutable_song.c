@@ -86,7 +86,7 @@ mutable_song_set_tag_unchecked(MutableSong *song,
         tag = mutable_song_add_tag(song, type, idx);
     }
 
-    if (optional_strequal(tag->original, tag->original_len, value, value_len)) {
+    if (opt_strequal2(tag->original, tag->original_len, value, value_len)) {
         stupid_string_free(&tag->value, &tag->value_len);
         tag->modified = false;
         return;
@@ -280,7 +280,7 @@ mutable_song_set_tags(MutableSong *song, enum TagType type,
         bool at_separator = false;
 
         if (!at_end && (i + separator_len <= value_len)) {
-            at_separator = optional_strequal(value + i, separator_len,
+            at_separator = opt_strequal2(value + i, separator_len,
                                              separator, separator_len);
         }
 
@@ -392,7 +392,7 @@ mutable_song_tags_buffer(MutableSong *song, enum TagType type,
                 String prev = {0};
 
                 mutable_song_get_tag_buffer_unchecked(song, type, j, &prev);
-                if (optional_strequal(prev.data, prev.len, tag.data, tag.len)) {
+                if (opt_strequal2(prev.data, prev.len, tag.data, tag.len)) {
                     already_present = true;
                 }
 
@@ -477,7 +477,7 @@ mutable_song_set_new_name(MutableSong *song,
         stupid_string_free(&song->new_name, &song->new_name_len);
         return 0;
     }
-    if (optional_strequal(song->name, song->name_len, new_name, new_name_len)) {
+    if (opt_strequal2(song->name, song->name_len, new_name, new_name_len)) {
         stupid_string_free(&song->new_name, &song->new_name_len);
         return 0;
     }
